@@ -205,12 +205,12 @@ Presumably, a transcript is expressed if it has been assembled from RNA-Seq data
 Given a matrix of TPM values (ideally, in this case, **not** the TMM normalized version), you can plot the number of genes (or transcripts) that are expressed above a minimum TPM expression threshold in any sample like so.
 
 
-    $TRINITY_HOME/util/misc/count_matrix_features_given_MIN_TPM_threshod.pl \
+    $TRINITY_HOME/util/misc/count_matrix_features_given_MIN_TPM_threshold.pl \
               genes_matrix.TPM.not_cross_norm | tee genes_matrix.TPM.not_cross_norm.counts_by_min_TPM
 
     and
 
-     $TRINITY_HOME/util/misc/count_matrix_features_given_MIN_TPM_threshod.pl \
+     $TRINITY_HOME/util/misc/count_matrix_features_given_MIN_TPM_threshold.pl \
               trans_matrix.TPM.not_cross_norm | tee trans_matrix.TPM.not_cross_norm.counts_by_min_TPM
 
 
