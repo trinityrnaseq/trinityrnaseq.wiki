@@ -76,3 +76,17 @@ It is sometimes the case that a single transcript will align to a single protein
 
 The resulting table has an identical format to as described above, but is now based on grouped HSPs per transcript/database_match pair as opposed to a single HSP per pairing.
 
+## Have you sequenced deeply enough to generate a high quality assembly?
+
+If you generate assemblies at a range of different read depths up to and including your assembly leveraging all available reads (of course, include Trinity --normalize reads here as appropriate and use identical parameters for each of your assemblies), you can perform this full-length transcript analysis separately for each of your assemblies, and then plot the number of full-length transcripts vs. number of input RNA-Seq fragments.  If you've sequenced sufficiently deep enough, the number of full-length transcripts obtained should be saturating.  If you find that you're continuing to obtain substantial numbers of newly represented full-length transcripts, then you would be expected to continue to obtain a better assembly by having sequenced and assembled even more reads.
+
+Example plots are below for S. pombe:
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/FL_Spombe_saturation.png" width=400 />
+
+and mouse:
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/FL_mouse_saturation.png" width=400 />
+
+
+Both plots are provided in the supplementary materials to our Nature Protocols paper <http://www.nature.com/nprot/journal/v8/n8/full/nprot.2013.084.html>
