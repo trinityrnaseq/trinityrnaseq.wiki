@@ -99,3 +99,9 @@ Plotting the Ex value (first column) against the ExN50 value, we see:
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/ExN50_plot.png" width=400 />
 
 Note that our original contig N50 value is 606 bases, and involves all the contigs (E100), but in excluding the many lowly expressed contigs (which tend to also be very short given that low read coverage confounds assembly), most N50 calculations would be substantially greater, ranging from ~2.4 kb to ~3.5 kb.  The maximum value is found near E90 in this data set.  Instead of reporting N50 values that discard read coverage information, we assert the E90N50 value (3.5kb in this example) as a more useful indicator of transcriptome assembly quality than the N50 (606 bases here).   Also note that the E90 number of transcripts (23,471) for which the E90N50 value is computed is just a fraction of the total number of transcripts (1,554,055) assembled and for which the N50 statistic was based.
+
+The profile of Ex vs. N50 value can be useful indicator as to the overall quality of the assembly.  For example, below is a plot showing the profiles for data sets assembled using a very tiny number of reads up to a number sufficient to derive a quality assembly:
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/Ex_vs_N50.png" width=400 />
+
+As the read depth is increased, the ExN50 peak begins to shift towards ~90%.   In addition to exploring saturation of full-length reconstructed transcripts as a function of read depth, the ExN50 profiles can provide a useful guide towards understanding whether deeper sequencing might be expected to provide for a higher quality assembly.
