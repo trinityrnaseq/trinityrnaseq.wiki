@@ -8,6 +8,8 @@ There are some general ways to characterize the quality of your assembly:
 
 *   Examine the [representation of full-length reconstructed protein-coding genes](Counting-Full-Length-Trinity-Transcripts), by searching the assembled transcripts against a database of known protein sequences.
 
+*  Use [BUSCO](http://busco.ezlab.org/) to explore completeness according to conserved ortholog content.
+
 *   Compute the [E90N50 transcript contig length](Transcriptome-Contig-Nx-and-ExN50-stats) - the contig N50 value based on the set of transcripts representing 90% of the expression data.
 
 *   Compute [DETONATE](http://deweylab.biostat.wisc.edu/detonate/) scores.  DETONATE provides a rigorous computational assessment of the quality of a transcriptome assembly.
