@@ -165,6 +165,8 @@ To perform quality trimming of inputted fastq files, use 'Trinity --trimmomatic'
 
 The various options that are available for the Trimmomatic software are described on the [Trimmomatic software website](http://www.usadellab.org/cms/?page=trimmomatic).  The Trimmomatic software is bundled as a trinity plugin for convenience.
 
+The default settings used are based on work performed by Matt MacManes and published as ["On the optimal trimming of high-throughput mRNA sequence data", Front. Genet., 31 January 2014 | http://dx.doi.org/10.3389/fgene.2014.00013](http://journal.frontiersin.org/article/10.3389/fgene.2014.00013/abstract).
+
 If --trimmomatic is enabled, it will generate quality-trimmed outputs in the output directory and these will be used for assembly.  For example, in running Trinity with --trimmomatic --left reads.left.fq.gz  --right reads.right.fq.gz ...
 
 With paired reads, there will tend to be cases where both reads in the pair are quality trimmed (P) and cases where one of the paired reads was discarded and one was kept (U). The reads are separated accordingly into the following files:
