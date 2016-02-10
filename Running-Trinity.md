@@ -167,14 +167,19 @@ The various options that are available for the Trimmomatic software are describe
 
 If --trimmomatic is enabled, it will generate quality-trimmed outputs in the output directory and these will be used for assembly.  For example, in running Trinity with --trimmomatic --left reads.left.fq.gz  --right reads.right.fq.gz ...
 
-we find the output files:
+With paired reads, there will tend to be cases where both reads in the pair are quality trimmed (P) and cases where one of the paired reads was discarded and one was kept (U). The reads are separated accordingly into the following files:
 
-    reads.left.fq.gz.P.qtrim.gz
-    reads.left.fq.gz.PwU.qtrim.fq
+we find the output files (P or U specified accordingly as described above):
+
+    reads.left.fq.gz.P.qtrim.gz     
     reads.left.fq.gz.U.qtrim.gz
     reads.right.fq.gz.P.qtrim.gz
-    reads.right.fq.gz.PwU.qtrim.fq
     reads.right.fq.gz.U.qtrim.gz
+
+and Trinity merges the P and U sets together for use with assembly:
+
+    reads.left.fq.gz.PwU.qtrim.fq  
+    reads.right.fq.gz.PwU.qtrim.fq
 
 <a name="insilinorm"></a>
 ### Assembling Large RNA-Seq Data Sets (hundreds of millions to billions of reads)
