@@ -158,12 +158,23 @@ To perform quality trimming of inputted fastq files, use 'Trinity --trimmomatic'
      ################################################################################
      #### Quality Trimming Options ####  
      # 
-     #  --quality_trimming_params <string>   defaults to: "LEADING:5 TRAILING:5 MINLEN:36"
+     #  --quality_trimming_params <string>   defaults to: \
+     #    "ILLUMINACLIP:$TRIMMOMATIC_DIR/adapters/TruSeq3-PE.fa:2:30:10 SLIDINGWINDOW:4:5 LEADING:5 TRAILING:5 MINLEN:25"
      #
      ################################################################################
 
 The various options that are available for the Trimmomatic software are described on the [Trimmomatic software website](http://www.usadellab.org/cms/?page=trimmomatic).  The Trimmomatic software is bundled as a trinity plugin for convenience.
 
+If --trimmomatic is enabled, it will generate quality-trimmed outputs in the output directory and these will be used for assembly.  For example, in running Trinity with --trimmomatic --left reads.left.fq.gz  --right reads.right.fq.gz ...
+
+we find the output files:
+
+    reads.left.fq.gz.P.qtrim.gz
+    reads.left.fq.gz.PwU.qtrim.fq
+    reads.left.fq.gz.U.qtrim.gz
+    reads.right.fq.gz.P.qtrim.gz
+    reads.right.fq.gz.PwU.qtrim.fq
+    reads.right.fq.gz.U.qtrim.gz
 
 <a name="insilinorm"></a>
 ### Assembling Large RNA-Seq Data Sets (hundreds of millions to billions of reads)
