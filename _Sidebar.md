@@ -17,5 +17,6 @@
     * [Differential Expression](Trinity-Differential-Expression)
     * [Coding Region Identification](Coding-Region-Identification-in-Trinity-Assemblies)
     * [Functional Annotation of Transcripts](Functional-Annotation-of-Transcripts)
+    * [Gene Ontology term functional category enrichments](Running-GOSeq)
 * [Trinity Tidbits](Trinity-Tidbits)
 * [Frequently Asked Questions (FAQ)](Trinity-FAQ)
