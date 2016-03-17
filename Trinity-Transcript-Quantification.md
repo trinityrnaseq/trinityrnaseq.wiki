@@ -184,6 +184,25 @@ The format of the output is short and sweet, providing the key essential metrics
 |TRINITY_DN19_c0_g1_i1|   283|     61.0618| 10|      5299.91|
 
 
+### Salmon
+
+Likewise, after running salmon you'll find output files:
+
+
+and the output format is also short and sweet:
+
+|Name|    Length|  EffectiveLength| TPM|     NumReads|
+|:---|---------:|----------------:|---:|------------:|
+|TRINITY_DN10_c0_g1_i1|   334|     135.084| 0|       0|
+|TRINITY_DN11_c0_g1_i1|   319|     120.926| 6158.51| 13|
+|TRINITY_DN12_c0_g1_i1|   244|     57.9931| 0|       0|
+|TRINITY_DN17_c0_g1_i1|   229|     47.8216| 2395.84| 2|
+|TRINITY_DN18_c0_g1_i1|   633|     432.567| 662.169| 5|
+|TRINITY_DN18_c1_g1_i1|   289|     93.8233| 3663.47| 6|
+|TRINITY_DN19_c0_g1_i1|   283|     88.6594| 646.141| 1|
+|TRINITY_DN21_c0_g1_i1|   242|     56.5791| 1012.5|  1|
+
+
 ## Build Transcript and Gene Expression Matrices
 
 Using the transcript and gene-level abundance estimates for each of your samples, construct a matrix of counts and a matrix of normalized expression values using the following script:
@@ -303,4 +322,3 @@ The linear regression allows us to extrapolate (based on the Y-intercept) that w
 In summary, this is not a method to accurately estimate the true number of expressed genes, but rather to better understand the approximate number of genes that are best supported by the expression data, which is sometimes far fewer than the total number of 'transcripts' or 'genes' produced as part of the resulting assembly.  
 
 Another approach for exploring this is to estimate the [E90 transcript count](Transcriptome-Contig-Nx-and-ExN50-stats).
-
