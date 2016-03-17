@@ -22,15 +22,15 @@ To get alignment statistics, run the following on the name-sorted bam file:
 
        $TRINITY_HOME/util/SAM_nameSorted_to_uniq_count_stats.pl bowtie_out/bowtie_out.nameSorted.bam
 
-     #read_type  count   pct
-     proper_pairs    47042   83.59  (left and right reads align to the same transcript)
-     improper_pairs  6824    12.13  (left and right reads align, but to different transcripts)
-     left_only   1300    2.31 
-     right_only  1110    1.97
- 
-     Total aligned reads: 56276  (counting individual reads of pairs, each read counts only once).
+    #read_type	count	pct
+    proper_pairs	23383	79.62
+    improper_pairs	3676	12.52  (left and right reads align, but to different contigs due to fragmentation)
+    left_only	1199	4.08
+    right_only	1112	3.79
+
+    Total aligned rnaseq fragments: 29370
 
 
 
-A typical Trinity transcriptome assembly will have the vast majority of all reads mapping back to the assembly, and ~70-80% of the mapped reads found mapped as proper pairs.
+A typical Trinity transcriptome assembly will have the vast majority of all reads mapping back to the assembly, and ~70-80% of the mapped fragments found mapped as proper pairs.
 
