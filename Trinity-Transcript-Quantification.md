@@ -2,11 +2,11 @@
 
 There are now several methods available for estimating transcript abundance in a genome-free manner, and these include alignment-based methods (aligning reads to the transcript assembly) and alignment-free methods (typically examining k-mer abundances in the reads and in the resulting assemblies).
 
-In Trinity, we provide direct support for running the alignment-based quantification methods [RSEM](http://deweylab.biostat.wisc.edu/rsem/) and [eXpress](http://bio.math.berkeley.edu/eXpress/), as well as the ultra-fast alignment-free methods [kallisto](http://pachterlab.github.io/kallisto/) and 'wicked-fast' [salmon](http://salmon.readthedocs.org/en/latest/salmon.html).
+In Trinity, we provide direct support for running the alignment-based quantification methods [RSEM](http://deweylab.biostat.wisc.edu/rsem/) and [eXpress](http://bio.math.berkeley.edu/eXpress/), as well as the ultra-fast alignment-free method [kallisto](http://pachterlab.github.io/kallisto/) and 'wicked-fast' [salmon](http://salmon.readthedocs.org/en/latest/salmon.html).
 
 The Trinity software does not come pre-packaged with any of these software tools, so be sure to download and install any that you wish to use. The tools should be available via your PATH setting (so, typing 'which kallisto' or 'which express' on the linux command line returns the path to where the tool is installed on your system).
 
->If you have multiple RNA-Seq data sets that you want to compare (eg. different tissues sampled from a single organims), be sure to **generate a single Trinity assembly** and to then run the abundance estimation separately for each of your samples.
+>If you have multiple RNA-Seq data sets that you want to compare (eg. different tissues sampled from a single organism), be sure to **generate a single Trinity assembly** and to then run the abundance estimation separately for each of your samples.
 
 ## Estimating Transcript Abundance
 
@@ -14,23 +14,23 @@ The Trinity toolkit comes with a script to facilitate running your choice of the
 
      % $TRINITY_HOME/util/align_and_estimate_abundance.pl 
 
-     #########################################################################
+    #########################################################################
     #
     #  --transcripts <string>           transcript fasta file
     #  --seqType <string>               fq|fa
     # 
-    #  If Paired-end: 
+    #  If Paired-end:
     #
-    #  --left <string>
-    #  --right <string>
+    #     --left <string>
+    #     --right <string>
     #  
-    #    or Single-end:
+    #   or Single-end:
     #
-    #  --single <string>
+    #      --single <string>
     #
     #  --est_method <string>           abundance estimation method.
     #                                        alignment_based:  RSEM|eXpress       
-    #                                        alignment_free: kallisto
+    #                                        alignment_free: kallisto|salmon
     #  
     # --output_dir <string>            write all files to output directory
     #  
@@ -40,54 +40,82 @@ The Trinity toolkit comes with a script to facilitate running your choice of the
     #                                       (if you already have a bam file, you can use it here instead of rerunning bowtie)
     #
     # Optional:
-    # 
+    #  
     # --SS_lib_type <string>           strand-specific library type:  paired('RF' or 'FR'), single('F' or 'R').
+    #                                         (note, no strand-specific mode for kallisto)
     #
     # --thread_count                   number of threads to use (default = 4)
     #
-    # --max_ins_size <int>             maximum insert size (bowtie -X parameter, default: 800)
-    #
     # --debug                          retain intermediate files
-    #
     #
     #  --gene_trans_map <string>        file containing 'gene(tab)transcript' identifiers per line.
     #     or  
     #  --trinity_mode                   Setting --trinity_mode will automatically generate the gene_trans_map and use it.
     #
     #
-    #  --prep_reference                 prep reference set for eXpress (builds bowtie index, etc)
+    #  --prep_reference                 prep reference (builds target index)
     #
     #  --output_prefix <string>         prefix for output files.  Defaults to --est_method setting.
     #
     #
-    #  if alignment_based method:
-    #        --coordsort_bam                  provide coord-sorted bam in addition to the default (unsorted) bam.
+    ########################################
     #
-    #  --show_full_usage_info           provide more detailed usage info for customizing the alignment or abundance estimation parameters.
+    #  Parameters for single-end reads:
     #
-    #############################
+    #  --fragment_length <int>         specify RNA-Seq fragment length (default: 200) 
+    #  --fragment_std <int>            fragment length standard deviation (defalt: 80)
+    #
+    ########################################
+    #  
+    #   bowtie-related parameters: (note, tool-specific settings are further below)
+    #
+    #  --max_ins_size <int>             maximum insert size (bowtie -X parameter, default: 800)
+    #  --coordsort_bam                  provide coord-sorted bam in addition to the default (unsorted) bam.
+    #
+    ########################################
     #  RSEM opts:
-    #  --fragment_length <int>         optionally specify fragment length (not seq length, but frag size ie. 300) for SE reads.
     #
+    #  --bowtie_RSEM <string>          if using 'bowtie', default: "--all --best --strata -m 300 --chunkmbs 512"
+    #  --bowtie2_RSEM <string>         if using 'bowtie2', default: "--no-mixed --no-discordant --gbar 1000 --end-to-end -k 200 "
     #  --include_rsem_bam              provide the RSEM enhanced bam file including posterior probabilities of read assignments.
+    #  --rsem_add_opts <string>        additional parameters to pass on to rsem-calculate-expression
     #
-    #########################################################################
+    ##########################################################################
+    #  eXpress opts:
     #
-    #  Example usage:
+    #  --bowtie_eXpress <string>  default: "--all --best --strata -m 300 --chunkmbs 512"
+    #  --bowtie2_eXpress <string> default: "--no-mixed --no-discordant --gbar 1000 --end-to-end -k 200 "
+    #  --eXpress_add_opts <string>  default: ""
+    #
+    ##########################################################################
+    #  kallisto opts:
+    #
+    #  --kallisto_add_opts <string>  default:   
+    #
+    ##########################################################################
+    #
+    #  salmon opts:
+    #
+    #  --salmon_idx_type <string>    quasi|fmd (defalt: quasi)
+    #  --salmon_add_opts <string>    default: 
+    #
+    #
+    #  Example usage
     #
     #   ## Just prepare the reference for alignment and abundance estimation
     #
-    #    ./util/align_and_estimate_abundance.pl --transcripts Trinity.fasta --est_method RSEM --aln_method bowtie --trinity_mode --prep_reference
+    #    /home/unix/bhaas/GITHUB/trinityrnaseq/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta --est_method RSEM --aln_method bowtie --trinity_mode --prep_reference
     #
     #   ## Run the alignment and abundance estimation (assumes reference has already been prepped, errors-out if prepped reference not located.)
     #
-    #    ./util/align_and_estimate_abundance.pl --transcripts Trinity.fasta --seqType fq --left reads_1.fq --right reads_2.fq --est_method RSEM --aln_method bowtie --trinity_mode 
+    #    /home/unix/bhaas/GITHUB/trinityrnaseq/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta --seqType fq --left reads_1.fq --right reads_2.fq --est_method RSEM --aln_method bowtie --trinity_mode --output_dir rsem_outdir
     #
     ##  ## prep the reference and run the alignment/estimation
     #
-    #    ./util/align_and_estimate_abundance.pl --transcripts Trinity.fasta --seqType fq --left reads_1.fq --right reads_2.fq --est_method RSEM --aln_method bowtie --trinity_mode --prep_reference
+    #    /home/unix/bhaas/GITHUB/trinityrnaseq/util/align_and_estimate_abundance.pl --transcripts Trinity.fasta --seqType fq --left reads_1.fq --right reads_2.fq --est_method RSEM --aln_method bowtie --trinity_mode --prep_reference --output_dir rsem_outdir
     #
     #########################################################################
+
 
 
 If you have strand-specific data, be sure to include the '--SS_lib_type' parameter.
