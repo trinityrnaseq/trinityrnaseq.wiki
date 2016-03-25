@@ -12,7 +12,7 @@ The Trinity software does not come pre-packaged with any of these software tools
 
 * [Estimating Transcript Abundance](#estimating-transcript-abundance)
   * [Alignment based abundance estimation methods](#alignment-based-abundance-estimation-methods)
-    * [RSEM output](#rsem-abundance-estimation)
+    * [RSEM output](#rsem-output)
     * [eXpress output](#express-output)
 
     * [kallisto output](#kallisto-output)
