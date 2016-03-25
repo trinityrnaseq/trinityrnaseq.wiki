@@ -146,9 +146,9 @@ The estimated fragment counts are generally needed by many differential expressi
 ## Alignment-based abundance estimation methods 
 The alignment step generates the file 'bowtie.bam', which is then fed directly into either RSEM or eXpress.  Note, if parameter '--coordsort_bam ' is set, the process also generates a 'bowtie.csorted.bam' file, which is a coordinate-sorted bam file that can be used for visualization using IGV.
 
-(#rsem-output)
 
-### RSEM output
+
+### RSEM output <a id='rsem-output'></a>
 The RSEM computation generates two primary output files containing the abundance estimation information:
 
   RSEM.isoforms.results  : EM read counts per Trinity transcript
