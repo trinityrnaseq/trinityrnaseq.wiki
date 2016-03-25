@@ -8,7 +8,15 @@ The Trinity software does not come pre-packaged with any of these software tools
 
 >If you have multiple RNA-Seq data sets that you want to compare (eg. different tissues sampled from a single organism), be sure to **generate a single Trinity assembly** and to then run the abundance estimation separately for each of your samples.
 
-## Estimating Transcript Abundance
+# Table of Contents
+
+* [Estimating Transcript Abundance](#estimating-transcript-abundance)
+  * [Alignment based abundance estimation methods](#alignment-based-abundance-estimation-methods)
+    * [RSEM](#RSEM)
+
+
+
+## Estimating Transcript Abundance (#estimating-transcript-abundance)
 
 The Trinity toolkit comes with a script to facilitate running your choice of the above tools to quantitate transcript abundance:
 
@@ -130,10 +138,10 @@ Any of the abundance estimation methods will provide transcript-level estimates 
 The estimated fragment counts are generally needed by many differential expression analysis tools that use count-based statistical models, and the normalized expression values (FPKM or TPM) are used almost everywhere else, such as plotting in heatmaps.
 
 
-## Alignment-based abundance estimation methods
+## Alignment-based abundance estimation methods (#alignment-based-abundance-estimation-methods)
 The alignment step generates the file 'bowtie.bam', which is then fed directly into either RSEM or eXpress.  Note, if parameter '--coordsort_bam ' is set, the process also generates a 'bowtie.csorted.bam' file, which is a coordinate-sorted bam file that can be used for visualization using IGV.
 
-### RSEM output
+### RSEM (#RSEM)
 The RSEM computation generates two primary output files containing the abundance estimation information:
 
   RSEM.isoforms.results  : EM read counts per Trinity transcript
