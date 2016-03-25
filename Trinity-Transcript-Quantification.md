@@ -20,7 +20,7 @@ The Trinity software does not come pre-packaged with any of these software tools
 
 
 
-## Estimating Transcript Abundance <a id='estimating-transcript-abundance'></a>
+## Estimating Transcript Abundance <a id='#estimating-transcript-abundance'></a>
 
 The Trinity toolkit comes with a script to facilitate running your choice of the above tools to quantitate transcript abundance:
 
