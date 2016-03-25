@@ -324,3 +324,46 @@ The linear regression allows us to extrapolate (based on the Y-intercept) that w
 In summary, this is not a method to accurately estimate the true number of expressed genes, but rather to better understand the approximate number of genes that are best supported by the expression data, which is sometimes far fewer than the total number of 'transcripts' or 'genes' produced as part of the resulting assembly.  
 
 Another approach for exploring this is to estimate the [E90 transcript count](Transcriptome-Contig-Nx-and-ExN50-stats).
+
+
+## Filtering Transcripts Based on Expression Values
+
+Most downstream analyses should be applied to the entire set of assembled transcripts, including functional annotation and differential expression analysis.  
+
+If you do decide that you want to filter transcripts to exclude those that are lowly expressed, you can use the following script:
+
+    %  $TRINITY_HOME/util/filter_low_expr_transcripts.pl 
+
+    ##########################################################################################
+    #
+    #  --matrix|m <string>            expression matrix (TPM or FPKM, *not* raw counts)
+    #
+    #  --transcripts|t <string>       transcripts fasta file (eg. Trinity.fasta)
+    #
+    #
+    #  # expression level filter:
+    #
+    #     --min_expr_any <float>      minimum expression level required across any sample (default: 0)
+    #
+    #  # Isoform-level filtering
+    #
+    #     --min_pct_dom_iso <int>         minimum percent of dominant isoform expression (default: 0)
+    #          or  
+    #     --highest_iso_only          only retain the most highly expressed isoform per gene (default: off)
+    #                                 (mutually exclusive with --min_pct_iso param)
+    #
+    #     # requires gene-to-transcript mappings
+    #
+    #     --trinity_mode              targets are Trinity-assembled transcripts
+    #         or
+    #     --gene_to_trans_map <string>   file containing gene-to-transcript mappings
+    #                                    (format is:   gene(tab)transcript )
+    #
+    #########################################################################################
+
+
+
+The input to the script is the matrix of transcript expression values (this would ideally be your TPM matrix - or TMM-normalized TPM matrix), and your assembled transcripts fasta file.   Depending on the parameters you choose, you can filter based on minimum transcript expression levels, require some minimum percent expression of the dominant isoform, or simply retain the single most highly expressed isoform for each gene.  
+
+>Be cautious in filtering transcripts solely based on expression values, as you can easily discard biologically relevant transcripts from your data.  Ideally, any filtering would consider a combination of expression values and functional annotation data, and filtering is currently more of an art than a science, and again, simply not needed in most circumstances unless you have a very clear objective in doing so.
+
