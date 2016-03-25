@@ -18,7 +18,7 @@ The Trinity software does not come pre-packaged with any of these software tools
     * [kallisto output](#kallisto-output)
     * [salmon output](#salmon-output)
 * [Building transcript and gene expression matrices](#building-expression-matrices)
-* [Counting expressed transcripts and genes](counting-expressed-genes)
+* [Counting expressed transcripts and genes](#counting-expressed-genes)
 * [Filtering Transcripts Based on Expression Values](#filtering-transcripts)
 
 <a name='#estimating-transcript-abundance'></a>
