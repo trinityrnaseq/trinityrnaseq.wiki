@@ -19,8 +19,8 @@ The Trinity software does not come pre-packaged with any of these software tools
     * [salmon output](#salmon-output)
 
 
-[](#estimating-transcript-abundance)
-## Estimating Transcript Abundance 
+
+## Estimating Transcript Abundance <a id='estimating-transcript-abundance'></a>
 
 The Trinity toolkit comes with a script to facilitate running your choice of the above tools to quantitate transcript abundance:
 
