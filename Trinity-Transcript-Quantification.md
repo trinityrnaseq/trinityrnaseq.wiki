@@ -146,8 +146,9 @@ The estimated fragment counts are generally needed by many differential expressi
 ## Alignment-based abundance estimation methods 
 The alignment step generates the file 'bowtie.bam', which is then fed directly into either RSEM or eXpress.  Note, if parameter '--coordsort_bam ' is set, the process also generates a 'bowtie.csorted.bam' file, which is a coordinate-sorted bam file that can be used for visualization using IGV.
 
+(#rsem-output)
 
-### [RSEM](#rsem-output)
+### [RSEM]
 The RSEM computation generates two primary output files containing the abundance estimation information:
 
   RSEM.isoforms.results  : EM read counts per Trinity transcript
@@ -383,4 +384,3 @@ If you do decide that you want to filter transcripts to exclude those that are l
 The input to the script is the matrix of transcript expression values (this would ideally be your TPM matrix - or TMM-normalized TPM matrix), and your assembled transcripts fasta file.   Depending on the parameters you choose, you can filter based on minimum transcript expression levels, require some minimum percent expression of the dominant isoform, or simply retain the single most highly expressed isoform for each gene.  
 
 >Be cautious in filtering transcripts solely based on expression values, as you can easily discard biologically relevant transcripts from your data.  Ideally, any filtering would consider a combination of expression values and functional annotation data, and filtering is currently more of an art than a science, and again, simply not needed in most circumstances unless you have a very clear objective in doing so.
-
