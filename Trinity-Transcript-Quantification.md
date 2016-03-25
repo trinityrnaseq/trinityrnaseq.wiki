@@ -142,8 +142,7 @@ Any of the abundance estimation methods will provide transcript-level estimates 
 The estimated fragment counts are generally needed by many differential expression analysis tools that use count-based statistical models, and the normalized expression values (FPKM or TPM) are used almost everywhere else, such as plotting in heatmaps.
 
 
-[](#alignment-based-abundance-estimation-methods)
-## Alignment-based abundance estimation methods 
+## Alignment-based abundance estimation methods <a id='alignment-based-abundance-estimation-methods'></a>
 The alignment step generates the file 'bowtie.bam', which is then fed directly into either RSEM or eXpress.  Note, if parameter '--coordsort_bam ' is set, the process also generates a 'bowtie.csorted.bam' file, which is a coordinate-sorted bam file that can be used for visualization using IGV.
 
 
@@ -168,8 +167,7 @@ The output for the isoforms file looks like so:
 |TRINITY_DN106_c1_g1_i1|  TRINITY_DN106_c1_g1|     339|     81.68|   0.00|    0.00|    0.00|    0.00|
 
 
-[](#express-output)
-### eXpress output
+### eXpress output <a id='express-output'></a>
 
 The eXpress runner also generates two files:
 
@@ -180,8 +178,8 @@ Each includes the estimated counts, FPKM, and TPM measures, in addition to a lar
 
 ## Alignment-free abundance estimation methods
 
-[](#kallisto-output)
-### kallisto
+
+### kallisto <a id='kallisto-output'></a>
 
 The kallisto runner similarly generates two files:
 
@@ -201,8 +199,7 @@ The format of the output is short and sweet, providing the key essential metrics
 |TRINITY_DN19_c0_g1_i1|   283|     61.0618| 10|      5299.91|
 
 
-[](#salmon-output)
-### Salmon
+### Salmon <a id='salmon-output'></a>
 
 Likewise, after running salmon you'll find output files:
 
