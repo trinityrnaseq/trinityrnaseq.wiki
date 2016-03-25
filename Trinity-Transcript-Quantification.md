@@ -12,7 +12,11 @@ The Trinity software does not come pre-packaged with any of these software tools
 
 * [Estimating Transcript Abundance](#estimating-transcript-abundance)
   * [Alignment based abundance estimation methods](#alignment-based-abundance-estimation-methods)
-    * [RSEM](#rsem-abundance-estimation)
+    * [RSEM output](#rsem-abundance-estimation)
+    * [eXpress output](#express-output)
+
+    * [kallisto output](#kallisto-output)
+    * [salmon output](#salmon-output)
 
 
 [](#estimating-transcript-abundance)
@@ -142,7 +146,8 @@ The estimated fragment counts are generally needed by many differential expressi
 ## Alignment-based abundance estimation methods 
 The alignment step generates the file 'bowtie.bam', which is then fed directly into either RSEM or eXpress.  Note, if parameter '--coordsort_bam ' is set, the process also generates a 'bowtie.csorted.bam' file, which is a coordinate-sorted bam file that can be used for visualization using IGV.
 
-[](#rsem-abundance-estimation)
+
+[](#rsem-output)
 ### RSEM 
 The RSEM computation generates two primary output files containing the abundance estimation information:
 
@@ -163,6 +168,7 @@ The output for the isoforms file looks like so:
 |TRINITY_DN106_c1_g1_i1|  TRINITY_DN106_c1_g1|     339|     81.68|   0.00|    0.00|    0.00|    0.00|
 
 
+[](#express-output)
 ### eXpress output
 
 The eXpress runner also generates two files:
@@ -174,6 +180,7 @@ Each includes the estimated counts, FPKM, and TPM measures, in addition to a lar
 
 ## Alignment-free abundance estimation methods
 
+[](#kallisto-output)
 ### kallisto
 
 The kallisto runner similarly generates two files:
@@ -194,6 +201,7 @@ The format of the output is short and sweet, providing the key essential metrics
 |TRINITY_DN19_c0_g1_i1|   283|     61.0618| 10|      5299.91|
 
 
+[](#salmon-output)
 ### Salmon
 
 Likewise, after running salmon you'll find output files:
