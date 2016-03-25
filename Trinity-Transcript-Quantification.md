@@ -148,7 +148,7 @@ The alignment step generates the file 'bowtie.bam', which is then fed directly i
 
 (#rsem-output)
 
-### [RSEM]
+### RSEM output
 The RSEM computation generates two primary output files containing the abundance estimation information:
 
   RSEM.isoforms.results  : EM read counts per Trinity transcript
