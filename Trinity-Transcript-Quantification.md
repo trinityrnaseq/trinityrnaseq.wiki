@@ -10,14 +10,16 @@ The Trinity software does not come pre-packaged with any of these software tools
 
 # Table of Contents
 
-* [Estimating Transcript Abundance](#estimating-transcript-abundance)
+* [Estimating transcript abundance](#estimating-transcript-abundance)
   * [Alignment based abundance estimation methods](#alignment-based-abundance-estimation-methods)
     * [RSEM output](#rsem-output)
     * [eXpress output](#express-output)
   * [Alignment-free abundance estimation methods](#alignment-free-abundance-estimation)
     * [kallisto output](#kallisto-output)
     * [salmon output](#salmon-output)
-
+* [Building transcript and gene expression matrices](#building-expression-matrices)
+* [Counting expressed transcripts and genes](counting-expressed-genes)
+* [Filtering Transcripts Based on Expression Values](#filtering-transcripts)
 
 <a name='#estimating-transcript-abundance'></a>
 ## Estimating Transcript Abundance 
@@ -222,7 +224,7 @@ and the output format is also short and sweet:
 |TRINITY_DN19_c0_g1_i1|   283|     88.6594| 646.141| 1|
 |TRINITY_DN21_c0_g1_i1|   242|     56.5791| 1012.5|  1|
 
-
+<a name='building-expression-matrices'></a>
 ## Build Transcript and Gene Expression Matrices
 
 Using the transcript and gene-level abundance estimates for each of your samples, construct a matrix of counts and a matrix of normalized expression values using the following script:
@@ -267,6 +269,7 @@ The 'counts.matrix' file is used for downstream analyses of differential express
 
 >Run the above script on the gene-level expression files to generate the corresponding gene count and expression matrices.
 
+<a name='counting-expressed-genes'></a>
 ## Counting Numbers of Expressed Transcripts or Genes
 
 Presumably, a transcript is expressed if it has been assembled from RNA-Seq data, but as we know, transcription can be quite pervasive, and many transcripts, particularly the very lowly expressed ones, have questionable biological significance.  Note that some transcripts may have artificially low (or zero) expression values simply because they are incompletely assembled and do not recruit both pairs of PE reads in order to be properly accounted for during abundance estimation.  If we assume that most biologically relevant transcripts are reasonably well assembled and well quantified by the abundance estimation method used, we might infer the approximate number of expressed genes or transcripts as the number that are expressed above some minimum expression threshold.
@@ -343,7 +346,7 @@ In summary, this is not a method to accurately estimate the true number of expre
 
 Another approach for exploring this is to estimate the [E90 transcript count](Transcriptome-Contig-Nx-and-ExN50-stats).
 
-
+<a name='filtering-transcripts'></a>
 ## Filtering Transcripts Based on Expression Values
 
 Most downstream analyses should be applied to the entire set of assembled transcripts, including functional annotation and differential expression analysis.  
