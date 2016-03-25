@@ -12,7 +12,7 @@ The Trinity software does not come pre-packaged with any of these software tools
 
 * [Estimating Transcript Abundance](#estimating-transcript-abundance)
   * [Alignment based abundance estimation methods](#alignment-based-abundance-estimation-methods)
-    * [RSEM](#RSEM)
+    * [RSEM](#RSEM-abundance-estimation)
 
 
 (#estimating-transcript-abundance)
@@ -138,10 +138,11 @@ Any of the abundance estimation methods will provide transcript-level estimates 
 The estimated fragment counts are generally needed by many differential expression analysis tools that use count-based statistical models, and the normalized expression values (FPKM or TPM) are used almost everywhere else, such as plotting in heatmaps.
 
 
-## Alignment-based abundance estimation methods (#alignment-based-abundance-estimation-methods)
+(#alignment-based-abundance-estimation-methods)
+## Alignment-based abundance estimation methods 
 The alignment step generates the file 'bowtie.bam', which is then fed directly into either RSEM or eXpress.  Note, if parameter '--coordsort_bam ' is set, the process also generates a 'bowtie.csorted.bam' file, which is a coordinate-sorted bam file that can be used for visualization using IGV.
 
-(#RSEM)
+(#RSEM-abundance-estimation)
 ### RSEM 
 The RSEM computation generates two primary output files containing the abundance estimation information:
 
