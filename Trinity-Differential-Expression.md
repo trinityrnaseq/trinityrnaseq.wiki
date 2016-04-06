@@ -97,6 +97,8 @@ Differentially expressed transcripts or genes are identified by running the scri
      ###############################################################################################
 
 
+>Note, be sure your counts matrix filename ends with '.matrix', so it'll be compatible with the downstream analysis script 'analyze_diff_expr.pl' described below.
+
 
 ### Identifying DE Features: No Biological Replicates (Proceed with Caution)
 
