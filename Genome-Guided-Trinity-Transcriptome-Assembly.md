@@ -1,6 +1,6 @@
 #Genome-guided Trinity De novo Transcriptome Assembly 
 
-If a genome sequence is available, Trinity offers a method whereby reads are first aligned to the genome, partitioned according to locus, followed by de novo transcriptome assembly at each locus.
+If a genome sequence is available, Trinity offers a method whereby reads are first aligned to the genome, partitioned according to locus, followed by de novo transcriptome assembly at each locus.  In this use-case, the genome is only being used as a substrate for grouping overlapping reads into clusters that will then be fed into Trinity for de novo transcriptome assembly.  This is very much **unlike** typical genome-guided approaches (eg. cufflinks) where aligned reads are stitched into transcript structures.  Why do this?  It can help in cases where you have paralogs or other genes with shared reads or shared sequences in that the genome can be used to partition the reads according to locus prior to doing any de novo assembly. If you have a highly fragmented draft genome, then you may be better off going with the more typical genome-free de novo transcriptome assembly.
 
 Users must provide read alignments to Trinity as a coordinate-sorted bam file.  Use [GSNAP](http://research-pub.gene.com/gmap/), [TopHat](http://ccb.jhu.edu/software/tophat/index.shtml), [STAR](https://github.com/alexdobin/STAR) or other favorite RNA-Seq read alignment tool to generate the bam file, and be sure it's coordinate sorted by running 'samtools sort' on it.
 
