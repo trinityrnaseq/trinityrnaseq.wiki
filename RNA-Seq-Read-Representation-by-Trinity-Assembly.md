@@ -12,7 +12,7 @@ First, build a bowtie2 index for the transcriptome:
 Then perform the alignment (example for paired-end reads):
 
     bowtie2 --local --no-unal -x Trinity.fasta -q -1 left_reads.fq -2 right_reads.fq \
-         | samtools view -Sb - | samtools sort -no - > bowtie2.nameSorted.bam
+         | samtools view -Sb - | samtools sort -no - - > bowtie2.nameSorted.bam
 
    
 
