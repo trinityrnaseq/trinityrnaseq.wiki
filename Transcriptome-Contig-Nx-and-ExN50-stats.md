@@ -55,7 +55,7 @@ The contig N50 values can often be exaggerated due to an assembly program genera
 You can see that the Nx values based on the single longest isoform per gene are lower than the Nx stats based on all assembled contigs, as expected, and even though the Nx statistic is really not a reliable indicator of the quality of a transcriptome assembly, the Nx value based on using the longest isoform per gene is perhaps better for reasons described above.
 
 
-## Contig ExN50 Statistic
+## Contig Ex90N50 Statistic and Ex90 Transcript Count
 
 An alternative to the Contig Nx statistic that could be considered more appropriate for transcriptome assembly data is the ExN50 statistic.  Here, the N50 statistic is computed as above but limited to the top most highly expressed transcripts that represent x% of the total normalized expression data.   This requires that you've first performed [transcript abundance estimation](Trinity-Transcript-Quantification), and can then be computed like so:
 
@@ -98,7 +98,7 @@ Plotting the Ex value (first column) against the ExN50 value, we see:
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/ExN50_plot.png" width=400 />
 
-Note that our original contig N50 value is 606 bases, and involves all the contigs (E100), but in excluding the many lowly expressed contigs (which tend to also be very short given that low read coverage confounds assembly), most N50 calculations would be substantially greater, ranging from ~2.4 kb to ~3.5 kb.  The maximum value is found near E90 in this data set.  Instead of reporting N50 values that discard read coverage information, we assert the E90N50 value (3.5kb in this example) as a more useful indicator of transcriptome assembly quality than the N50 (606 bases here).   Also note that the E90 number of transcripts (23,471) for which the E90N50 value is computed is just a fraction of the total number of transcripts (1,554,055) assembled and for which the N50 statistic was based.
+Note that our original contig N50 value is 606 bases, and involves all the contigs (E100), but in excluding the many lowly expressed contigs (which tend to also be very short given that low read coverage confounds assembly), most N50 calculations would be substantially greater, ranging from ~2.4 kb to ~3.5 kb.  The maximum value is found near E90 in this data set.  Instead of reporting N50 values that discard read coverage information, **we assert the E90N50 value** (3.5kb in this example) ** as a more useful indicator of transcriptome assembly quality than the N50 ** (606 bases here).   Also note that the **E90 number of transcripts** (23,471) for which the E90N50 value is computed **is just a fraction of the total number of transcripts** (1,554,055) assembled and for which the N50 statistic was based.
 
 The profile of Ex vs. N50 value can be useful indicator as to the overall quality of the assembly.  For example, below is a plot showing the profiles for data sets assembled using a very tiny number of reads up to a number sufficient to derive a quality assembly:
 
