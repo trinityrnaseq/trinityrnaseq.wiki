@@ -25,7 +25,7 @@ Welcome to RNA-Seq de novo assembly!  :)  There are several aspects of de novo a
 
 -  If you want to guestimate 'how many expressed genes/transcripts do I really have?', then examine [counts of transcripts or genes vs. min expression thresholds](Trinity-Transcript-Quantification). This will enable you to count the number that reflect the majority of the reads, excluding counting those that have little read support.  The entries with >= ~1 fpkm or tpm tend to be heavily enriched for transcripts that correspond to what we typically think of as 'genes' in the pre-RNA-Seq era, and what typically are awarded annotation status in genome annotation. 
 
--  If for some reason you do want to filter out those transcripts that have little read support, you can link:abundance_estimation.html#filtering_transcripts[filter them based on the RSEM abundance estimates].
+-  If for some reason you do want to filter out those transcripts that have little read support, you can [filter them based on the RSEM abundance estimates](Trinity-Transcript-Quantification#filtering-transcripts).
 
 -  If you're concerned about having too many isoforms for a given gene, you can use the filtering method above to remove isoforms that are weakly expressed compared to more dominant isoforms.  Also, you can simply perform DE analysis at the 'gene' level in addition to the 'isoform' level, so as to increase your power for DE analysis.  Other methods such as [Corset](http://genomebiology.com/2014/15/7/410) can also be used to regroup relevant transcripts into 'gene' clusters.
 
