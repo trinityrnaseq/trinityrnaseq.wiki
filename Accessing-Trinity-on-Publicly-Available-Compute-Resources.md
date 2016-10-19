@@ -7,4 +7,4 @@
 
 * Unix command-line interface to running Trinity:
 
-   * Trinity is available on XSEDE's [Greenfield](https://www.psc.edu/index.php/resources-for-users/computing-resources/greenfield) server at the [Pittsburgh Supercomputer Center](http://www.psc.edu/). 
+   * Trinity is available to run directly on the large memory nodes of the [Bridges](http://www.psc.edu/index.php/bridges) system at the [Pittsburgh Supercomputing Center](http://www.psc.edu/). 
