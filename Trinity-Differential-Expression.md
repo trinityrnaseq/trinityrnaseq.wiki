@@ -189,7 +189,7 @@ The [Glimma](https://bioconductor.org/packages/release/bioc/html/Glimma.html) so
            --DE_results file.DE_results \
            --counts_matrix file.counts.matrix
 
-Example interactive Glimma plots are available as: [Glimma MA-plot](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/misc/glimma/MA-plot.html) and [Glimma volcano plot](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/misc/glimma/volcano.html).
+Example interactive Glimma plots are available as: [Glimma MA-plot](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/misc/glimma_MA/MA-plot.html) and [Glimma volcano plot](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/misc/glimma_volcano/volcano.html).
 
 
 ## Extracting and clustering differentially expressed transcripts
