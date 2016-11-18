@@ -4,7 +4,7 @@
     * [Accessing Trinity on Publicly Available Compute Resources](Accessing Trinity on Publicly Available Compute Resources)
 * [Running Trinity](Running Trinity)
     * [Genome Guided Trinity Transcriptome Assembly](Genome-Guided-Trinity-Transcriptome-Assembly)
-    * [Genome Annotation](Genome-Annotation-Using-Trinity--and-PASA)
+    * [Gene Structure Annotation of Genomes](Genome-Annotation-Using-Trinity--and-PASA)
 * [Monitoring Progress of a Trinity Run](Trinity-Progress-Monitoring)
 * [Output of Trinity Assembly](Output-of-Trinity-Assembly)
 * [Assembly Quality Assessment](Transcriptome-Assembly-Quality-Assessment)
