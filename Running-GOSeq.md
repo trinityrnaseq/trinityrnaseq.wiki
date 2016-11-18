@@ -69,7 +69,9 @@ See [DE analysis](Trinity-Differential-Expression) for instructions on automatic
 
 ##Output format
 
-Two outputs will be generated, one containing the enriched categories, and another containing the depleted categories (see .enriched and .depleted files).  Each is formatted like so: 
+Two outputs will be generated for each set of genes tested for functional enrichment, one containing the enriched categories, and another containing the depleted categories (see .enriched and .depleted files).    The .enriched file will contain those categories that are found to have enriched representation among that set of genes.  Similarly, the .depleted file will contain those functional categories that are depleted (under-represented) among that very same set of target genes.
+
+Each file is formatted like so: 
 
      category    over_represented_pvalue  under_represented_pvalue  numDEInCat  numInCat  term                 ontology       over_represented_FDR  go_term             gene_ids
      GO:0055114  2.40039957410791e-05     0.999993887954075         29          47        oxidation-reduction  process        BP                    0.0938076153561372  BP                 oxidation-reduction  process            comp1017_c0_seq1,  comp1172_c0_seq1,  comp1251_c0_seq1,  comp1322_c0_seq1,  comp1738_c0_seq1,  comp2681_c0_seq1,  comp2806_c0_seq1,  comp2852_c0_seq1,  comp2866_c0_seq1,  comp2870_c0_seq1,  comp2955_c0_seq1,  comp3495_c0_seq1,  comp4962_c0_seq1,  comp4991_c0_seq1,  comp4997_c0_seq1,  comp5085_c0_seq1,  comp5094_c0_seq1,  comp5115_c0_seq1,  comp5186_c0_seq1,  comp5201_c0_seq1,  comp5225_c0_seq1,  comp5237_c0_seq1,  comp5270_c0_seq1,  comp5317_c0_seq1,  comp5351_c0_seq1,  comp5402_c0_seq1,  comp5770_c0_seq1,  comp5963_c0_seq1,  comp935_c0_seq1
