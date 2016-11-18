@@ -129,7 +129,9 @@ where condA-rep1, condA-rep2, condB-rep1, etc..., are all column names in the 'c
 Any of the available methods support analyses containing biological replicates.  Here, for example, we again choose voom within the limma package.
 
       $TRINITY_HOME/Analysis/DifferentialExpression/run_DE_analysis.pl \
-       --matrix counts.matrix --method voom --samples_file samples_described.txt 
+              --matrix counts.matrix \
+              --method voom \
+              --samples_file samples_described.txt 
     
 
 By default, each pairwise sample comparison will be performed.  If you want to restrict the pairwise comparisons, provide the list of the comparisons to perform to the --contrasts parameter (see usage info above).
