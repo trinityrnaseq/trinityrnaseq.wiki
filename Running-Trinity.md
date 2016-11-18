@@ -70,8 +70,10 @@ Usage info is as follows:
      #                                        see '--quality_trimming_params' under full usage info for tailored settings.
      #                                  
      #
-     #  --normalize_reads               :run in silico normalization of reads. Defaults to max. read coverage of 50.
+     #  --no_normalize_reads            :Do *not* run in silico normalization of reads. Defaults to max. read coverage of 50.
      #                                       see '--normalize_max_read_cov' under full usage info for tailored settings.
+     #                                       (note, as of Sept 21, 2016, normalization is on by default)
+     #
      #     
      #
      #  --output <string>               :name of directory for output (will be
