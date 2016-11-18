@@ -205,10 +205,7 @@ we find the output files (P or U specified accordingly as described above):
     reads.right.fq.gz.P.qtrim.gz
     reads.right.fq.gz.U.qtrim.gz
 
-and Trinity merges the P and U sets together for use with assembly:
-
-    reads.left.fq.gz.PwU.qtrim.fq  
-    reads.right.fq.gz.PwU.qtrim.fq
+and Trinity will leverage the properly paired (P) reads for assembly, after first running the in silico normalization on the trimmed reads as described below.
 
 <a name="insilinorm"></a>
 ### Assembling Large RNA-Seq Data Sets (hundreds of millions to billions of reads)
