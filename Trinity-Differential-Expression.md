@@ -124,6 +124,7 @@ Be sure to have a tab-delimited 'samples_described.txt' file that describes the 
 
 where condA-rep1, condA-rep2, condB-rep1, etc..., are all column names in the 'counts.matrix' generated earlier (see top of page). Your sample names that group the replicates are user-defined here.
 
+>Note, this can be the same samples.txt file used with Trinity assembly, containing the extra column(s) with paths to the fastq files.  The file paths aren't essential here, though.
 
 Any of the available methods support analyses containing biological replicates.  Here, for example, we again choose voom within the limma package.
 
