@@ -13,7 +13,7 @@ Afterwards, you may want to build the additional plugin components that provide 
 
 Additional tools required for running Trinity include:
 
-- [bowtie-1](http://bowtie-bio.sourceforge.net/index.shtml)
+- [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml)
 
 Trinity has been tested and is supported on Linux.
 
@@ -29,64 +29,24 @@ To test your installation of Trinity, try assembling the small sample data set p
 
 Trinity has many parallel-components, all of which can benefit from having multiple CPUs on a single server, but there are also cases such as in Chrysalis and Butterfly where tens of thousands to hundreds of thousands of commands can be executed in parallel, each having independent inputs and outputs.  These naively-parallel commands can be most efficiently computed in the context of a compute farm, submitting each of the commands (or batches of them) to individual nodes on the computing grid.  
 
-There are several different computing grid job management systems that are in common use. Trinity supports LSF, SGE, SLURM, and PBS.  To leverage one, simply run 'Trinity --grid_conf your_conf_file.txt', where your_conf_file.txt is a very simple configuration file that indicates parameters for the grid job submission. For example, at the Broad and using LSF, a configuration file might contain the following:
+To launch the parallel jobs onto your computing grid, you (simply?) need to have a way of launching a set of commands onto your computing platform.  This should be a script that you have (or write) that can take a single parameter:  a file that contains the list of commands to execute.   It should also ensure that all commands complete successfully.  Specify the path to your script via the '--grid_exec' parameter.  This is described in the Trinity usage (under Trinity --show_full_usage_info) as so:
 
 
-    #-------------------------------------------------------------------------------------------
-    # grid type: 
-    grid=LSF
-       
-    # template for a grid submission
-    cmd=bsub -q regevlab -R "rusage[mem=10]"
-    # note -e error.file -o out.file are set internally, so dont set them in the above cmd. 
-     
-    # uses the LSF feature to pre-exec and check that the file system is mounted before executing.
-    # this helps when you have some misbehaving grid nodes that lost certain file mounts.
-    mount_test=T
-     
-    ##########################################################################################
-    # settings below configure the Trinity job submission system, not tied to the grid itself.
-    ##########################################################################################
-     
-    # number of grid submissions to be maintained at steady state by the Trinity submission system 
-    max_nodes=500
-     
-    # number of commands that are batched into a single grid submission job.
-    cmds_per_node=100
-    
-    #--------------------------------------------------------------------------------------------
+    #  --grid_exec <string>                 :your command-line utility for submitting jobs to the grid.
+    #                                        This should be a command line tool that accepts a single parameter:
+    #                                        ${your_submission_tool} /path/to/file/containing/commands.txt
+    #                                        and this submission tool should exit(0) upon successful 
+    #                                        completion of all commands.
+    #
+    #  --grid_node_CPU <int>                number of threads for each parallel process to leverage. (default: 1)
+    #
+    #  --grid_node_max_memory <string>         max memory targeted for each grid node. (default: 1G)
+    #
+    #            The --grid_node_CPU and --grid_node_max_memory are applied as 
+    #              the --CPU and --max_memory parameters for the Trinity jobs run in 
+    #              Trinity Phase 2 (assembly of read clusters)
+    #
+    #
 
 
-where the above indicates that LSF is the grid type (either LSF or SGE are supported), the queue to submit to is our 'regevlab' named queue, and memory is set to 10 gigabytes. Up to 500 jobs will be submitted at any given time (throttled by the Trinity-included job management system), and the jobs are batched at 10 commands per submission (so, for example, 10 butterfly jobs will be submitted as a single grid job, each being executed serially).
-
-For SGE, at the Broad Institute, we might specify a configuration:
-
-    #--------------------------------------------------------------------------------------------
-    # grid type: 
-    grid=SGE
-    # template for a grid submission
-    cmd=qsub -V -cwd
-    # number of grid submissions to be maintained at steady state by the Trinity submission system 
-    max_nodes=500
-    # number of commands that are batched into a single grid submission job.
-    cmds_per_node=1
-    #--------------------------------------------------------------------------------------------
-
-where, SGE is indicated as the grid type.  We don't need to specify a queue name, apparently, as it gets submitted to the default queue, and the default memory allocation is sufficient. The project_code can also be left blank unless your SGE configuration requires it.  The maximum number of nodes to throttle the jobs at (500) and the number of commands executed in a single grid job (10) is the same as what we show above for our LSF configuration.
-
-Likewise, for SLURM, we have:
-
-    #---------------------------------------------------------------------------------------------
-    # grid type: 
-    grid=SLURM
-    # template for a grid submission
-    cmd=sbatch -p queue_name --mem=10000 --time=02:00:00 
-    # number of grid submissions to be maintained at steady state by the Trinity submission system 
-    max_nodes=4000
-    # number of commands that are batched into a single grid submission job.
-    cmds_per_node=20
-    #----------------------------------------------------------------------------------------------
-
-
-Example configuration files are provided under $TRINITY_HOME/htc_conf
-
+If you're interested in using a flexible grid submission system to facilitate such submissions to a computing platform, you might have a look at <http://hpcgridrunner.github.io/>.  
