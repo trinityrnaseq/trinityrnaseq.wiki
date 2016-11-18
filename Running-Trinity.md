@@ -156,7 +156,22 @@ If you have multiple sets of fastq files, such as corresponding to multiple tiss
              --right condA_2.fq.gz,condB_2.fq.gz,condC_2.fq.gz \
              --CPU 6  
 
-Also note that fastq files can be gzip-compressed as shown above, in which case they should require a '.gz' extension.
+or better yet, create a 'samples.txt' file that describes the data like so:
+
+
+     #      --samples_file <string>         tab-delimited text file indicating biological replicate relationships.
+     #                                   ex.
+     #                                        cond_A    cond_A_rep1    A_rep1_left.fq    A_rep1_right.fq
+     #                                        cond_A    cond_A_rep2    A_rep2_left.fq    A_rep2_right.fq
+     #                                        cond_B    cond_B_rep1    B_rep1_left.fq    B_rep1_right.fq
+     #                                        cond_B    cond_B_rep2    B_rep2_left.fq    B_rep2_right.fq
+
+This same samples file can then be used later on with other downstream analysis steps, including expression quantification and differential expression analysis.
+
+
+>note that fastq files can be gzip-compressed as shown above, in which case they should require a '.gz' extension.
+
+
 
 <a name="typical_options"></a>
 ## Options to Consider when Running Trinity 
