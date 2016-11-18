@@ -198,17 +198,24 @@ and Trinity merges the P and U sets together for use with assembly:
 <a name="insilinorm"></a>
 ### Assembling Large RNA-Seq Data Sets (hundreds of millions to billions of reads)
 
-If you have especially large RNA-Seq data sets involving many hundreds of millions of reads to billions of reads, consider performing an in silico normalization of the full data set using 'Trinity --normalize_reads'.  The default normalization process should work well for most data sets. If you prefer to manually set normalization-related parameters, you can find the options under the full Trinity usage info:
+>Note, as of Nov, 2016, in silico normalization in Trinity happens by default.
 
-     ################################################################################
-     ####  In silico Read Normalization Options ###
-     #
-     #  --normalize_max_read_cov <int>       defaults to 50
-     #  --normalize_by_read_set              run normalization separate for each pair of fastq files,
-     #                                       then one final normalization that combines the individual normalized reads.
-     #                                       Consider using this if RAM limitations are a consideration.
-     #
-     ################################################################################
+If you have especially large RNA-Seq data sets involving many hundreds of millions of reads to billions of reads, in silico normalization is a necessity.
+
+Options related to in silico normalization include:
+
+    #  --no_normalize_reads            :Do *not* run in silico normalization of reads. Defaults to max. read coverage of 50.
+    #                                       see '--normalize_max_read_cov' under full usage info for tailored settings.
+    #                                       (note, as of Sept 21, 2016, normalization is on by default)
+    #
+    ################################################################################ 
+    ####  In silico Read Normalization Options ###
+    #
+    #  --normalize_max_read_cov <int>       defaults to 50
+    #  --normalize_by_read_set              run normalization separate for each pair of fastq files,
+    #                                       then one final normalization that combines the individual normalized reads.
+    #                                       Consider using this if RAM limitations are a consideration.
+    #
 
 
 If you are interested in running the normalization utility outside of Trinity, you can run it directly as described: [Trinity Insilico Normalization](Trinity Insilico Normalization).  
