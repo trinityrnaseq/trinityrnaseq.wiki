@@ -2,7 +2,7 @@
 
 <img src="https://www.docker.com/sites/default/files/moby.svg" width=500 />
 
-If you have Docker installed, you can pull our image from DockerHub, which contains Trinity and all software used for downstream analyses supported within the larger Trinity framework.
+If you have [Docker](https://www.docker.com/) installed, you can pull our image from DockerHub, which contains Trinity and all software used for downstream analyses supported within the larger Trinity framework.
 
 Pull the latest Docker image for Trinity like so:
 
