@@ -18,17 +18,7 @@ Run Trinity like so (eg. as shown where with a very small test data set):
 
 ## Downstream analyses using Dockerized Trinity:
 
-If you want to run downstream analysis steps as supported within the Trinity framework, first examine where Trinity is installed within the Docker container (which will differ depending on the latest release):
-
-    % docker run trinityrnaseq/trinityrnaseq env |grep TRINITY
-
-.
-
-    TRINITY_VERSION=Trinity-v2.3.2
-    TRINITY_CO=b54dc4d
-    TRINITY_HOME=/usr/local/src/trinityrnaseq
-
-Based on the environmental variables shown above, you can see that Trinity is installed at '/usr/local/src/trinityrnaseq'.
+Trinity is installed in the Docker container at '/usr/local/src/trinityrnaseq'.
 
 Just use that path to access all tools installed within Trinity.
 
