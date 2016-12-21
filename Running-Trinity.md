@@ -5,7 +5,7 @@ Quick links:
 -  [Quality trimming using Trimmomatic](#trimmomatic)
 -  [In silico normalization of reads](#insilinorm)
 -  [Minimizing Falsely Fused Transcripts Derived from Gene Dense Genomes](#jaccard_clip)
-
+-  [Adapting Trinity to a computing grid for massively parallel processing](#grid_conf)
 
 <a name='running_trinity'></a>
 #Running Trinity
@@ -250,7 +250,7 @@ If your transcriptome RNA-seq data are derived from a gene-dense compact genome,
 >Note, by using strand-specific RNA-Seq data alone, you should greatly mitigate the incorrect fusion of minimally overlapping transcripts.
 
 <a name="grid_conf"></a>
-## [OPTIONAL] Adapting Trinity to a computing grid for parallel processing of naively parallel steps
+## [OPTIONAL] Adapting Trinity to a computing grid for massively parallel processing of embarrassingly parallel steps
 
 Trinity has many parallel-components, all of which can benefit from having multiple CPUs on a single server, but there are also cases such as in Chrysalis and Butterfly where tens of thousands to hundreds of thousands of commands can be executed in parallel, each having independent inputs and outputs.  These naively-parallel commands can be most efficiently computed in the context of a compute farm, submitting each of the commands (or batches of them) to individual nodes on the computing grid.  
 
