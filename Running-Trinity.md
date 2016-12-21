@@ -1,3 +1,13 @@
+Quick links:
+-  [Running Trinity](#running_trinity)
+-  [Strand-specific Assembly](#strand_specific_assembly)
+-  [A typical Trinity command](#typical_trinity_command_line)
+-  [Quality trimming using Trimmomatic](#trimmomatic)
+-  [In silico normalization of reads](#insilinorm)
+-  [Minimizing Falsely Fused Transcripts Derived from Gene Dense Genomes](#jaccard_clip)
+
+
+<a name='running_trinity'></a>
 #Running Trinity
 
 Trinity is run via the script: 'Trinity' found in the base installation directory.
@@ -110,7 +120,7 @@ Usage info is as follows:
      ###############################################################################
 
 
-
+<a name='strand_specific_assembly'>
 Trinity performs best with strand-specific data, in which case sense and antisense transcripts can be resolved.  For protocols on strand-specific RNA-Seq, see: [Borodina T, Adjaye J, Sultan M. A strand-specific library preparation protocol for RNA sequencing. Methods Enzymol. 2011;500:79-98. PubMed PMID: 21943893](http://www.ncbi.nlm.nih.gov/pubmed/21943893).
 
 
@@ -233,7 +243,7 @@ Options related to in silico normalization include:
 If you are interested in running the normalization utility outside of Trinity, you can run it directly as described: [Trinity Insilico Normalization](Trinity Insilico Normalization).  
 
 <a name="jaccard_clip"></a>
-### Minimizing Fusion Transcripts Derived from Gene Dense Genomes (using --jaccard_clip) 
+### Minimizing Falsely Fused Transcripts Derived from Gene Dense Genomes (using --jaccard_clip) 
 
 If your transcriptome RNA-seq data are derived from a gene-dense compact genome, such as from fungal genomes, where transcripts may often overlap in UTR regions, you can minimize fusion transcripts by leveraging the '--jaccard_clip' option if you have paired reads.  Trinity will examine the consistency of read pairings and fragment transcripts at positions that have little read-pairing support.  In expansive genomes of vertebrates and plants, this is unnecessary and not recommended.  In compact fungal genomes, it is highly recommended.  As part of this analysis, reads are aligned to the Inchworm contigs, read pairings are examined across the Inchworm contigs, and contigs are clipped at positions of low pairing support.  These clipped Inchworm contigs are then fed into Chrysalis for downstream processing.  
 
