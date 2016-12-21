@@ -265,3 +265,9 @@ To launch the parallel jobs onto your computing grid, you (simply?) need to have
 
 
 If you're interested in using a flexible grid submission system to facilitate such submissions to a computing platform, you might have a look at <http://hpcgridrunner.github.io/>.  
+
+If you use [HPC GridRunner](http://hpcgridrunner.github.io) with Trinity, the command would look like so:
+
+    Trinity ...  --grid_exec "/path/to/hpc_cmds_GridRunner.pl --grid_conf your_grid_conf -c"
+
+See the [HPC GridRunner documentation](http://hpcgridrunner.github.io) for info related to configuring it for use with your compute farm.  So far, we've had successful reports of use with LSF, SGE, SLURM, and PBS, and example configurations are provided.
