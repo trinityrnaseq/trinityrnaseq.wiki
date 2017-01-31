@@ -251,7 +251,7 @@ Using the transcript and gene-level abundance estimates for each of your samples
     # Usage:  $TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method <method>  sample1.results sample2.results ...
     # Required:
     #
-    #  --est_method <string>           RSEM|eXpress|kallisto  (needs to know what format to expect)
+    #  --est_method <string>           RSEM|eXpress|kallisto|salmon  (needs to know what format to expect)
     #
     # Options:
     #
