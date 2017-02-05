@@ -12,6 +12,7 @@
     * [Counting Full-length Transcripts](Counting-Full-Length-Trinity-Transcripts)
     * [RNA-Seq Read Representation](RNA-Seq-Read-Representation-by-Trinity-Assembly)
     * [Contig Nx and ExN50 stats](Transcriptome Contig Nx and ExN50 stats)
+    * [Examine strand-specificity of reads](Examine-Strand-Specificity)
 * [Downstream Analyses](Post-Transcriptome-Assembly-Downstream-Analyses)
     * [Transcript Quantification](Trinity-Transcript-Quantification)
     * [QC Samples and Bio Replicates](QC-Samples-and-Biological-Replicates)
