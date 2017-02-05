@@ -13,7 +13,7 @@ Then, examine the distribution of strand-specificity - looking at the distributi
 
 This will generate a data table and a pdf plot showing the distribution of the ratio computed for each contig:
 
-         (plus_strand - minus_strand)/total
+         (plus_strand - minus_strand) / total
 
 based on the orientation of the first read of each RNA-Seq fragment.  
 
