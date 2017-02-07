@@ -24,6 +24,30 @@ Example data tables and corresponding plots are shown below for different data c
 
 Example data table:
 
+    #transcript               plus_strand_1stReads  minus_strand_1stReads  total_reads  diff_ratio
+    TRINITY_DN4743_c2_g9_i2   67251                 75742                  142993       -0.059
+    TRINITY_DN3140_c0_g2_i1   30326                 32768                  63094        -0.039
+    TRINITY_DN4633_c1_g3_i1   28114                 26549                  54663        0.029
+    TRINITY_DN4382_c0_g1_i1   19946                 20993                  40939        -0.026
+    TRINITY_DN4566_c0_g2_i1   20232                 18057                  38289        0.057
+    TRINITY_DN1432_c0_g1_i1   16724                 18159                  34883        -0.041
+    TRINITY_DN4888_c0_g1_i1   15508                 16726                  32234        -0.038
+    TRINITY_DN4744_c5_g3_i1   14500                 16904                  31404        -0.077
+    TRINITY_DN4733_c6_g21_i1  15967                 14721                  30688        0.041
+    TRINITY_DN4736_c4_g9_i1   15188                 15257                  30445        -0.002
+    TRINITY_DN5011_c0_g1_i1   12907                 13673                  26580        -0.029
+
+
+
+and the 'diff_ratio' values plotted according to top cumulative quantiles of total numbers of reads.
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/strand_specificity_analysis_DS.png" width=400 />
+
+
+## Strand specificity (dUTP approach, --SS_lib_type RF)
+
+Example data table:
+
     #transcript                 plus_strand_1stReads  minus_strand_1stReads  total_reads  diff_ratio
     TRINITY_DN14418_c1_g5_i1    31                    98783                  98814        -0.999
     TRINITY_DN13820_c0_g1_i1    30                    80623                  80653        -0.999
@@ -38,27 +62,6 @@ Example data table:
     TRINITY_DN13058_c0_g1_i1    592                   38763                  39355        -0.970
 
 
-and the 'diff_ratio' values plotted according to top cumulative quantiles of total numbers of reads.
-
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/strand_specificity_analysis_DS.png" width=400 />
-
-
-## Strand specificity (dUTP approach, --SS_lib_type RF)
-
-Example data table:
-
-    #transcript               plus_strand_1stReads  minus_strand_1stReads  total_reads  diff_ratio
-    TRINITY_DN4743_c2_g9_i2   67251                 75742                  142993       -0.059
-    TRINITY_DN3140_c0_g2_i1   30326                 32768                  63094        -0.039
-    TRINITY_DN4633_c1_g3_i1   28114                 26549                  54663        0.029
-    TRINITY_DN4382_c0_g1_i1   19946                 20993                  40939        -0.026
-    TRINITY_DN4566_c0_g2_i1   20232                 18057                  38289        0.057
-    TRINITY_DN1432_c0_g1_i1   16724                 18159                  34883        -0.041
-    TRINITY_DN4888_c0_g1_i1   15508                 16726                  32234        -0.038
-    TRINITY_DN4744_c5_g3_i1   14500                 16904                  31404        -0.077
-    TRINITY_DN4733_c6_g21_i1  15967                 14721                  30688        0.041
-    TRINITY_DN4736_c4_g9_i1   15188                 15257                  30445        -0.002
-    TRINITY_DN5011_c0_g1_i1   12907                 13673                  26580        -0.029
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/strand_specificity_analysis_RF.png" width=400 /> 
 
