@@ -6,7 +6,9 @@
 * [Running Trinity](Running Trinity)
     * [Genome Guided Trinity Transcriptome Assembly](Genome-Guided-Trinity-Transcriptome-Assembly)
     * [Gene Structure Annotation of Genomes](Genome-Annotation-Using-Trinity--and-PASA)
-* [Monitoring Progress of a Trinity Run](Trinity-Progress-Monitoring)
+* Trinity process and resource monitoring
+    * [Monitoring Progress During a Trinity Run](Trinity-Progress-Monitoring)
+    * [Examining Resource Usage at the End of a Trinity Run](Trinity-Runtime-Profiling)
 * [Output of Trinity Assembly](Output-of-Trinity-Assembly)
 * [Assembly Quality Assessment](Transcriptome-Assembly-Quality-Assessment)
     * [Counting Full-length Transcripts](Counting-Full-Length-Trinity-Transcripts)
