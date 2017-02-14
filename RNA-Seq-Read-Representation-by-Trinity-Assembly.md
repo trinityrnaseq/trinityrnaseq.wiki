@@ -33,3 +33,26 @@ To get alignment statistics, run the following on the name-sorted bam file:
 
 A typical Trinity transcriptome assembly will have the vast majority of all reads mapping back to the assembly, and ~70-80% of the mapped fragments found mapped as proper pairs.
 
+## Visualize read support using IGV
+
+The [Integrative Genomics Viewer](http://software.broadinstitute.org/software/igv/) is useful for visualizing read support across any of the Trinity assemblies.   The bowtie2 alignments generated above, which are currently sorted by read name, can be re-sorted according to coordinate, indexed, and then viewed along with the Trinity assemblies using the IGV browser as follows.
+
+    # sort the alignments by coordinate
+    samtools sort bowtie2.nameSorted.bam -o bowtie2.coordSorted.bam
+
+    # index the coordinate-sorted bam file
+    samtools index bowtie2.coordSorted.bam
+
+    # index the Trinity.fasta file
+    samtools faidx Trinity.fasta
+
+    # view the aligned reads along the Trinity assembly reference contigs.
+    # note, you can do this by using the various graphical menu options in IGV (load genome 'Trinity.fasta', load file 'bowtie2.coordSorted.bam'), or you can use the command-line tool like so:
+    
+    igv.sh -g `pwd`/Trinity.fasta  `pwd`/bowtie2.coordSorted.bam
+
+>Note, the above assumes that the Trinity.fasta and bowtie2.coordSorted.bam files are in your current working directory.
+
+And you can then go to any Trinity assembly of interest and examine the read (and paired-end) support.  An example region of a long Trinity transcript contig is shown below.
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/igv_view_trinity_reads.png" width=800 />
