@@ -18,6 +18,6 @@ and
 
     collectl.plot.pdf
 
-View the pdf to examine the resource usage vs. run time.  For example:
+View the pdf to examine the resource usage vs. run time.  For example, here's the progress monitoring view for processing 10M PE 76 base mouse fastq files through Trinity.
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/collectl_montoring.png">
