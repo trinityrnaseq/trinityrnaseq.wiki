@@ -5,7 +5,7 @@
     * [Run Trinity using Docker](Trinity-in-Docker)
 * [Running Trinity](Running Trinity)
     * [Genome Guided Trinity Transcriptome Assembly](Genome-Guided-Trinity-Transcriptome-Assembly)
-    * [Gene Structure Annotation of Genomes](Genome-Annotation-Using-Trinity--and-PASA)
+    * [Gene Structure Annotation of Genomes](Genome-Structure-Annotation-Using-Trinity--and-PASA)
 * Trinity process and resource monitoring
     * [Monitoring Progress During a Trinity Run](Trinity-Progress-Monitoring)
     * [Examining Resource Usage at the End of a Trinity Run](Trinity-Runtime-Profiling)
