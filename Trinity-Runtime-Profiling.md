@@ -20,4 +20,8 @@ and
 
 View the pdf to examine the resource usage vs. run time.  For example, here's the progress monitoring view for processing 10M PE 76 base mouse fastq files through Trinity.
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/collectl_montoring.png">
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/collectl_montoring_mouse10M.png">
+
+and another example using 50 M PE reads:
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/collectl_montoring_mouse50M.png">
