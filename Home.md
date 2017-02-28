@@ -53,6 +53,8 @@ Join and add discussions at the Trinityrnaseq-users Google group: <https://group
 
 ##Referencing Trinity
 
+<img src="http://www.nature.com/nbt/journal/v29/n7/images/homecover.gif" />
+
 Trinity can be referenced as:
 
 - Grabherr MG, Haas BJ, Yassour M, Levin JZ, Thompson DA, Amit I, Adiconis X, Fan L, Raychowdhury R, Zeng Q, Chen Z, Mauceli E, Hacohen N, Gnirke A, Rhind N,
