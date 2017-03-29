@@ -51,7 +51,7 @@ Trinity run-time depends on a number of factors including the number of reads to
 
 RNA-Seq data downloaded from SRA tends to exist in a .sra file that needs to be converted to fastq file format.  This can be done using the [SRA Toolkit](http://www.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?cmd=show&f=software&m=software&s=software) like so:
 
-      SRA_TOOLKIT/fastq-dump --defline-seq '@$sn[_$rn] /$ri' --split-files file.sra
+      SRA_TOOLKIT/fastq-dump --defline-seq '@$sn[_$rn]/$ri' --split-files file.sra
 
 <a name="ques_computing_grid"></a>
 ##How can I run this in parallel on a computing grid?
