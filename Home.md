@@ -1,8 +1,8 @@
-#RNA-Seq De novo Assembly Using Trinity
+# RNA-Seq De novo Assembly Using Trinity
 
 ![TrinityCompositeLogo](https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/TrinityCompositeLogo.png)
 
-##Quick Guide for the Impatient
+## Quick Guide for the Impatient
 
 Trinity assembles transcript sequences from Illumina RNA-Seq data.
 
@@ -18,7 +18,7 @@ Find assembled transcripts as:  'trinity_out_dir/Trinity.fasta'
 
 Use the documentation links in the right-sidebar to navigate this documentation, and contact our [Google group for technical support](#contact_us).
 
-##Intro to Trinity
+## Intro to Trinity
 
 Trinity, developed at the [Broad Institute](http://www.broadinstitute.org) and the [Hebrew University of Jerusalem] (http://www.cs.huji.ac.il), represents a novel method for the efficient and robust de novo reconstruction of transcriptomes from RNA-seq data. Trinity combines three independent software modules: Inchworm, Chrysalis, and Butterfly, applied sequentially to process large volumes of RNA-seq reads. Trinity partitions the sequence data into many individual de Bruijn graphs, each representing the transcriptional complexity at a given gene or locus, and then processes each graph independently to extract full-length splicing isoforms and to tease apart transcripts derived from paralogous genes.  Briefly, the process works like so:
 
@@ -45,13 +45,13 @@ The Trinity software package can be downloaded [here on GitHub](https://github.c
 Also, hands-on tutorials for Trinity and Tuxedo are available as part of our [RNA-Seq Analysis Workshop](https://github.com/trinityrnaseq/RNASeq_Trinity_Tuxedo_Workshop/wiki).
 
 <a name='contact_us'></a>
-##Contact Us
+## Contact Us
 
 Questions, suggestions, comments, etc?
 
 Join and add discussions at the Trinityrnaseq-users Google group: <https://groups.google.com/forum/#!forum/trinityrnaseq-users>.
 
-##Referencing Trinity
+## Referencing Trinity
 
 <img src="http://www.nature.com/nbt/journal/v29/n7/images/homecover.gif" />
 
