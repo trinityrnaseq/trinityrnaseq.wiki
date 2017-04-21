@@ -1,4 +1,4 @@
-#Genome-guided Trinity De novo Transcriptome Assembly 
+# Genome-guided Trinity De novo Transcriptome Assembly 
 
 If a genome sequence is available, Trinity offers a method whereby reads are first aligned to the genome, partitioned according to locus, followed by de novo transcriptome assembly at each locus.  In this use-case, the genome is only being used as a substrate for grouping overlapping reads into clusters that will then be separately fed into Trinity for de novo transcriptome assembly.  This is very much **unlike** typical genome-guided approaches (eg. cufflinks) where aligned reads are stitched into transcript structures and where transcript sequences are reconstructed based on the reference genome sequence.  Here, transcripts are reconstructed based on the actual read sequences.
 
