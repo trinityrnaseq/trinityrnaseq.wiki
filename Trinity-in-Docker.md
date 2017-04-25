@@ -1,6 +1,6 @@
 # Run Trinity Using Docker
 
-<img src="https://www.docker.com/sites/default/files/moby.svg" width=500 />
+<img src="https://s3.amazonaws.com/media-p.slid.es/uploads/602799/images/3238125/moby.svg" width=500 />
 
 If you have [Docker](https://www.docker.com/) installed, you can pull [our image from DockerHub](https://hub.docker.com/r/trinityrnaseq/trinityrnaseq/), which contains Trinity and all software used for downstream analyses supported within the larger Trinity framework.
 
