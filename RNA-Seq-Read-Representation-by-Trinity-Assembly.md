@@ -6,13 +6,13 @@ In order to comprehensively capture read alignments, we run the process below.  
 
 First, build a bowtie2 index for the transcriptome:
 
-
     bowtie2-build Trinity.fasta Trinity.fasta
 
 Then perform the alignment (example for paired-end reads) to just capture the read alignment statistics.  
 
     bowtie2 -p 10 -q -x Trinity.fasta -1 reads_1.fq -2 reads_2.fq  2>&1 1> /dev/null | tee align_stats.txt
 
+.
 
     76201190 reads; of these:
       76201190 (100.00%) were paired; of these:
