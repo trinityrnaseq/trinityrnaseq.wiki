@@ -9,25 +9,28 @@ First, build a bowtie2 index for the transcriptome:
 
     bowtie2-build Trinity.fasta Trinity.fasta
 
-Then perform the alignment (example for paired-end reads):
+Then perform the alignment (example for paired-end reads) to just capture the read alignment statistics.  
 
-    bowtie2 --local --no-unal -x Trinity.fasta -q -1 left_reads.fq -2 right_reads.fq \
-         |  samtools view -Sb -@ 2  |  samtools sort -@ 2 -m 1G -n -o bowtie2.nameSorted.bam 
+    bowtie2 -p 10 -q -x Trinity.fasta -1 reads_1.fq -2 reads_2.fq  2>&1 1> /dev/null | tee align_stats.txt
 
->Note, adjust the multithreading '-@' and memory block size '-m' to your liking.
 
-To get alignment statistics, run the following on the name-sorted bam file:
+    76201190 reads; of these:
+      76201190 (100.00%) were paired; of these:
+        18166307 (23.84%) aligned concordantly 0 times
+        17026716 (22.34%) aligned concordantly exactly 1 time
+        41008167 (53.82%) aligned concordantly >1 times
+        ----
+        18166307 pairs aligned concordantly 0 times; of these:
+          1769907 (9.74%) aligned discordantly 1 time
+        ----
+        16396400 pairs aligned 0 times concordantly or discordantly; of these:
+          32792800 mates make up the pairs; of these:
+            15287552 (46.62%) aligned 0 times
+            3874965 (11.82%) aligned exactly 1 time
+            13630283 (41.56%) aligned >1 times
+    89.97% overall alignment rate
 
-       $TRINITY_HOME/util/SAM_nameSorted_to_uniq_count_stats.pl bowtie2.nameSorted.bam
-
-    #read_type	count	pct
-    proper_pairs	23383	79.62
-    improper_pairs	3676	12.52  (left and right reads align, but to different contigs due to fragmentation)
-    left_only	1199	4.08
-    right_only	1112	3.79
-
-    Total aligned rnaseq fragments: 29370
-
+>Note, if you want to actually capture the aligned reads into a file, you can adjust your command accordingly, but in the above usage, we're simply interested in the mapping statistics alone. Also, with the above parameters, even though multiple read mappings are counted in the report above, they may not be output into a resulting bam file.  Examine your bowtie2 parameter usage to determine what will be reported in the alignment output file if you do wish to retain these alignments.
 
 
 A typical Trinity transcriptome assembly will have the vast majority of all reads mapping back to the assembly, and ~70-80% of the mapped fragments found mapped as proper pairs.
