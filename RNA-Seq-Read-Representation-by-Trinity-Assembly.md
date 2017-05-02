@@ -34,7 +34,7 @@ Then perform the alignment (example for paired-end reads) to just capture the re
 >Note, if you want to actually capture the aligned reads into a file, you can adjust your command accordingly, but in the above usage, we're simply interested in the mapping statistics alone. Also, with the above parameters, even though multiple read mappings are counted in the report above, they may not be output into a resulting bam file.  Examine your bowtie2 parameter usage to determine what will be reported in the alignment output file if you do wish to retain these alignments.
 
 
-A typical Trinity transcriptome assembly will have the vast majority of all reads mapping back to the assembly, and ~70-80% of the mapped fragments found mapped as proper pairs.
+A typical Trinity transcriptome assembly will have the vast majority of all reads mapping back to the assembly, and ~70-80% of the mapped fragments found mapped as proper pairs (yielding concordant alignments 1 or more times to the reconstructed transcriptome).
 
 ## Visualize read support using IGV
 
