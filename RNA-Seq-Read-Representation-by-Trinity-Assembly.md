@@ -10,7 +10,8 @@ First, build a bowtie2 index for the transcriptome:
 
 Then perform the alignment (example for paired-end reads) to just capture the read alignment statistics.  
 
-    bowtie2 -p 10 -q -x Trinity.fasta -1 reads_1.fq -2 reads_2.fq  2>&1 1> /dev/null | tee align_stats.txt
+    bowtie2 -p 10 -q -x Trinity.fasta -1 reads_1.fq -2 reads_2.fq  \
+         2>&1 1> /dev/null | tee align_stats.txt
 
 .
 
