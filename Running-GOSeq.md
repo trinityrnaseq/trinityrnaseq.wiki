@@ -67,7 +67,7 @@ and then use that file when creating the gene lengths file:
 See [DE analysis](Trinity-Differential-Expression) for instructions on automatically running GO-Seq on significantly DE features.
 
 
-##Output format
+## Output format
 
 Two outputs will be generated for each set of genes tested for functional enrichment, one containing the enriched categories, and another containing the depleted categories (see .enriched and .depleted files).    The .enriched file will contain those categories that are found to have enriched representation among that set of genes.  Similarly, the .depleted file will contain those functional categories that are depleted (under-represented) among that very same set of target genes.
 
