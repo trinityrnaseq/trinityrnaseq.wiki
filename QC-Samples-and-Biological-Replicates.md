@@ -1,4 +1,4 @@
-#Quality Check Your Samples and Biological Replicates
+# Quality Check Your Samples and Biological Replicates
 
 Once you've performed transcript quantification for each of your biological replicates, it's good to examine the data to ensure that your biological replicates are well correlated, and also to investigate relationships among your samples.  If there are any obvious discrepancies among your sample and replicate relationships such as due to accidental mis-labeling of sample replicates, or strong outliers or batch effects, you'll want to identify them before proceeding to subsequent data analyses (such as differential expression).  
 
@@ -8,11 +8,11 @@ The Trinity toolkit includes a script 'PtR' (pronounced Peter, and stands for Pe
 
 2. a 'samples.txt' file, with tab-delimited format:
 
-      condition_A_name     replicate_A1_name
-      condition_A_name     replicate_A2_name
-
-      condition_B_name     replicate_B1_name
-      condition_B_name     replicate_B2_name
+>      condition_A_name     replicate_A1_name
+>      condition_A_name     replicate_A2_name
+>
+>      condition_B_name     replicate_B1_name
+>      condition_B_name     replicate_B2_name
 
 and the replicate names should match identically to the column headers of your 'TMM.EXPR.matrix' and 'counts.matrix' files.
 
