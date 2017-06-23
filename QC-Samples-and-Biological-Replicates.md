@@ -50,8 +50,9 @@ and a replicate Pearson correlation heatmap:
 
 Now let's compare replicates across all samples.  Run PtR to generate a correlation matrix for all sample replicates like so:
 
-     %  $TRINITY_HOME/Analysis/DifferentialExpression/PtR --matrix Trinity_trans.counts.matrix \
-                                       -s samples.txt --log2 --sample_cor_matrix
+     %  $TRINITY_HOME/Analysis/DifferentialExpression/PtR \
+              --matrix Trinity_trans.counts.matrix \
+              -s samples.txt --log2 --sample_cor_matrix
 
 which generates file 'counts.matrix.minCol10.minRow10.log2.sample_cor_matrix.pdf'
 
