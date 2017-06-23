@@ -62,10 +62,13 @@ As you can see in the above, the replicates are more highly correlated within sa
 
 Another important analysis method to explore relationships among the sample replicates is Principal Component Analysis (PCA).  You can generate a PCA plot like so:
 
-     %  $TRINITY_HOME/Analysis/DifferentialExpression/PtR --matrix Trinity_trans.counts.matrix \
-        -s samples.txt --log2 --prin_comp 3
+     %  $TRINITY_HOME/Analysis/DifferentialExpression/PtR \
+        --matrix Trinity_trans.counts.matrix \
+        -s samples.txt --min_rowSums 10 --log2 \
+        --CPM --center_rows \
+        --prin_comp 3 
 
-This generates a file 'counts.matrix.minCol10.minRow10.log2.principal_components.pdf'.
+This generates a file 'Trinity_trans.counts.matrix.minRow10.CPM.log2.prcomp.principal_components.pdf'.
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/PCA.png" width=400 /> 
 
