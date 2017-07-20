@@ -52,7 +52,7 @@ Now let's compare replicates across all samples.  Run PtR to generate a correlat
 
      %  $TRINITY_HOME/Analysis/DifferentialExpression/PtR \
               --matrix Trinity_trans.counts.matrix \
-              -s samples.txt --log2 --sample_cor_matrix
+              -s samples.txt --log2 --CPM --sample_cor_matrix
 
 which generates file 'counts.matrix.minCol10.minRow10.log2.sample_cor_matrix.pdf'
 
