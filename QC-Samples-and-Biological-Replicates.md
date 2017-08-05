@@ -26,7 +26,9 @@ and the replicate names should match identically to the column headers of your '
 Run PtR like so to compare the biological replicates for each of your samples.
 
       % $TRINITY_HOME/Analysis/DifferentialExpression/PtR --matrix counts.matrix \
-                      --samples samples.txt --CPM --log2 --compare_replicates
+                      --samples samples.txt --CPM --log2 \
+                      --min_rowSums 10 \
+                      --compare_replicates
 
 Here, PtR reads in the matrix of counts, performs a counts-per-million (CPM) data transformation followed by a log2 transform, and then generates a multi-page pdf file (named ${sample}.rep_compare.pdf) for each of your samples, including several useful plots:
 
@@ -52,6 +54,7 @@ Now let's compare replicates across all samples.  Run PtR to generate a correlat
 
      %  $TRINITY_HOME/Analysis/DifferentialExpression/PtR \
               --matrix Trinity_trans.counts.matrix \
+              --min_rowSums 10 \
               -s samples.txt --log2 --CPM --sample_cor_matrix
 
 which generates file 'counts.matrix.minCol10.minRow10.log2.sample_cor_matrix.pdf'
