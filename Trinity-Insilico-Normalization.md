@@ -1,15 +1,11 @@
 # Trinity's In silico Read Normalization 
 
 
-Large RNA-Seq data sets, such as those exceeding 300M pairs, are best suited for in silico normalization prior to running Trinity, in order to reduce memory requirements and greatly improve upon runtimes.
+Large RNA-Seq data sets, such as those exceeding 300M pairs, are best suited for in silico normalization prior to running Trinity.
 
-Note, if you want to perform normalization of reads as part of the Trinity assembly process, you can now simply run 
+>Note, all recent versions of Trinity will perform in silico normalization by default.  You can turn it off with Trinity --no_normalize_reads
 
-     % $TRINITY_HOME/Trinity --normalize_reads <... other assembly params ...>' 
-
-and do not have to execute the process separately as outlined below.
-
-However, if you decide you'd prefer to run the normalization separately, you can do so as follows:
+If for any reason, you'd like to normalize data separately, you can do so as follows:
 
      %  $TRINITY_HOME/util/insilico_read_normalization.pl 
 
@@ -78,7 +74,7 @@ Ideally, the process would be run as follows:
 
 To roughly halve memory requirements but take almost twice as long to run, remove the '--PARALLEL_STATS' parameter.  In this case, the left.fq and right.fq files will be examined separately instead of in parallel.
 
-##Results 
+## Results 
 
 Normalized versions of the reads will be written, with file names corresponding to the original files but with an added extension to indicate the targeted maximum coverage levels.
 
@@ -90,7 +86,7 @@ You can run the normalization process on the sample data provided like so:
 
      %  ./test_PE_normalization.sh
 
-##References
+## References
 
 The algorithm used for in silico read normalization is described in the http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3875132/bin/NIHMS537313-supplement-supplementary_text.pdf [supplement] to our http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3875132/ [Nature Protocol paper (Nat Protoc. Aug 2013; 8(8): 10.1038/nprot.2013.084)].
 
