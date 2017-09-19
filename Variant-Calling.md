@@ -2,7 +2,12 @@
 
 In Trinity, we provide a script to automatically run the [GATK pipeline for variant calling](https://software.broadinstitute.org/gatk/documentation/article.php?id=3891) using supertranscripts.
 
-The Trinity software does not come pre-packaged with any of these software tools, so be sure to download and install any that you wish to use. The tools should be available via your PATH setting or a variable to the tool's installation path (so, typing 'which samtools' or 'which STAR', and 'echo $PICARD' or 'echo $GATK'  on the linux command line returns the path to where the tool is installed on your system).
+Be sure to download and install both Picard and GATK:
+
+* download/install [Picard](https://github.com/broadinstitute/picard/releases/download/2.12.1/picard.jar) and set the installation directory to the environmental variable ${PICARD_HOME}
+* [GATK](https://software.broadinstitute.org/gatk/download/) and set the installation directory to env var ${GATK_HOME}
+
+In addition to having Trinity installed, you'll require [samtools](http://www.htslib.org/) and the [STAR](https://github.com/alexdobin/STAR/releases) aligner.  Both should be available via your PATH setting  (ex. typing 'which STAR' should return the path to the STAR aligner).
 
 
     % $TRINITY_HOME/util/run_variant_calling.py -h 
