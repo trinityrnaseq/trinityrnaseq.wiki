@@ -7,49 +7,57 @@ Be sure to download and install both Picard and GATK:
 * download/install [Picard](https://github.com/broadinstitute/picard/releases/download/2.12.1/picard.jar) and set the installation directory to the environmental variable ${PICARD_HOME}
 * [GATK](https://software.broadinstitute.org/gatk/download/) and set the installation directory to env var ${GATK_HOME}
 
+>setting environmental variables on the bash shell involves commands like so: 'export PICARD_HOME=/path/to/picard/dir/'
+
 In addition to having Trinity installed, you'll require [samtools](http://www.htslib.org/) and the [STAR](https://github.com/alexdobin/STAR/releases) aligner.  Both should be available via your PATH setting  (ex. typing 'which STAR' should return the path to the STAR aligner).
 
+Once all tools are installed and environmental variables are set according to the above requirements, assuming you have constructed your supertranscripts, you can run the following script to launch the variant calling pipeline:
 
-    % $TRINITY_HOME/util/run_variant_calling.py -h 
 
-    ##################################################################
-    #
-    # Start
-    # usage: run_variant_calling.py [-h] -st SUPERTRANSCRIPT_FILE
-    #                                (-p PAIRED_READS PAIRED_READS | -s SINGLE_READS)
-    #                                -o OUT_PATH [-l READLENGTH] [-t NTHREADS]
-    #                                [-m MAXRAM]
-    #
-    # This script requires you have the following dependencies:
-    # Samtools: "samtools" in your path
-    # Java: "java" in your path
-    # Picard-Tools: "$PICARD" with the path to Picard-Tools's bin
-    # STAR: "STAR" in your path
-    # GATK: "$GATK" with the path to GATK's bin
-    #  
-    # optional arguments:
-    #   -h, --help            show this help message and exit
-    #   -st SUPERTRANSCRIPT_FILE, --supertranscript SUPERTRANSCRIPT_FILE
-    #                         Path to the SuperTranscripts fasta file.
-    #   -p PAIRED_READS PAIRED_READS, --paired PAIRED_READS PAIRED_READS
-    #                         Pair of paired ends read files.
-    #   -s SINGLE_READS, --single SINGLE_READS
-    #                         Single reads file.
-    #   -o OUT_PATH, --output OUT_PATH
-    #                         Path to the folder where to generate the output.
-    #   -l READLENGTH, --readlength READLENGTH
-    #                         Size of the reads (used for STAR --sjdbOverhang). If
-    #                         no value is specified the length of the first read
-    #                         will be used.
-    #   -t NTHREADS, --threads NTHREADS
-    #                         Number of threads to use for tools that are
-    #                         multithreaded.
-    #   -m MAXRAM, --maxram MAXRAM
-    #                         Maximum amount of RAM allowed for STAR's genome
-    #                         generation step (only change if you get an error from
-    #                         STAR complaining about this value).
-    #
-    ###############################################################
+     %   ${TRINITY_HOME}/Analysis/SuperTranscripts/AllelicVariants/run_variant_calling.py 
+
+.
+
+        usage: run_variant_calling.py [-h] --st_fa ST_FA --st_gtf ST_GTF
+                              (-p PAIRED_READS PAIRED_READS | -s SINGLE_READS)
+                              -o OUT_PATH [-l SJDBOVERHANG] [-t NTHREADS]
+                              [-m MAXRAM]
+
+    This script requires you have the following dependencies:
+    Samtools: "samtools" in your path
+    Java: "java" in your path
+    Picard-Tools: "$PICARD_HOME" with the path to Picard-Tools's bin
+    STAR: "STAR" in your path
+    GATK: "$GATK" with the path to GATK's bin
+    
+    optional arguments:
+      -h, --help            show this help message and exit
+      --st_fa ST_FA, --supertranscript_fasta ST_FA
+                            Path to the SuperTranscripts fasta file.
+      --st_gtf ST_GTF, --supertranscript_gtf ST_GTF
+                            Path to the SuperTranscript gtf file.
+      -p PAIRED_READS PAIRED_READS, --paired PAIRED_READS PAIRED_READS
+                            Pair of paired ends read files.
+      -s SINGLE_READS, --single SINGLE_READS
+                            Single reads file.
+      -o OUT_PATH, --output OUT_PATH
+                            Path to the folder where to generate the output.
+      -l SJDBOVERHANG, --sjdbOverhang SJDBOVERHANG
+                            Size of the reads (used for STAR --sjdbOverhang). default=150
+      -t NTHREADS, --threads NTHREADS
+                            Number of threads to use for tools that are multithreaded.
+      -m MAXRAM, --maxram MAXRAM
+                            Maximum amount of RAM allowed for STAR's genome generation step (only change if you get an error from STAR complaining about this value).
+
+
+
+# Example command:
+
+     ${TRINITY_HOME}/Analysis/SuperTranscripts/AllelicVariants/run_variant_calling.py \
+               --st_fa supertranscripts.fasta \
+               --st_gtf supertranscripts.gtf \
+               -p rnaseq_1.fq.gz rnaseq_2.fq.gz \
+               -o variant_calls_outdir
 
 
 # Haplotype Caller output
