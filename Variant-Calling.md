@@ -26,9 +26,9 @@ Once all tools are installed and environmental variables are set according to th
     This script requires you have the following dependencies:
     Samtools: "samtools" in your path
     Java: "java" in your path
-    Picard-Tools: "$PICARD_HOME" with the path to Picard-Tools's bin
+    Picard-Tools: env var "$PICARD_HOME" with the path to Picard-Tools's bin
     STAR: "STAR" in your path
-    GATK: "$GATK" with the path to GATK's bin
+    GATK: env var "$GATK_HOME" with the path to GATK's bin
     
     optional arguments:
       -h, --help            show this help message and exit
