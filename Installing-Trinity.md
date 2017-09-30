@@ -15,8 +15,21 @@ Additional tools required for running Trinity include:
 
 - [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml)
 
-Trinity has been tested and is supported on Linux.
 
+If you want to install Trinity in a central location (not required), you can
+
+    %  make install
+
+and it'll copy the software package to /usr/local/bin/trinityrnaseq-version
+
+You can set the environmental variable TRINITY_HOME to point to this, which will make it easy to access both Trinity as well as supported downstream applications that come bundled with Trinity.  
+
+    %   export TRINITY_HOME=/path/to/trinity/installation/dir
+
+>You can put the above command in your ~/.bashrc file so it'll be available to you by default.
+
+
+Trinity has been tested and is supported on Linux.
 
 To test your installation of Trinity, try assembling the small sample data set provided with Trinity like so:
 
