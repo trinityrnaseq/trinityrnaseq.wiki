@@ -6,6 +6,7 @@ Quick links:
 -  [In silico normalization of reads](#insilinorm)
 -  [Minimizing Falsely Fused Transcripts Derived from Gene Dense Genomes](#jaccard_clip)
 -  [Adapting Trinity to a computing grid for massively parallel processing](#grid_conf)
+-  [Running Trinity in multiple sequential stages](#staged_exec)
 
 <a name='running_trinity'></a>
 #Running Trinity
@@ -281,3 +282,26 @@ If you use [HPC GridRunner](http://hpcgridrunner.github.io) with Trinity, the co
     Trinity ...  --grid_exec "/path/to/hpc_cmds_GridRunner.pl --grid_conf your_grid_conf -c"
 
 See the [HPC GridRunner documentation](http://hpcgridrunner.github.io) for info related to configuring it for use with your compute farm.  So far, we've had successful reports of use with LSF, SGE, SLURM, and PBS, and example configurations are provided.
+
+
+<a name='staged_exec'></a>
+## Running Trinity in multiple sequential stages
+
+If you want to run Trinity in multiple sequential phases, you can do so using the following staged execution:
+
+     # just run the initial in silico normalization step and kmer counting:
+     Trinity (opts) --no_run_inchworm
+
+     # run inchworm, stop before chrysalis
+     Trinity (opts) --no_run_chrysalis
+
+     # run chrysalis, stop before Trinity phase 2 parallel assembly of clustered reads
+     Trinity (opts) --no_distributed_trinity_exec
+
+     # finish the job, running all Phase 2 mini-assemblies in parallel:
+     Trinity (opts) 
+
+>the (opts) just refers to the standard options you would include with trinity, including --seqType, --max_memory, --CPU, etc.
+
+
+
