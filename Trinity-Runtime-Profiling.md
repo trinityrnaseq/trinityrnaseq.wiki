@@ -1,5 +1,7 @@
 # Examining Resource Usage at the End of a Trinity Run
 
+>To make use of progress monitoring, you need to install the Trinity plugins.  Simply type 'make plugins' in the base Trinity installation directory to do this.
+
 To examine a summary report of resources consumed during a complete run of Trinity, you can run Trinity with the '--monitoring' parameter.  This will cause Trinity to run the [collectl](http://collectl.sourceforge.net/) alongside of it to capture resource usage statistics. Collectl polls the operating system to examine CPU, memory, and I/O usage and we capture those data at regular intervals (defined by the Trinity parameter '--monitor_sec', default set to 60 seconds).
 
 The resource usage statistics are collected in a file that is written to '${PWD}/collectl/collectl.dat'.  You can generate a report summary and a viewable plot of resource usage vs. time by running the following once the Trinity job has completed:
