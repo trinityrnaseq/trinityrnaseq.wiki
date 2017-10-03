@@ -53,4 +53,10 @@ An example of such a multiple alignment view is shown below:
     TRINITY_DN22_c0_g2_i3   TTACCCAAAGAAGGAACTTCCCTTCTTCATCCTCTTCACTGCTGGACTGTGCTCCTTCACAGCCATGCTGGCCCTCCTGACACATCAGTTTCCGGAACTT
 
 
+## Next steps
+Now that you have SuperTranscripts, follow on with our protocols for:
+
+* [Differential Transcript (exon) Usage on SuperTranscripts Using DEX-Seq](DiffTranscriptUsage) 
+* [Calling allelic variants on SuperTranscripts using GATK](Variant-Calling)
+
  
