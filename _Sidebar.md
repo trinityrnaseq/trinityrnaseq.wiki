@@ -18,7 +18,7 @@
 * [Downstream Analyses](Post-Transcriptome-Assembly-Downstream-Analyses)
     * [Transcript Quantification](Trinity-Transcript-Quantification)
     * [QC Samples and Bio Replicates](QC-Samples-and-Biological-Replicates)
-    * [Differential Expression](Trinity-Differential-Expression)
+    * [Differential Transcript or Gene Expression](Trinity-Differential-Expression)
     * [Coding Region Identification](Coding-Region-Identification-in-Trinity-Assemblies)
     * [Functional Annotation of Transcripts](Functional-Annotation-of-Transcripts)
     * [Gene Ontology term functional category enrichments](Running-GOSeq)
