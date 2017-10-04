@@ -1,6 +1,6 @@
 # Differential Transcript Usage via SuperTranscripts
 
-Using SuperTranscripts, we can explore differential transcript usage (DTU).  Differential transcript usage analysis is complementary to differential gene expression (DGE) and differential transcript expression (DTE) analysis.  For details on how DTU, DGE, and DTE compare, see ["Differential analyses for RNA-seq: transcript-level estimates improve gene-level inferences" by Soneson, Love, and Robinson; F1000 2016](https://f1000research.com/articles/4-1521/v2).  A figure from this paper shown below illustrates the differences between them.
+Using [SuperTranscripts](SuperTranscripts), we can explore differential transcript usage (DTU).  Differential transcript usage analysis is complementary to differential gene expression (DGE) and differential transcript expression (DTE) analysis.  For details on how DTU, DGE, and DTE compare, see ["Differential analyses for RNA-seq: transcript-level estimates improve gene-level inferences" by Soneson, Love, and Robinson; F1000 2016](https://f1000research.com/articles/4-1521/v2).  A figure from this paper shown below illustrates the differences between them.
 
 <img src="images/DGE_DTE_DTU.png" width=250 />
 
