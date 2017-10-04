@@ -1,4 +1,4 @@
-#Trinity: Frequently Asked Questions
+# Trinity: Frequently Asked Questions
 
 - [There are too many transcripts! What do I do?](#ques_why_so_many_transcripts)
 - [What computing resources are required?](#ques_comp_resources_required)
@@ -13,7 +13,7 @@
 
 
 <a name="ques_why_so_many_transcripts"></a>
-##There are too many transcripts!  What do I do?
+## There are too many transcripts!  What do I do?
 
 Welcome to RNA-Seq de novo assembly!  :)  There are several aspects of de novo assembled transcripts to be aware of:
 
@@ -35,38 +35,38 @@ Welcome to RNA-Seq de novo assembly!  :)  There are several aspects of de novo a
 -  If you have compelling reasons for filtering, please share them with us on our [Trinity google forum](https://groups.google.com/forum/#!forum/trinityrnaseq-users), and we'll update our documentation accordingly!
 
 <a name="ques_comp_resources_required"></a>
-##What computing resources are required?
+## What computing resources are required?
 
 Ideally, you will have access to a large-memory server, roughly having ~1G of RAM per 1M reads to be assembled.  The memory usage mostly depends on the complexity of the RNA-Seq data set, specifically on the number of unique k-mers.  If you do not have access to a high-memory server, [other freely available options are available](Accessing-Trinity-on-Publicly-Available-Compute-Resources).
 
 <a name="ques_how_long"></a>
-##How long should this take?
+## How long should this take?
 
 Trinity run-time depends on a number of factors including the number of reads to be assembled and the complexity of the transcript graphs.  The assembly from start to finish can take anywhere from ~1/2 hour to 1 hour per million reads (your mileage may vary).  If you have a large data set, be sure to use the --normalize_reads parameter to greatly improve run times.
 
 
 
 <a name="ques_sra_fq_conversion"></a>
-##How do I use reads I downloaded from SRA?
+## How do I use reads I downloaded from SRA?
 
 RNA-Seq data downloaded from SRA tends to exist in a .sra file that needs to be converted to fastq file format.  This can be done using the [SRA Toolkit](http://www.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?cmd=show&f=software&m=software&s=software) like so:
 
       SRA_TOOLKIT/fastq-dump --defline-seq '@$sn[_$rn]/$ri' --split-files file.sra
 
 <a name="ques_computing_grid"></a>
-##How can I run this in parallel on a computing grid?
+## How can I run this in parallel on a computing grid?
 
 The initial Inchworm and Chrysalis steps currently need to be run on a single server, however parts of Chrysalis and all of Butterfly can be run as naive parallel processes on a computing grid. Both SGE and LSF are currently supported. Configuring Trinity for leveraging these grid-computing platforms is described [here](Installing-Trinity#grid_conf).
 
 
 <a name="ques_reads_in_assembly"></a>
-##How do I identify the specific reads that were incorporated into the transcript assemblies?
+## How do I identify the specific reads that were incorporated into the transcript assemblies?
 
 Currently, the mappings of reads to transcripts are not reported.  To obtain this information, we recommend realigning the reads to the assembled transcripts [Bowtie](using http://bowtie-bio.sourceforge.net/index.shtml). Capturing both properly paired read alignments and single unpaired alignments can be captured and quantified as described [here](RNA-Seq-Read-Representation-by-Trinity-Assembly).
 
 
 <a name="ques_mult_seq_libraries"></a>
-##How do I combine multiple libraries in a single Trinity run? Or, how do I combine paired and single reads?
+## How do I combine multiple libraries in a single Trinity run? Or, how do I combine paired and single reads?
 
 If you have RNA-Seq data from multiple libraries and you want to run them all through Trinity in a single pass, simply combine all your left.fq files into one left.fq file, and combine all right.fq files into one right.fq file. Then run Trinity using these separately concatenated left and right input files.  
 
@@ -76,7 +76,7 @@ There is no good way to combine strand-specific data with non-strand-specific da
 
 
 <a name="ques_bad_alloc"></a>
-##Trinity process died due to 'std::bad_alloc'
+## Trinity process died due to 'std::bad_alloc'
 
 This is an indicator that the process ran out of available RAM. If you have more RAM resources to make available to Trinity, then simply rerun your original Trinity command with the altered resources allocated and it should resume approximately where it left off.  
 
@@ -84,7 +84,7 @@ If you are resource limited, please consider running Trinity [here](Accessing-Tr
 
 
 <a name="ques_butterfly_GC_thread_fail"></a>
-##Butterfly fails with java Error: Cannot create GC thread. Out of system resources.
+## Butterfly fails with java Error: Cannot create GC thread. Out of system resources.
 
 There are a couple reasons why this error message might creep up.
 
@@ -93,6 +93,6 @@ There are a couple reasons why this error message might creep up.
 2.  *NUMA architecture*:  one of our users found that the java invocation required: -XX:ParallelGCThreads=<Numerical Thread Count>, otherwise it would try to use too many threads.
 
 <a name="ques_combine_SS_w_DS_reads"></a>
-##Can I combine strand-specific and non-strand-specific reads? 
+## Can I combine strand-specific and non-strand-specific reads? 
 
 You can do so, but you wouldn't be able to benefit as from the strand-specificity, since you'll need to run Trinity in non-strand-specific mode.
