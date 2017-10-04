@@ -30,7 +30,7 @@ Trinity, developed at the [Broad Institute](http://www.broadinstitute.org) and t
 
 ## Trinity Publications
 
-Trinity was published in [Nature Biotechnology](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3571712/).  Our protocol for transcriptome assembly and downstream analysis is published in [Nature Protocols] (http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3875132/), although we always have the most current instructional material available here at the Trinity website.
+Trinity was published in [Nature Biotechnology](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3571712/).  Our protocol for transcriptome assembly and downstream analysis is published in [Nature Protocols](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3875132/), although we always have the most current instructional material available here at the Trinity website.
 
 ## Trinity Software Downloads
 
