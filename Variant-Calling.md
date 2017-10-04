@@ -71,7 +71,7 @@ For additional filtering, please refer to the [GATK VariantFiltration documentat
 
 You can import the SuperTranscripts fasta file in as the reference genome in IGV along with the SuperTranscripts annotations (gtf), and then load in the STAR-aligned reads (Aligned.sortedByCoord.out.bam) and variants (vcf file) to visualize the variant calls and the read evidence underlying those variant predictions.  An example view is below:
 
-<img src="images/superTranscripts_VarCalling.png" width=400 />
+<img src="images/superTranscripts_VarCalling.png" width=600 />
 
 
 
