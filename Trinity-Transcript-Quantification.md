@@ -246,12 +246,20 @@ Using the transcript and gene-level abundance estimates for each of your samples
 
     $TRINITY_HOME/util/abundance_estimates_to_matrix.pl 
 
-    ############################################################
+    ####################################################################################
     #
-    # Usage:  $TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method <method>  sample1.results sample2.results ...
+    # Usage:  trinityrnaseq/util/abundance_estimates_to_matrix.pl --est_method <method>  sample1.results sample2.results ...
+    #
+    #      or  trinityrnaseq/util/abundance_estimates_to_matrix.pl --est_method <method> --quant_files file.listing_target_files.txt
+    #
+    #      Note, if only a single input file is given, it's expected to contain the paths to all the target abundance estimation files.
+    #
     # Required:
-    #
+    #            
     #  --est_method <string>           RSEM|eXpress|kallisto|salmon  (needs to know what format to expect)
+    #
+    #  --gene_trans_map <string>           the gene-to-transcript mapping file. (if you don't want gene estimates, indicate 'none'.
+    #
     #
     # Options:
     #
@@ -260,29 +268,34 @@ Using the transcript and gene-level abundance estimates for each of your samples
     #  --name_sample_by_basedir             name sample column by dirname instead of filename
     #      --basedir_index <int>            default(-2)
     #
-    #  --out_prefix <string>                default: 'matrix'
+    #  --out_prefix <string>                default: value for --est_method
     #
-    ############################################################
+    #  --quant_files <string>              file containing a list of all the target files.
+    #
+    ######################################################################################
+
 
 
 
 For example, suppose you have two samples (sampleA and sampleB), and you ran kallisto to estimate transcript abundances, you might generate matrices like so:
 
     $TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method kallisto \
-        --out_prefix trans_counts \
+        --gene_trans_map Trinity.fasta.gene_trans_map \
+        --out_prefix kallisto \
         --name_sample_by_basedir \
          sampleA/abundance.tsv \
          sampleB/abundance.tsv 
 
 which would generate the following three files:
 
-      trans_counts.counts.matrix  : the estimated RNA-Seq fragment counts (raw counts)
-      trans_counts.TPM.not_cross_norm  : a matrix of TPM expression values (not cross-sample normalized)
-      trans_counts.TMM.EXPR.matrix : a matrix of TMM-normalized expression values
+      kallisto.isoform.counts.matrix  : the estimated RNA-Seq fragment counts (raw counts)
+      kallisto.isoform.TPM.not_cross_norm  : a matrix of TPM expression values (not cross-sample normalized)
+      kallisto.isoform.TMM.EXPR.matrix : a matrix of TMM-normalized expression values
 
 The 'counts.matrix' file is used for downstream analyses of differential expression.  The TMM.EXPR.matrix file is used as the gene expression matrix in most other analyses.  For information on the importance of TMM (or cross-sample normalization in general), see [Robinson & Oshlack, Genome Biology 2010](http://www.genomebiology.com/2010/11/3/R25) and [Dillies et al., Brief Bioinf, 2012](http://bib.oxfordjournals.org/content/14/6/671.long).
 
->Run the above script on the gene-level expression files to generate the corresponding gene count and expression matrices.
+>When you include the --gene_trans_map file above, it will automatically generate the gene-level count and expression matrices, using the 'scaledTPM' method as described in [txImport](http://bioconductor.org/packages/release/bioc/html/tximport.html) but implemented here directly in the Trinity script.  This 'scaledTPM' method for estimating gene counts accounts for differences in isoform lengths that could otherwise lead to false gene DE reporting under situations where it is differential transcript usage (DTU) as opposed to differential gene expression (DGE) occurring. See [Soneson et al., F1000 Research, 2016](https://f1000research.com/articles/4-1521/v2) for details.
+
 
 <a name='counting-expressed-genes'></a>
 ## Counting Numbers of Expressed Transcripts or Genes
