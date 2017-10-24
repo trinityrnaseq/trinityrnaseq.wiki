@@ -90,7 +90,21 @@ There are a couple reasons why this error message might creep up.
 
 1.  *all memory has been consumed on the machine*.  Each butterfly process wants to reserve 10G of maximum heap space.  If there's less than 10G of free memory on the machine per butterfly (--CPU setting), then java may not be able to initialize (depends on your OS configuration).  Try reducing the --CPU setting and rerunning your Trinity command. It should resume where it left off.
 
-2.  *NUMA architecture*:  one of our users found that the java invocation required: -XX:ParallelGCThreads=<Numerical Thread Count>, otherwise it would try to use too many threads.
+2.  Your server might be configured to allow only limited numbers of processes per user.  Check your hardware configuration like so:
+
+    cat /etc/security/limits.conf 
+    *               soft    memlock         unlimited
+    *               hard    memlock         unlimited
+    *               soft    stack           unlimited
+    *               hard    stack           unlimited
+    *                  -    nofile          131072
+    *               soft    nproc           unlimited
+    *               hard    nproc           unlimited
+
+There are various ways to deal with restricted settings (Google can help).
+
+
+3.  *NUMA architecture*:  one of our users found that the java invocation required: -XX:ParallelGCThreads=<Numerical Thread Count>, otherwise it would try to use too many threads.
 
 <a name="ques_combine_SS_w_DS_reads"></a>
 ## Can I combine strand-specific and non-strand-specific reads? 
