@@ -92,14 +92,17 @@ There are a couple reasons why this error message might creep up.
 
 2.  Your server might be configured to allow only limited numbers of processes per user.  Check your hardware configuration like so:
 
-    cat /etc/security/limits.conf 
-                   soft    memlock         unlimited
-                   hard    memlock         unlimited
-                   soft    stack           unlimited
-                   hard    stack           unlimited
-                      -    nofile          131072
-                   soft    nproc           unlimited
-                   hard    nproc           unlimited
+```
+    %  cat /etc/security/limits.conf 
+
+     soft    memlock         unlimited
+     hard    memlock         unlimited
+     soft    stack           unlimited
+     hard    stack           unlimited
+        -    nofile          131072
+     soft    nproc           unlimited
+     hard    nproc           unlimited
+```
 
 There are various ways to deal with restricted settings (Google can help).
 
