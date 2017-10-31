@@ -1,4 +1,4 @@
-#Trinity Transcript Quantification
+# Trinity Transcript Quantification
 
 There are now several methods available for estimating transcript abundance in a genome-free manner, and these include alignment-based methods (aligning reads to the transcript assembly) and alignment-free methods (typically examining k-mer abundances in the reads and in the resulting assemblies).
 
