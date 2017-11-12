@@ -9,7 +9,7 @@ Quick links:
 -  [Running Trinity in multiple sequential stages](#staged_exec)
 
 <a name='running_trinity'></a>
-#Running Trinity
+# Running Trinity
 
 Trinity is run via the script: 'Trinity' found in the base installation directory.
 
