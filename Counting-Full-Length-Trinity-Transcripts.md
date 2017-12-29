@@ -90,3 +90,7 @@ and mouse:
 
 
 Both plots are provided in the supplementary materials to our Nature Protocols paper <http://www.nature.com/nprot/journal/v8/n8/full/nprot.2013.084.html>
+
+## Other approaches to consider
+
+*  Estimate the number of missing genes and estimate additional sequencing required for improved gene representation via the h6 statistic:   "How Many Genes Are Expressed in a Transcriptome? Estimation and Results for RNA-Seq." [PLoS One. 2015 Jun 24;10(6):e0130262.](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0130262)
