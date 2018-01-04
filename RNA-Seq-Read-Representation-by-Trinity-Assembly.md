@@ -1,4 +1,4 @@
-#Assessing the Read Content of the Transcriptome Assembly
+# Assessing the Read Content of the Transcriptome Assembly
 
 Assembled transcripts might not always fully represent properly paired-end reads, as some transcripts may be fragmented or short and only one fragment read of a pair may align.  Simply aligning reads to your transcriptome assembly using bowtie or STAR will only capture the properly paired reads.  To assess the read composition of our assembly, we want to capture and count all reads that map to our assembled transcripts, including the properly paired and those that are not.
 
