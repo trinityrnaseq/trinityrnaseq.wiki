@@ -10,8 +10,8 @@ First, build a bowtie2 index for the transcriptome:
 
 Then perform the alignment (example for paired-end reads) to just capture the read alignment statistics.  
 
-    bowtie2 -p 10 -q -x Trinity.fasta -1 reads_1.fq -2 reads_2.fq  \
-         2>&1 1> /dev/null | tee align_stats.txt
+    bowtie2 -p 10 -q --no-unal -x Trinity.fasta -1 reads_1.fq -2 reads_2.fq  \
+         | samtools view -@10 -Sb -o bowtie2.bam 2>&1 | tee align_stats.txt
 
 .
 
@@ -41,7 +41,7 @@ A typical Trinity transcriptome assembly will have the vast majority of all read
 The [Integrative Genomics Viewer](http://software.broadinstitute.org/software/igv/) is useful for visualizing read support across any of the Trinity assemblies.   The bowtie2 alignments generated above, which are currently sorted by read name, can be re-sorted according to coordinate, indexed, and then viewed along with the Trinity assemblies using the IGV browser as follows.
 
     # sort the alignments by coordinate
-    samtools sort bowtie2.nameSorted.bam -o bowtie2.coordSorted.bam
+    samtools sort bowtie2.bam -o bowtie2.coordSorted.bam
 
     # index the coordinate-sorted bam file
     samtools index bowtie2.coordSorted.bam
