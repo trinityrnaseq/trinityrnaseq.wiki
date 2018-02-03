@@ -14,7 +14,8 @@ Afterwards, you may want to build the additional plugin components that provide 
 Additional tools required for running Trinity include:
 
 - [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml)
-
+- [jellyfish](http://www.genome.umd.edu/jellyfish.html)
+- [salmon](http://salmon.readthedocs.io/en/latest/salmon.html)
 
 If you want to install Trinity in a central location (not required), you can
 
