@@ -141,9 +141,11 @@ The Trinity toolkit comes with a script to facilitate running your choice of the
     #
     #########################################################################
 
-
-
 If you have strand-specific data, be sure to include the '--SS_lib_type' parameter.
+
+Before running the above, please consider the following:
+
+>Please use the --samples_file parameter with the abundance estimation utility.  This will organize your outputs so that each replicate will be organized in its own output directory named according to the corresponding replicate.
 
 >It is useful to first run 'align_and_estimate_abundance.pl' to only prep your reference database for alignment, using '--prep_reference', and then subsequently running it on each of your sets of reads in parallel to obtain sample-specific abundance estimates.
 
@@ -291,6 +293,8 @@ which would generate the following three files:
       kallisto.isoform.counts.matrix  : the estimated RNA-Seq fragment counts (raw counts)
       kallisto.isoform.TPM.not_cross_norm  : a matrix of TPM expression values (not cross-sample normalized)
       kallisto.isoform.TMM.EXPR.matrix : a matrix of TMM-normalized expression values
+
+>I recommend using the --name_sample_by_basedir parameter here, which requires that you have all your expression results organized into separate directories, each named according to the corresponding replicate name.   If you ran the abundance estimation script above using the --samples_file parameter, it will automatically organize the data accordingly.
 
 The 'counts.matrix' file is used for downstream analyses of differential expression.  The TMM.EXPR.matrix file is used as the gene expression matrix in most other analyses.  For information on the importance of TMM (or cross-sample normalization in general), see [Robinson & Oshlack, Genome Biology 2010](http://www.genomebiology.com/2010/11/3/R25) and [Dillies et al., Brief Bioinf, 2012](http://bib.oxfordjournals.org/content/14/6/671.long).
 
