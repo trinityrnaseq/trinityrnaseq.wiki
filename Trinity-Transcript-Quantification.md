@@ -353,29 +353,6 @@ Plotting the number of 'genes' (or 'transcripts') as a function of minimum TPM t
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/gene_count_vs_min_TPM.png" width=400 >
 
-     # extract the data between 10 TPM and 100 TPM
-     > filt_data = data[data[,1] > -100 & data[,1] < -10,] 
-     # perform a linear regression on this filtered subset of the data
-     > fit = lm(filt_data[,2] ~ filt_data[,1])
-     > print(fit)
-
-      Call:
-      lm(formula = filt_data[, 2] ~ filt_data[, 1])
-      
-      Coefficients:
-      (Intercept)  filt_data[, 1]  
-       21588.7           188.8  
-     
-     # add the linear regression line to the plot 
-     >abline(fit, col='green', lwd=3)
-
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/extrapolate_gene_count.png" width=400 >
-
-
-The linear regression allows us to extrapolate (based on the Y-intercept) that we have ~22k 'genes', which is a far better guess than our count of 847k 'genes' having at least 1 TPM in any sample, and certainly better than the 1.4 million 'genes' that were assembled.
-
-In summary, this is not a method to accurately estimate the true number of expressed genes, but rather to better understand the approximate number of genes that are best supported by the expression data, which is sometimes far fewer than the total number of 'transcripts' or 'genes' produced as part of the resulting assembly.  
-
 Another approach for exploring this is to estimate the [E90 transcript count](Transcriptome-Contig-Nx-and-ExN50-stats).
 
 <a name='filtering-transcripts'></a>
