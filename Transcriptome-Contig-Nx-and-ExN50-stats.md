@@ -64,41 +64,74 @@ An alternative to the Contig Nx statistic that could be considered more appropri
 
 which will generate a data table like so:
 
-|#E|	min_expr|	E-N50|	num_transcripts|
-|:--|-----------:|----------:|---------------:|
-|E2|	89129.251|	2397|	1|
-|E3|	89129.251|	2397|	2|
-|E5|	66030.692|	2397|	3|
-|E6|	66030.692|	2397|	4|
-|E8|	66030.692|	2397|	5|
-|...|.......|......|....|
-|E80|	23.277|	2685|	5593|
-|E81|	20.940|	2735|	6331|
-|E82|	17.854|	2786|	7183|
-|E83|	15.257|	2817|	8173|
-|E84|	12.494|	2878|	9327|
-|E85|	10.241|	2952|	10687|
-|E86|	9.187|	3056|	12309|
-|E87|	7.044|	3149|	14261|
-|E88|	6.136|	3261|	16646|
-|E89|	4.538|	3351|	19635|
-|**E90**|	**3.939**|	**3457**|	**23471**|
-|E91|	3.077|	3560|	28583|
-|E92|	2.208|	3655|	35832|
-|E93|	1.287|	3706|	47061|
-|E94|	0.827|	3658|	66696|
-|E95|	0.439|	3444|	104654|
-|E96|	0.280|	3109|	171732|
-|E97|	0.235|	2683|	275376|
-|E98|	0.164|	2163|	428285|
-|E99|	0.128|	1512|	668589|
-|E100|	0|	606|	1554055|
+|Ex|  ExN50|	num_transcripts|
+|:--|----------:|---------------:|
+|2|	2397|	1|
+|4|	2397|	2|
+|5|	2397|	3|
+|7|	869|	4|
+|8|	2397|	5|
+|...|......|....|
+|80|	2747|	6577|
+|81|	2788|	7499|
+|82|	2846|	8578|
+|83|	2898|	9848|
+|84|	2878|	9908|
+|85|	2952|	10687|
+|86|	3056|	12309|
+|87|	3149|	14261|
+|88|	3261|	16646|
+|89|	3351|	19635|
+|**90**|  **3457**|	**23471**|
+|91|	3560|	28583|
+|92|	3655|	35832|
+|93|	3706|	47061|
+|94|	3658|	66696|
+|95|	3444|	104654|
+|96|	3109|	171732|
+|97|	2683|	275376|
+|98|	2163|	428285|
+|99|	1512|	668589|
+|100|	606|	1554055|
 
-Plotting the Ex value (first column) against the ExN50 value, we see:
+Plotting the Ex value (first column) against the ExN50 value:
+
+    ${TRINITY_HOME}/util/misc/plot_ExN50_statistic.Rscript  ExN50.stats  
+
+    xpdf ExN50.stats.plot.pdf
+
+we see:
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/ExN50_plot.png" width=400 />
 
-Note that our original contig N50 value is 606 bases, and involves all the contigs (E100), but in excluding the many lowly expressed contigs (which tend to also be very short given that low read coverage confounds assembly), most N50 calculations would be substantially greater, ranging from ~2.4 kb to ~3.5 kb.  The maximum value is found near E90 in this data set.  Instead of reporting N50 values that discard read coverage information, **we assert the E90N50 value** (3.5kb in this example) ** as a more useful indicator of transcriptome assembly quality than the N50 ** (606 bases here).   Also note that the **E90 number of transcripts** (23,471) for which the E90N50 value is computed **is just a fraction of the total number of transcripts** (1,554,055) assembled and for which the N50 statistic was based.
+Note that our original contig N50 value is 606 bases, and involves all the contigs (E100), but in excluding the many lowly expressed contigs (which tend to also be very short given that low read coverage confounds assembly), most N50 calculations would be substantially greater, ranging from ~2.4 kb to ~3.5 kb.  The maximum value is found near E90 in this data set.  Instead of reporting N50 values that discard read coverage information, **we assert the E90N50 value** (3.5kb in this example) ** as a more useful indicator of transcriptome assembly quality than the N50 ** (606 bases here).   
+
+When you ran the 'contig_ExN50_statistic.pl' script above, in addition to writing the 'ExN50.stats' file, it wrote a file 'transcripts.TMM.EXPR.matrix.E-inputs', which identifies each transcript and the Ex interval in which it falls, with transcripts ordered in descending order of expression level:
+
+    #Ex  acc               length  max_expr_over_samples  sum_expr_over_samples
+    2    c1088733_g1_i1    2397    61853.2                642652.7
+    4    c1020875_g2_i1    839     172277.2               619738.8
+    5    c1083417_g1_i1    770     45823.5                496390.5
+    7    c1069424_g1_i2    869     112348.1               435975.2
+    8    c1088639_g4_i2    2817    145443.3               359870.0
+    9    c1090169_g1_i1    2315    157611.9               331648.0
+    10   c1073591_g9_i1    1825    246668.3               255170.6
+    11   c1084180_g1_i1    508     21320.8                253294.5
+    11   c1083535_g6_i1    4287    170837.5               239750.9
+    12   c1087214_g4_i1    1290    45141.5                239016.0
+
+
+If you want to know, how many transcripts correspond to the Ex 90 peak, you could:
+
+    cat transcripts.TMM.EXPR.matrix.E-inputs |  egrep -v ^\# | awk '$1 <= 90' | wc -l
+
+.
+
+    23471
+
+And so the **E90 number of transcripts** (23,471) for which the E90N50 value is computed **is just a fraction of the total number of transcripts** (1,554,055) assembled and for which the N50 statistic was based.
+
+### Other example ExN50 plots
 
 The profile of Ex vs. N50 value can be useful indicator as to the overall quality of the assembly.  For example, below is a plot showing the profiles for data sets assembled using a very tiny number of reads up to a number sufficient to derive a quality assembly:
 
