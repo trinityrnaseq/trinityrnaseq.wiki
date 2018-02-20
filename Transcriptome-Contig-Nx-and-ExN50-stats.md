@@ -119,7 +119,7 @@ When you ran the 'contig_ExN50_statistic.pl' script above, in addition to writin
     11   c1084180_g1_i1    508     21320.8                253294.5
     11   c1083535_g6_i1    4287    170837.5               239750.9
     12   c1087214_g4_i1    1290    45141.5                239016.0
-
+    ...
 
 If you want to know, how many transcripts correspond to the Ex 90 peak, you could:
 
