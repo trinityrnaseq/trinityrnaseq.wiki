@@ -5,7 +5,9 @@ In Trinity, we provide a script to automatically run the [GATK pipeline for vari
 Be sure to download and install both Picard and GATK:
 
 * download/install [Picard](https://github.com/broadinstitute/picard/releases/download/2.12.1/picard.jar) and set the installation directory to the environmental variable ${PICARD_HOME}
-* [GATK](https://software.broadinstitute.org/gatk/download/) and set the installation directory to env var ${GATK_HOME}
+* [GATK v.3.8](https://software.broadinstitute.org/gatk/download/auth?package=GATK-archive&version=3.8-0-ge9d806836) and set the installation directory to env var ${GATK_HOME}
+
+>Note, the current Trinity release is compatible with GATK v3.8.   We'll be updating it for use with GATK-4 in the next release.
 
 >setting environmental variables on the bash shell involves commands like so: 'export PICARD_HOME=/path/to/picard/dir/'
 
