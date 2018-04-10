@@ -53,7 +53,7 @@ Join and add discussions at the Trinityrnaseq-users Google group: <https://group
 
 ## Referencing Trinity
 
-<img src="http://www.nature.com/nbt/journal/v29/n7/images/homecover.gif" />
+<img src="images/Nature_Trinity_cov.small.gif">
 
 Trinity can be referenced as:
 
