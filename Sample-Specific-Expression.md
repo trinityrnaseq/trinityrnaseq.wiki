@@ -152,5 +152,7 @@ You can then visualize the .dot file using graphviz:
 
 <img src="images/tissue_enriched_expression.png" />
 
+Here you can see that the transcript is upregulated in muscle and heart, and downregulated in Testes as compared to a number of tissues.  
+
 
  
