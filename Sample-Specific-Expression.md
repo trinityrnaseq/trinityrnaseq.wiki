@@ -135,6 +135,21 @@ c1042039_g1_i1  Embr(9.93)      arm(0.24),muscle(0.00),heart(0.00),gill(0.00),bl
 
 Each tissue type (or combination of up-regulated tissue types) will have a different section header ('#') followed by the ranked tissue-specific genes.
 
+## Graphical summary of DE organization across samples
+
+You can generate a '.dot' graphical file of the DE relationships to explore using [Graphviz](https://www.graphviz.org/).
+
+From the provided .graph file, grep out the line corresponding to your transcript of interest:
+
+    %    grep c1063956_g1_i1 DE_pairwise_summary.txt.graph   >  c1063956_g1_i1.graph 
+
+Then, create a .dot file for it like so:
+
+    %  ${TRINITY_HOME}/Analysis/DifferentialExpression/TissueEnrichment/DE_graph_to_dot.pl  \
+          c1063956_g1_i1.graph  > c1063956_g1_i1.graph.dot
+
+You can then visualize the .dot file using graphviz:
+
 
 
  
