@@ -51,5 +51,38 @@ c1046447_g3_i1  Test    muscle  9.08818135780396        6.38967005437391        
 ...
 ```
 
+The logFC column indicates the log2 fold change of (sampleA)/(sampleB), and will be positive when a transcript is up-regulated in sampleA as compared to sampleB.
+
+## Identifying Tissue-enriched transcripts
+
+Based on the pairwise summaries, we can build a directed graph of the up vs. down regulation patterns across samples like so:
+
+    %   ${TRINITY_HOME}/Analysis/DifferentialExpression/TissueEnrichment/pairwise_DE_summary_to_DE_classification.pl \
+            DE_pairwise_summary.txt
+
+Running this will generate several output files, each described below:
+
+### DE_pairwise_summary.txt.graph
+
+The .graph file lists each pair of conditions having significant differential expression along with the log2 fold change according to each transcript.  
+
+Example:
+
+    transcript (tab)  sampleA,sampleB,logFC  ...   
+
+where sampleA > sampleB in each 
+
+The top part of our axolotl differential expression comparison graph file is below:
+
+```
+c869509_g1_i1   Cart,arm,0.3
+c1058151_g1_i1  blastema,Cart,0.22      blastema,heart,0.27     blastema,Ovar,0.27      blastema,blood,0.27     blastema,arm,0.25
+c1080153_g4_i1  heart,Cart,2.82 heart,Embr,2.87 heart,blood,2.72        heart,Bone,2.87 heart,Test,2.87 heart,Ovar,2.87 heart,gill,2.87 heart,arm,2.87  heart,blastema,2.87     heart,muscle,2.87
+c1063956_g1_i1  gill,Test,2.5   arm,Test,2.7    muscle,Test,4.73        muscle,gill,2.23        muscle,arm,2.03 blastema,Test,2.69      Ovar,Test,2.23  Bone,Test,2.78  heart,Test,4.57 heart,Embr,4.51 heart,Cart,2.34 heart,arm,1.87  heart,gill,2.07 blood,Test,3.26
+c1085566_g1_i1  blastema,gill,0.52      blastema,arm,0.52       blastema,Ovar,0.63
+c1060165_g5_i3  Embr,Cart,0.37  Embr,muscle,0.37        Embr,blastema,0.36      Embr,arm,0.37   Test,blastema,1.28      Test,muscle,1.28        Test,arm,1.28   Test,gill,1.28  Test,heart,1.22 Test,Bone,1.24  Test,Ovar,1.25  Test,blood,1.2  Test,Cart,1.28
+c1
+```
+
 
 
