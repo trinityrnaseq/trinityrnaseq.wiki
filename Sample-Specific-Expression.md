@@ -150,6 +150,7 @@ Then, create a .dot file for it like so:
 
 You can then visualize the .dot file using graphviz:
 
+<img src="images/tissue_enriched_expression.png" />
 
 
  
