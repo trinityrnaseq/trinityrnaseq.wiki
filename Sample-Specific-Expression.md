@@ -19,5 +19,37 @@ Run the following to create a new expression matrix with replicate values averag
 
 The above should create a new file:  ../Trinity_trans.TMM.EXPR.matrix.avg_reps.matrix
 
+## Differential Expression Pairwise Summary
+
+Generate a file containing a summary of all pairwise differential expression results like so:
+
+    %  ${TRINITY_HOME}/Analysis/DifferentialExpression/TissueEnrichment/DE_results_to_pairwise_summary.pl \
+           ../Trinity_trans.TMM.EXPR.matrix.avg_reps.matrix   ./. \
+           > DE_pairwise_summary.txt
+
+>Don't forget that last dotslashdot above.
+
+The output of this file will be formatted like so:
+
+```
+#feature        sample_A        sample_B        log2(exprA)     log2(exprB)     logFC   FDR
+c1091186_g4_i1  arm     blastema        0.335711910320462       7.68823631929526        -7.35   1.58651950120504e-57
+c1088792_g2_i5  arm     blastema        0       4.77220238744118        -4.77   8.15949069904939e-48
+c1089919_g4_i6  arm     blastema        0       4.9486475661359 -4.95   9.5919885002361e-45
+...
+c1047730_g1_i1  Cart    arm     0.0285691521967709      0.709290635723358       -0.68   3.17036176303981e-07
+c1078993_g1_i1  Cart    arm     0       1.51450103627429        -1.51   3.17283206191388e-07
+c1075446_g5_i3  Cart    arm     0.554834395894193       2.79243893006464        -2.24   3.1809690294856e-07
+c1087416_g10_i1 Cart    arm     0.556797246592743       0.0143552929770701      0.54    3.18312492779281e-07
+...
+c876107_g1_i1   Test    muscle  0.420078115979374       2.09423606984577        -1.67   0.0260090138780854
+c1074311_g2_i1  Test    muscle  0.146655222119465       2.08780225897709        -1.94   0.0260139325619818
+c1002566_g2_i1  Test    muscle  0       0.372952097911829       -0.37   0.0260142007511727
+c1054854_g2_i2  Test    muscle  2.28362550060704        0.652601217596519       1.63    0.0260218965862368
+c1083042_g3_i4  Test    muscle  8.41937034252815        5.7198953011051 2.70    0.0260288472488345
+c1046447_g3_i1  Test    muscle  9.08818135780396        6.38967005437391        2.70    0.0260347614834019
+...
+```
+
 
 
