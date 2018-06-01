@@ -1,4 +1,4 @@
-#Using a Freely Available Trinity Installation on High Performance Computing Systems
+# Using a Freely Available Trinity Installation on High Performance Computing Systems
 
 * Point-and-click web-based access to running Trinity:
 
