@@ -27,7 +27,7 @@ Welcome to RNA-Seq de novo assembly!  :)  There are several aspects of de novo a
 
 - Related to the above point, consider computing the [contig Ex90N50 value](Transcriptome-Contig-Nx-and-ExN50-stats) (contig N50 computed based on transcript contigs representing the top 90% of expressed transcripts), in addition to the Ex90 count of transcripts (the number of transcripts that represent this top 90% of expression data).  You'll find these numbers to be more palatable as compared to the hundreds of thousands (or millions) of transcript contigs being reconstructed - which we well know are biased towards any lowly expressed transcripts that can be reconstructed.
 
--  If for some reason you do want to filter out those transcripts that have little read support, you can [filter them based on the RSEM abundance estimates](Trinity-Transcript-Quantification#filtering-transcripts).
+-  If for some reason you do want to filter out those transcripts that have little read support, you can [filter them based on the abundance estimates](Trinity-Transcript-Quantification#filtering-transcripts).
 
 -  If you're concerned about having too many isoforms for a given gene, you can use the filtering method above to remove isoforms that are weakly expressed compared to more dominant isoforms.  Also, you can simply perform DE analysis at the 'gene' level in addition to the 'isoform' level, so as to increase your power for DE analysis.  Other methods such as [Corset](http://genomebiology.com/2014/15/7/410) can also be used to regroup relevant transcripts into 'gene' clusters. Since the 'gene' aggregates the expression data from all of the isoforms, problems with having too many isoforms quickly dissipate.
 
