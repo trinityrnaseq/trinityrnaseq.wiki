@@ -56,7 +56,7 @@ RNA-Seq data downloaded from SRA tends to exist in a .sra file that needs to be 
 Instead of file.sra, just give it your SRR accession, and it'll retrieve the data for you.  This requires a modern version of the fastq-dump utility, which you can get from here <https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software>.
 
 
-### Downloading directly from SRA via fastq-dump:
+### Other example strategies for downloading directly from SRA via fastq-dump:
 
 The command below will generate an 'interleaved' fastq file, where record 1 is followed immediately by record 2, and we'll extract the top 1M read pairs (which = 8M top lines due to the interleaving).
 
