@@ -108,6 +108,7 @@ Our recommendation for doing this has changed over time and across different Tri
 >if your data are strand-specific and were oriented to the forward strand orientation, be sure to include '--SS_lib_type F'
 
 <a name="ques_ss_and_not_ss"></a>
+## How do I combine strand-specific and non-strand-specific reads?
 
 There is no good way to combine strand-specific data with non-strand-specific data, unless you decide to treat the entire data set as non-strand-specific.
 
