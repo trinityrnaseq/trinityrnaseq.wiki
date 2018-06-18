@@ -6,7 +6,7 @@
 - [How do I use reads I downloaded from SRA?](#ques_sra_fq_conversion)
 - [How can I run this in parallel on a computing grid?](#ques_computing_grid)
 - [How do I identify the specific reads that were incorporated into the transcript assemblies?](#ques_reads_in_assembly)
-- [How do I combine multiple libraries in a single Trinity run? Or how do I combine paired and single reads?](#ques_mult_seq_libraries)
+- [How how do I combine paired and single reads?](#ques_mult_seq_libraries)
 - [Trinity process died due to 'std::bad_alloc'](#ques_bad_alloc)
 - [Butterfly fails with java Error: Cannot create GC thread. Out of system resources.](#ques_butterfly_GC_thread_fail)
 - [Can I combine strand-specific and non-strand-specific reads?](#ques_combine_SS_w_DS_reads)
