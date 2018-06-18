@@ -7,6 +7,7 @@
 - [How can I run this in parallel on a computing grid?](#ques_computing_grid)
 - [How do I identify the specific reads that were incorporated into the transcript assemblies?](#ques_reads_in_assembly)
 - [How how do I combine paired and single reads?](#ques_mult_seq_libraries)
+- [How do I combine strand-specific and non-strand-specific reads?](#ques_ss_and_not_ss)
 - [Trinity process died due to 'std::bad_alloc'](#ques_bad_alloc)
 - [Butterfly fails with java Error: Cannot create GC thread. Out of system resources.](#ques_butterfly_GC_thread_fail)
 - [Can I combine strand-specific and non-strand-specific reads?](#ques_combine_SS_w_DS_reads)
@@ -106,7 +107,9 @@ Our recommendation for doing this has changed over time and across different Tri
 
 >if your data are strand-specific and were oriented to the forward strand orientation, be sure to include '--SS_lib_type F'
 
->There is no good way to combine strand-specific data with non-strand-specific data, unless you decide to treat the entire data set as non-strand-specific.
+<a name="ques_ss_and_not_ss"></a>
+
+There is no good way to combine strand-specific data with non-strand-specific data, unless you decide to treat the entire data set as non-strand-specific.
 
 
 <a name="ques_bad_alloc"></a>
