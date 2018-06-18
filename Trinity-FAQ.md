@@ -102,7 +102,7 @@ Our recommendation for doing this has changed over time and across different Tri
 
 4. Run Trinity like so:
 
-    %  Trinity --single combined_reads.fastq  ...
+    %  Trinity --single combined_reads.fastq --no_normalize_reads  ...
 
 >if your data are strand-specific and were oriented to the forward strand orientation, be sure to include '--SS_lib_type F'
 
