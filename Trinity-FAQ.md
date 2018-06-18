@@ -6,7 +6,7 @@
 - [How do I use reads I downloaded from SRA?](#ques_sra_fq_conversion)
 - [How can I run this in parallel on a computing grid?](#ques_computing_grid)
 - [How do I identify the specific reads that were incorporated into the transcript assemblies?](#ques_reads_in_assembly)
-- [How how do I combine paired and single reads?](#ques_mult_seq_libraries)
+- [How how do I combine paired and single reads?](#ques_mult_seq_library_types)
 - [How do I combine strand-specific and non-strand-specific reads?](#ques_ss_and_not_ss)
 - [Trinity process died due to 'std::bad_alloc'](#ques_bad_alloc)
 - [Butterfly fails with java Error: Cannot create GC thread. Out of system resources.](#ques_butterfly_GC_thread_fail)
@@ -90,8 +90,8 @@ The initial Inchworm and Chrysalis steps currently need to be run on a single se
 Currently, the mappings of reads to transcripts are not reported.  To obtain this information, we recommend realigning the reads to the assembled transcripts [Bowtie](using http://bowtie-bio.sourceforge.net/index.shtml). Capturing both properly paired read alignments and single unpaired alignments can be captured and quantified as described [here](RNA-Seq-Read-Representation-by-Trinity-Assembly).
 
 
-<a name="ques_mult_seq_libraries"></a>
-## How do I combine multiple libraries in a single Trinity run? Or, how do I combine paired and single reads?
+<a name="ques_mult_seq_library_types"></a>
+## How do I combine paired-end and single-end reads?
 
 Our recommendation for doing this has changed over time and across different Trinity software versions.  Trinity doesn't have great support for using mixed single-end and paired-end data, and the setup process for shoe-horning the data into Trinity involves a few manual steps.
 
