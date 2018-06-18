@@ -10,7 +10,6 @@
 - [How do I combine strand-specific and non-strand-specific reads?](#ques_ss_and_not_ss)
 - [Trinity process died due to 'std::bad_alloc'](#ques_bad_alloc)
 - [Butterfly fails with java Error: Cannot create GC thread. Out of system resources.](#ques_butterfly_GC_thread_fail)
-- [Can I combine strand-specific and non-strand-specific reads?](#ques_combine_SS_w_DS_reads)
 - [Last resort - sharing your data privately with Trinity developers for debugging](#share_data_trin_devel)
 
 <a name="ques_why_so_many_transcripts"></a>
@@ -146,11 +145,6 @@ There are various ways to deal with restricted settings (Google can help).
 
 
 3.  *NUMA architecture*:  one of our users found that the java invocation required: -XX:ParallelGCThreads=<Numerical Thread Count>, otherwise it would try to use too many threads.
-
-<a name="ques_combine_SS_w_DS_reads"></a>
-## Can I combine strand-specific and non-strand-specific reads? 
-
-You can do so, but you wouldn't be able to benefit as from the strand-specificity, since you'll need to run Trinity in non-strand-specific mode.
 
 <a name="share_data_trin_devel"></a>
 ## Last resort - sharing your data privately with Trinity developers for debugging
