@@ -94,9 +94,9 @@ Currently, the mappings of reads to transcripts are not reported.  To obtain thi
 
 Our recommendation for doing this has changed over time and across different Trinity software versions.  Trinity doesn't have great support for using mixed single-end and paired-end data, and the setup process for shoe-horning the data into Trinity involves a few manual steps.
 
-1. If you want to quality trim your data, run Trimmomatic (or other) directly.
+1. If you want to quality trim your data, run [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) (or other) directly.
 
-2. Run in silico normalization separately for each of your libraries.
+2. Run [in silico normalization](Trinity-Insilico-Normalization) separately for each of your libraries.
 
 3. Combine all your reads into one fastq file.  If your data are strand-specific, orient your reads to all the sense transcript orientation.
 
