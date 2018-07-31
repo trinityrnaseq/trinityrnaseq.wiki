@@ -76,6 +76,7 @@ Now, to de-interleave and generate the two separate fastq files for the 'left' a
 
 >above is adapted from: https://biowize.wordpress.com/2015/03/26/the-fastest-darn-fastq-decoupling-procedure-i-ever-done-seen/
 
+>If the read names contain _forward or _reverse in the names, this must be removed somehow (such as via a sed command).
 
 <a name="ques_computing_grid"></a>
 ## How can I run this in parallel on a computing grid?
