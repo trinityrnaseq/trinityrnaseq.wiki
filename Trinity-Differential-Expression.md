@@ -386,3 +386,10 @@ Then, update your expression matrix to incorporate these new function-encoded fe
 
 * [Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2.  Genome Biol. 2014; 15(12): 550.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4302049/)
 
+## Limma/Voom
+
+* [voom: precision weights unlock linear model analysis tools for RNA-seq read counts.  Genome Biol. 2014; 15(2): R29.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4053721/)
+
+## ROTS
+
+* [ROTS: An R package for reproducibility-optimized statistical testing. PLoS Comput Biol. 2017 May 25](https://www.ncbi.nlm.nih.gov/pubmed/28542205)
