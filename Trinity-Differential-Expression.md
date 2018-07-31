@@ -374,3 +374,15 @@ Then, update your expression matrix to incorporate these new function-encoded fe
     ${TRINITY_HOME}/Analysis/DifferentialExpression/rename_matrix_feature_identifiers.pl \
       Trinity_trans.TMM.EXPR.matrix Trinotate_report.xls.name_mappings  > Trinity_trans.TMM.EXPR.annotated.matrix
 
+# References
+
+## EdgeR:
+
+* [Differential Expression Analysis of Complex RNA-seq Experiments Using edgeR](http://www.statsci.org/smyth/pubs/edgeRChapterPreprint.pdf)
+
+* [edgeR: a Bioconductor package for differential expression analysis of digital gene expression data.  Bioinformatics. 2010 Jan 1; 26(1): 139–140.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2796818/)
+
+## DESeq2
+
+* [Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2.  Genome Biol. 2014; 15(12): 550.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4302049/)
+
