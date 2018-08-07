@@ -29,6 +29,8 @@ Welcome to RNA-Seq de novo assembly!  :)  There are several aspects of de novo a
 
 -  If for some reason you do want to filter out those transcripts that have little read support, you can [filter them based on the abundance estimates](Trinity-Transcript-Quantification#filtering-transcripts).
 
+-  [CD-HIT](http://weizhongli-lab.org/cd-hit/) can be used to cluster highly similar sequences and retain a single representative sequence per group. Stringent clustering can be done like so:   'cd-hit-est -o cdhit -c 0.98 -i Trinity.fasta -p 1 -d 0 -b 3 -T 10'
+
 -  If you're concerned about having too many isoforms for a given gene, you can use the filtering method above to remove isoforms that are weakly expressed compared to more dominant isoforms.  Also, you can simply perform DE analysis at the 'gene' level in addition to the 'isoform' level, so as to increase your power for DE analysis.  Other methods such as [Corset](http://genomebiology.com/2014/15/7/410) can also be used to regroup relevant transcripts into 'gene' clusters. Since the 'gene' aggregates the expression data from all of the isoforms, problems with having too many isoforms quickly dissipate.
 
 
