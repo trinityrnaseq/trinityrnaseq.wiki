@@ -18,14 +18,14 @@ Run Trinity like so (eg. as shown where with a very small test data set):
 
 ## Downstream analyses using Dockerized Trinity:
 
-Trinity is installed in the Docker container at '/usr/local/src/trinityrnaseq'.
+Trinity is installed in the Docker container at '/usr/local/bin/trinityrnaseq'.
 
 Just use that path to access all tools installed within Trinity.
 
 eg.
 
      %  docker run -v`pwd`:`pwd` trinityrnaseq/trinityrnaseq \
-          /usr/local/src/trinityrnaseq/util/align_and_estimate_abundance.pl
+          /usr/local/bin/trinityrnaseq/util/align_and_estimate_abundance.pl
 
 
 
