@@ -28,6 +28,7 @@ eg.
           /usr/local/bin/trinityrnaseq/util/align_and_estimate_abundance.pl
 
 
+>With the above, just be sure to specify full paths to inputs and outputs.
 
 
 
