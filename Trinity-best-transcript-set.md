@@ -40,7 +40,8 @@ cd ../TransDecoder
 
 #first pass, simple run of TransDecoder with blast and hmmsearch
 
-nice $TRANSDECODER_PATH/TransDecoder.LongOrfs -t Transcriptome.fasta >pass1.log 2>&1 &
+nice $TRANSDECODER_PATH/TransDecoder.LongOrfs -t Transcriptome.fasta \
+   >pass1.log 2>&1 &
 
 # forcing hmmscan to run as N processes of 1 thread is
 # generally much faster than as 1 process of N threads.
