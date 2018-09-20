@@ -100,12 +100,14 @@ extract -in Transcriptome.fasta.transdecoder.pep_pass2 \
 #entire transcript for selected protein
 cat keep_these | fastaselecth -sel - -in Transcriptome.fasta \
     >Transcriptome_reduced.fasta 2>subset.log &
-cat keep_these | match_many.pl Transcriptome.fasta.transdecoder.gff3 1 >Transcriptome_reduced.transdecoder.gff3
+cat keep_these | match_many.pl Transcriptome.fasta.transdecoder.gff3 1 \
+    >Transcriptome_reduced.transdecoder.gff3
 #  match_many.pl will emit status messages something like:
 #  keys read: 24425
 #  records read: 61325, emitted: 26575; keys matched: 14480
 
-cat keep_these | match_many.pl Transcriptome.fasta.transdecoder.bed  1 >Transcriptome_reduced.transdecoder.bed
+cat keep_these | match_many.pl Transcriptome.fasta.transdecoder.bed  1 \
+   >Transcriptome_reduced.transdecoder.bed
 cp  Transcriptome.fasta.transdecoder.pep_pass2 Transcriptome_reduced.transdecoder.pep
 
 #pull out the entry names, retain .p1, .p2, etc
@@ -113,8 +115,10 @@ cp  Transcriptome.fasta.transdecoder.pep_pass2 Transcriptome_reduced.transdecode
 extract -in Transcriptome.fasta.transdecoder.pep_pass2 \
   -wl 1000000 -mt -dl '> ' -fmt '[1]' -if '>' -ifonly >keep_these
 #cds region of transcript for selected protein
-cat keep_these | fastaselecth -sel - -in Transcriptome.fasta.transdecoder.cds >Transcriptome_reduced.transdecoder.cds
-cat keep_these | match_many.pl ../IPS/Transcriptome/proteins.fasta.tsv 1 >Transcriptome_reduced.ips.tsv
+cat keep_these | fastaselecth -sel - -in Transcriptome.fasta.transdecoder.cds \
+   >Transcriptome_reduced.transdecoder.cds
+cat keep_these | match_many.pl ../IPS/Transcriptome/proteins.fasta.tsv 1 \
+   >Transcriptome_reduced.ips.tsv
 
 #Files produced:
 Transcriptome.fasta
