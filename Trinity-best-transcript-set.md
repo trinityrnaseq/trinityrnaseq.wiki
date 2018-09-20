@@ -25,11 +25,13 @@ and some scripts.
 #IPS_PATH is to InterproScan directory
 #CDHIT_PATH is to cdhit directory 
 
+NCPUS=40
+
 nice perl $TRINITY_PATH/Trinity \
   --seqType fq  --max_memory 50G\
   --left  left.fastq \
   --right right.fastq \
-  --CPU 40   --output 283_Trinity  --full_cleanup \
+  --CPU $NCPUS   --output 283_Trinity  --full_cleanup \
   </dev/null >283_Trinity.log 2>&1 &
 
 mkdir ../TransDecoder
@@ -45,7 +47,7 @@ nice $TRANSDECODER_PATH/TransDecoder.LongOrfs -t Transcriptome.fasta >pass1.log 
 nice many_hmmscan_1cpu.sh \
   Transcriptome.fasta.transdecoder_dir/longest_orfs.pep \
   hmm_results.txt \
-  40   >pass_2.log 2>&1 &
+  $NCPUS   >pass_2.log 2>&1 &
 
 # forcing blastp to run as N processes of 1 thread is
 # generally much faster than as 1 process of N threads.
@@ -53,7 +55,7 @@ nice ~/bin/many_blast_plus_1cpu.sh \
   blastp \
   Transcriptome.fasta.transdecoder_dir/longest_orfs.pep \
   blastp.outfmt6 \
-  40 \
+  $NCPUS \
   " -db $IPS_PATH/data/swissprot/swissprot -outfmt 6 -evalue 1e-5 " \
   >pass_3.log 2>&1 &
 
@@ -80,6 +82,12 @@ nice trinity_cdhit_feeder.pl \
   -tmp_dir /tmp/tmpfeed -max_children 40 >cdhit_feeder.log 2>&1 &
 
 #run cd-hit on the results of the preceding.
+# ( Doing two cd-hit runs this way eliminated
+# in the data set where this was developed
+# a small number (6) of partial protein sequences which
+# were present when cd-hit was only run directly on the
+# TransDecoder pep file.)
+#
 $CDHIT_PATH/cd-hit -i Transcriptome.fasta.transdecoder.pep_pass1.fasta \
    -o Transcriptome.fasta.transdecoder.pep_pass2 -d 0 -T 40
 
