@@ -132,4 +132,4 @@ Transcriptome_reduced.ips.tsv
 
 ## Attributions
 
-Contributed by [David Mathog], Sept 19, 2018
+Contributed by David Mathog, Sept 19, 2018
