@@ -53,7 +53,7 @@ nice $TRANSDECODER_PATH/TransDecoder.LongOrfs -t Transcriptome.fasta \
 nice many_hmmscan_1cpu.sh \
   Transcriptome.fasta.transdecoder_dir/longest_orfs.pep \
   hmm_results.txt \
-  $NCPUS   >pass_2.log 2>&1 &
+  $NCPUS ""  >pass_2.log 2>&1 &
 
 # forcing blastp to run as N processes of 1 thread is
 # generally much faster than as 1 process of N threads.
