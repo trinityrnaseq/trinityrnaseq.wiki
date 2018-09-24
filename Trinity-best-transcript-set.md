@@ -4,15 +4,20 @@ and some scripts.
 
 ```
 #external software  references:
+#   (Next three do: 'grep gcc fasta*.c' for compile commands)
 #   http://saf.bio.caltech.edu/pub/software/molbio/fastaselecth.c
 #   http://saf.bio.caltech.edu/pub/software/molbio/fastasplitn.c
+#   http://saf.bio.caltech.edu/pub/software/molbio/fastaproperties.c
+#   (next four, check internal paths to needed programs before running)
 #   http://saf.bio.caltech.edu/pub/software/molbio/many_blast_plus_1cpu.sh
 #   http://saf.bio.caltech.edu/pub/software/molbio/many_hmmscan_1cpu.sh
 #   http://saf.bio.caltech.edu/pub/software/molbio/trinity_cdhit_feeder.pl
 #   http://saf.bio.caltech.edu/pub/software/linux_or_unix_tools/match_many.pl
-#   https://sourceforge.net/projects/drmtools/       (for "extract")
-#   NCBI toolbox+
-#   Hmmer
+#   (next is for "extract", a small utility used below)
+#   https://sourceforge.net/projects/drmtools/
+#   (programs from elsewhere, versions used are indicated)
+#   NCBI toolbox+ (ncbi-blast-2.7.1+-1.x86_64)
+#   Hmmer  3.1b1
 #   Trinity 2.8.3
 #   TransDecoder v5.3.0
 #   InterProscan 5.30-69.0 
