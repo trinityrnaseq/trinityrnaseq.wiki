@@ -127,7 +127,8 @@ cat keep_these | match_many.pl ../IPS/Transcriptome/proteins.fasta.tsv 1 \
    >Transcriptome_reduced.ips.tsv
 
 #Files produced:
-Transcriptome.fasta
+Transcriptome.fasta          #full Transcriptome transcripts
+Transcriptome_reduced.fasta  #reduced Transcriptome transcripts
 Transcriptome_reduced.transdecoder.pep    
 Transcriptome_reduced.transdecoder.gff3
 Transcriptome_reduced.transdecoder.cds
