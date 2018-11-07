@@ -59,6 +59,11 @@ RNA-Seq data downloaded from SRA tends to exist in a .sra file that needs to be 
 
 Instead of file.sra, just give it your SRR accession, and it'll retrieve the data for you.  This requires a modern version of the fastq-dump utility, which you can get from here <https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software>.
 
+For example:
+```
+  SRA_TOOLKIT/fastq-dump --defline-seq '@$sn[_$rn]/$ri' --split-files -Z SRR390728
+```
+
 
 ### Other example strategies for downloading directly from SRA via fastq-dump:
 
