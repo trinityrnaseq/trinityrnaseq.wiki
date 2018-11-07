@@ -61,7 +61,7 @@ Instead of file.sra, just give it your SRR accession, and it'll retrieve the dat
 
 For example:
 ```
-  SRA_TOOLKIT/fastq-dump --defline-seq '@$sn[_$rn]/$ri' --split-files -Z SRR390728
+  SRA_TOOLKIT/fastq-dump --defline-seq '@$sn[_$rn]/$ri' --split-files SRR390728
 ```
 
 
