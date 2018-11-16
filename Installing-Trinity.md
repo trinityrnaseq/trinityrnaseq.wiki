@@ -4,7 +4,7 @@ After [downloading](https://github.com/trinityrnaseq/trinityrnaseq/releases) the
    
     %  make 
 
-in the base installation directory.  This should build Inchworm and Chrysalis, both written in C++.  A version of gcc greater than 4.3 is required. Butterfly should not require any special compilation, as its written in Java and already provided as portable precompiled software, but *Java-1.8* (or higher) is required.
+in the base installation directory.  This should build Inchworm and Chrysalis, both written in C++. Butterfly should not require any special compilation, as its written in Java and already provided as portable precompiled software, but *Java-1.8* (or higher) is required.
 
 >Note, starting with Trinity-v2.8, [cmake](https://cmake.org/) is required for building the software.
 
