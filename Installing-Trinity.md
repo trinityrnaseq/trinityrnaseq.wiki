@@ -31,6 +31,10 @@ You can set the environmental variable TRINITY_HOME to point to this, which will
 
 >You can put the above command in your ~/.bashrc file so it'll be available to you by default.
 
+Additional installation requirements:
+
+*  python 2.7 or 3.*  with numpy
+
 
 Trinity has been tested and is supported on Linux.
 
