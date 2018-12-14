@@ -28,7 +28,8 @@
     * [Gene Ontology term functional category enrichments](Running-GOSeq)
 * Miscellaneous additional functionality that may be of interest
     * [In silico normalization of fastq files](Trinity-Insilico-Normalization)
-* [Community contributions](https://github.com/trinityrnaseq/trinity_community_codebase/wiki)
-    * [Defining a reduced 'best' transcript set](https://github.com/trinityrnaseq/trinity_community_codebase/wiki/Trinity-best-transcript-set)
+* [Contributing code](Contributing)
+    * [Contributing guides and protocols](https://github.com/trinityrnaseq/trinity_community_codebase/wiki)
+        * [Defining a reduced 'best' transcript set](https://github.com/trinityrnaseq/trinity_community_codebase/wiki/Trinity-best-transcript-set)
 * [Trinity Tidbits](Trinity-Tidbits)
 * [Frequently Asked Questions (FAQ)](Trinity-FAQ)
