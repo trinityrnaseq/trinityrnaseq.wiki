@@ -80,8 +80,6 @@ The Trinity toolkit comes with a script to facilitate running your choice of the
     #
     #  --prep_reference                 prep reference (builds target index)
     #
-    #  --output_prefix <string>         prefix for output files.  Defaults to --est_method setting.
-    #
     #
     ########################################
     #
