@@ -23,6 +23,7 @@ To examine the extent of top-matching BLAST alignments, first run BLAST, and the
 
 
 >Type 'blastx -help' for a description of the tab-delimited output format.
+
 >Note use of '--max_target_seqs 1', and while this might not report the best match with dna-level searches (see [https://academic.oup.com/bioinformatics/advance-article-abstract/doi/10.1093/bioinformatics/bty833/5106166?redirectedFrom=fulltext](Shah 2018), I find it does work as intuited with protein database level searches.
 
 Next, examine the percent of the target being aligned to by the best matching Trinity transcript, like so:
