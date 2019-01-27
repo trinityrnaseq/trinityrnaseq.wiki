@@ -15,3 +15,5 @@ There are some general ways to characterize the quality of your assembly:
 *   Compute [DETONATE](http://deweylab.biostat.wisc.edu/detonate/) scores.  DETONATE provides a rigorous computational assessment of the quality of a transcriptome assembly, and is useful if you want to run several assemblies using different parameter settings or using altogether different tools. That assembly with the highest DETONATE score is considered the best one.
 
 *  Try using [TransRate](http://hibberdlab.com/transrate/).  TransRate generates a number of useful statistics for evaluating your transcriptome assembly. Read about TransRate here: <http://genome.cshlp.org/content/26/8/1134>. Note that certain statistics may be biased against the large numbers of transcripts that are very lowly expressed. Consider generating TransRate statistics for your transcriptome before and after [applying a minimum expression-based filter](Trinity-Transcript-Quantification#filtering-transcripts).
+
+* Explore [rnaQUAST](http://cab.spbu.ru/software/rnaquast/) a quality assessment tool for de novo transcriptome assemblies.
