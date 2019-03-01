@@ -4,8 +4,16 @@ You an estimate the level of strand-specificity of your RNA-Seq data by aligning
 
 First, align your reads back against your Trinity assembly.  Bowtie2 works well for this:
 
-      ${TRINITY_HOME}/util/misc/run_bowtie2.pl  Trinity.fasta  left.fq right.fq \
+- Paired end reads:
+
+      $TRINITY_HOME/util/misc/run_bowtie2.pl --target Trinity.fasta  --left left.fq --right right.fq \
              | samtools view -Sb - | samtools sort - -o bowtie2.coordSorted.bam
+
+- Single end Reads:
+
+      $TRINITY_HOME/util/misc/run_bowtie2.pl --target Trinity.fasta  --left single-end.fq \
+             | samtools view -Sb - | samtools sort - -o bowtie2.coordSorted.bam
+
 
 Then, examine the distribution of strand-specificity - looking at the distribution of orientations for the first read of paired-end fragment reads.
 
