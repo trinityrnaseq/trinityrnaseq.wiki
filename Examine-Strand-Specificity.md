@@ -9,7 +9,7 @@ First, align your reads back against your Trinity assembly.  Bowtie2 works well 
       $TRINITY_HOME/util/misc/run_bowtie2.pl --target Trinity.fasta  --left left.fq --right right.fq \
              | samtools view -Sb - | samtools sort - -o bowtie2.coordSorted.bam
 
-- Single end Reads:
+- Single end reads:
 
       $TRINITY_HOME/util/misc/run_bowtie2.pl --target Trinity.fasta  --left single-end.fq \
              | samtools view -Sb - | samtools sort - -o bowtie2.coordSorted.bam
