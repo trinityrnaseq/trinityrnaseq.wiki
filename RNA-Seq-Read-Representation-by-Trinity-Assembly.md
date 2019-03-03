@@ -42,17 +42,22 @@ A typical Trinity transcriptome assembly will have the vast majority of all read
 
 The [Integrative Genomics Viewer](http://software.broadinstitute.org/software/igv/) is useful for visualizing read support across any of the Trinity assemblies.   The bowtie2 alignments generated above, which are currently sorted by read name, can be re-sorted according to coordinate, indexed, and then viewed along with the Trinity assemblies using the IGV browser as follows.
 
-    # sort the alignments by coordinate
+
+#### Sort the alignments by coordinate
     samtools sort bowtie2.bam -o bowtie2.coordSorted.bam
 
-    # index the coordinate-sorted bam file
+
+#### Index the coordinate-sorted bam file
     samtools index bowtie2.coordSorted.bam
 
-    # index the Trinity.fasta file
+
+#### Index the Trinity.fasta file
     samtools faidx Trinity.fasta
 
-    # view the aligned reads along the Trinity assembly reference contigs.
-    # note, you can do this by using the various graphical menu options in IGV (load genome 'Trinity.fasta', load file 'bowtie2.coordSorted.bam'), or you can use the command-line tool like so:
+
+
+#### View the aligned reads along the Trinity assembly reference contigs.
+>note, you can do this by using the various graphical menu options in IGV (load genome 'Trinity.fasta', load file 'bowtie2.coordSorted.bam'), or you can use the command-line tool like so:
     
     igv.sh -g `pwd`/Trinity.fasta  `pwd`/bowtie2.coordSorted.bam
 
