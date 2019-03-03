@@ -30,7 +30,7 @@ Next, examine the percent of the target being aligned to by the best matching Tr
 
      % $TRINITY_HOME/util/analyze_blastPlus_topHit_coverage.pl blastx.outfmt6 Trinity.fasta uniprot_sprot.fasta
 
-This will create a file called 'blastx.outfmt6.txt.w_pct_hit_length' that adds fields to the blastx output file, including the top hit's length, percent of the hit's length included in the alignment to the Trinity transcript, and the header description for that database entry.  
+This will create a file called '`blastx.outfmt6.txt.w_pct_hit_length`' that adds fields to the blastx output file, including the top hit's length, percent of the hit's length included in the alignment to the Trinity transcript, and the header description for that database entry.  
 
 In addition, the distribution of percent length coverage for the top matching database entries is provided as follows.  
 
