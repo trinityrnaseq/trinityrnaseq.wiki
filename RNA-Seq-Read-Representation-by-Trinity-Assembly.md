@@ -59,7 +59,7 @@ The [Integrative Genomics Viewer](http://software.broadinstitute.org/software/ig
 #### View the aligned reads along the Trinity assembly reference contigs.
 >note, you can do this by using the various graphical menu options in IGV (load genome 'Trinity.fasta', load file 'bowtie2.coordSorted.bam'), or you can use the command-line tool like so:
     
-    igv.sh -g `pwd`/Trinity.fasta  `pwd`/bowtie2.coordSorted.bam
+    igv.sh -g Trinity.fasta  bowtie2.coordSorted.bam
 
 >Note, the above assumes that the Trinity.fasta and bowtie2.coordSorted.bam files are in your current working directory.
 
