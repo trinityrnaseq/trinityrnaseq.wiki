@@ -21,7 +21,15 @@ The mini-pipeline for performing DTU analysis involves aligning reads the SuperT
 
 The samples.txt file is the same one you would use with Trinity assembly and other Trinity-associated utilities, having format:
 
+Paired end reads:
+
     sample_name  replicate_name /path/to/left.fq.gz  /path/to/right.fq.gz
+    ...
+
+
+Single end reads:
+
+    sample_name  replicate_name /path/to/single.fq.gz
     ...
 
 The above process aligns each of the read sets to the SuperTranscripts using the specified aligner, and then performs feature counting and differential transcript usage using DEXseq.
