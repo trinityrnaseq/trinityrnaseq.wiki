@@ -6,7 +6,7 @@ The following describes how to use Trinotate and GOseq to explore functional enr
 
 ## Run Trinotate to Generate an Annotation Report
 
-Use [Trinotate](http://trinotate.sf.net) to generate an annotation report 'trinotate.xls', which includes top-matching blast matches from SwissProt (and optionally UniRef) and any corresponding Gene Ontology (GO) assignments from the TrEMBL/SwissProt databases.
+Use [Trinotate](https://github.com/Trinotate/Trinotate.github.io/wiki) to generate an annotation report 'trinotate.xls', which includes top-matching blast matches from SwissProt (and optionally UniRef) and any corresponding Gene Ontology (GO) assignments from the TrEMBL/SwissProt databases.
 
 ## Extract GO assignments per gene
 
