@@ -277,13 +277,19 @@ To launch the parallel jobs onto your computing grid, you (simply?) need to have
     #
 
 
+The required Trinity '--CPU' parameter determines the amount of multithreading that happens during Phase-1 as shown above.   If Phase-2 is going to be run on that same individual high-mem server (default), then this same '--CPU' parameter will determine the number of simultaneous Phase-2 commands that will be launched.
+
+>Note, the --grid_node_CPU and --grid_node_max_memory parameters indicate how many cores and amount of RAM that should be used by each of the spawned Phase-2 commands.  These commands typically do not need more than 1 core or much RAM, and so you are encouraged to keep the default parameter values here. 
+
 If you're interested in using a flexible grid submission system to facilitate such submissions to a computing platform, you might have a look at <http://hpcgridrunner.github.io/>.  
 
 If you use [HPC GridRunner](http://hpcgridrunner.github.io) with Trinity, the command would look like so:
 
     Trinity ...  --grid_exec "/path/to/hpc_cmds_GridRunner.pl --grid_conf your_grid_conf -c"
 
-See the [HPC GridRunner documentation](http://hpcgridrunner.github.io) for info related to configuring it for use with your compute farm.  So far, we've had successful reports of use with LSF, SGE, SLURM, and PBS, and example configurations are provided.
+See the [HPC GridRunner documentation](http://hpcgridrunner.github.io) for info related to configuring it for use with your compute farm.  So far, we've had successful reports of use with LSF, SGE, SLURM, and PBS, and example configurations are provided.  
+
+>Be sure to explore and test running HPC GridRunner before wiring it up to Trinity.
 
 
 <a name='staged_exec'></a>
