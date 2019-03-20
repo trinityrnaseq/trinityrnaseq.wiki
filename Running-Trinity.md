@@ -281,7 +281,7 @@ The required Trinity '--CPU' parameter determines the amount of multithreading t
 
 >Note, the --grid_node_CPU and --grid_node_max_memory parameters indicate how many cores and amount of RAM that should be used by each of the spawned Phase-2 commands.  These commands typically do not need more than 1 core or much RAM, and so you are encouraged to keep the default parameter values here. 
 
-If you're interested in using a flexible grid submission system to facilitate such submissions to a computing platform, you might have a look at <http://hpcgridrunner.github.io/>.  
+If you're interested in using a flexible grid submission system to facilitate submissions of the Phase-2 jobs to a computing grid, you might have a look at <http://hpcgridrunner.github.io/>.  
 
 If you use [HPC GridRunner](http://hpcgridrunner.github.io) with Trinity, the command would look like so:
 
