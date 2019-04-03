@@ -33,3 +33,5 @@
         * [Defining a reduced 'best' transcript set and TSA submission](https://github.com/trinityrnaseq/trinity_community_codebase/wiki/Trinity-best-transcript-set)
 * [Trinity Tidbits](Trinity-Tidbits)
 * [Frequently Asked Questions (FAQ)](Trinity-FAQ)
+    * [There are too many transcripts! What do I do?](https://github.com/trinityrnaseq/trinityrnaseq/wiki/There-are-too-many-transcripts!-What-do-I-do%3F)
+      
