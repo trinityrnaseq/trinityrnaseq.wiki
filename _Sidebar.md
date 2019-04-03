@@ -34,7 +34,7 @@
 * [Trinity Tidbits](Trinity-Tidbits)
 * [Frequently Asked Questions (FAQ)](Trinity-FAQ)
     * [There are too many transcripts! What do I do?](https://github.com/trinityrnaseq/trinityrnaseq/wiki/There-are-too-many-transcripts!-What-do-I-do%3F)
-          * [Computing and Time requirements]([https://github.com/trinityrnaseq/trinityrnaseq/wiki/Computing-and-Time-requirements](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Computing-and-Time-requirements))
+    * [Computing and Time requirements](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Computing-and-Time-requirements)
     * [How do I use reads I downloaded from SRA](https://github.com/trinityrnaseq/trinityrnaseq/wiki/How-do-I-use-reads-I-downloaded-from-SRA%3F)
     * [How can I run this in parallel on a computing grid?](https://github.com/trinityrnaseq/trinityrnaseq/wiki/How-can-I-run-this-in-parallel-on-a-computing-grid%3F)
     * [How do I identify the specific reads that were incorporated into the transcript assemblies?](https://github.com/trinityrnaseq/trinityrnaseq/wiki/How-do-I-identify-the-specific-reads-that-were-incorporated-into-the-transcript-assemblies%3F)
