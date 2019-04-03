@@ -32,7 +32,7 @@
     * [Contributing guides and protocols](https://github.com/trinityrnaseq/trinity_community_codebase/wiki)
         * [Defining a reduced 'best' transcript set and TSA submission](https://github.com/trinityrnaseq/trinity_community_codebase/wiki/Trinity-best-transcript-set)
 * [Trinity Tidbits](Trinity-Tidbits)
-* [Frequently Asked Questions (FAQ)](Trinity-FAQ)
+* [Frequently Asked Questions (FAQ)
     * [There are too many transcripts! What do I do?](https://github.com/trinityrnaseq/trinityrnaseq/wiki/There-are-too-many-transcripts!-What-do-I-do%3F)
     * [How do I use reads I downloaded from SRA](https://github.com/trinityrnaseq/trinityrnaseq/wiki/How-do-I-use-reads-I-downloaded-from-SRA%3F)
     * [How do I identify the specific reads that were incorporated into the transcript assemblies?](https://github.com/trinityrnaseq/trinityrnaseq/wiki/How-do-I-identify-the-specific-reads-that-were-incorporated-into-the-transcript-assemblies%3F)
