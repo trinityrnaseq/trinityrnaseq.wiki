@@ -12,7 +12,9 @@ Pull the latest Docker image for Trinity like so:
 Run Trinity like so (eg. as shown where with a very small test data set):
 
     % docker run --rm -v`pwd`:`pwd` trinityrnaseq/trinityrnaseq Trinity \
-          --seqType fq --single `pwd`/reads.fq.gz \
+          --seqType fq \
+          --left `pwd`/reads_1.fq.gz \
+          --right `pwd`/reads_2.fq.gz
           --max_memory 1G --CPU 4 --output `pwd`/trinity_out_dir
 
 
@@ -31,4 +33,18 @@ eg.
 >With the above, just be sure to specify full paths to inputs and outputs.
 
 
+# Running Trinity Using Singularity
+
+<img src="https://sylabs.io/assets/images/logos/singularity.png" width=200 >
+
+Singularity is easier and safer to use than Docker, and is our preferred method for running Trinity. All modern releases of Trinity have a Singularity image (.simg) offered for download from the [release site](https://github.com/trinityrnaseq/trinityrnaseq/releases).  If you have [Singularity](https://sylabs.io/docs/) installed and the .simg file downloaded, you can run Trinity like so:
+
+```
+    %  singularity exec -e Trinity.simg  Trinity \
+          --seqType fq \
+          --left `pwd`/reads_1.fq.gz  \
+          --right `pwd`/reads_2.fq.gz \
+          --max_memory 1G --CPU 4 \
+          --output `pwd`/trinity_out_dir
+```
 
