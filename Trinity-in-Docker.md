@@ -48,3 +48,5 @@ Singularity is easier and safer to use than Docker, and is our preferred method 
           --output `pwd`/trinity_out_dir
 ```
 
+All downstream analyses can be accessed similarly to the Docker instructions above, but using the Singularity execution syntax.
+
