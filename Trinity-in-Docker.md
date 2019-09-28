@@ -32,7 +32,7 @@ eg.
 
 >With the above, just be sure to specify full paths to inputs and outputs.
 
-
+<a name='trinity_singularity'></a>
 # Running Trinity Using Singularity
 
 <img src="https://sylabs.io/assets/images/logos/singularity.png" width=200 >
