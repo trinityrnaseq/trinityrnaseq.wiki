@@ -3,6 +3,7 @@
     * [Trinity Computing Requirements](Trinity-Computing-Requirements)
     * [Accessing Trinity on Publicly Available Compute Resources](Accessing-Trinity-on-Publicly-Available-Compute-Resources)
     * [Run Trinity using Docker](Trinity-in-Docker)
+    * [Run Trinity using Singularity](Trinity-in-Docker#trinity_singularity)
 * [Running Trinity](Running-Trinity)
     * [Genome Guided Trinity Transcriptome Assembly](Genome-Guided-Trinity-Transcriptome-Assembly)
     * [Gene Structure Annotation of Genomes](Genome-Structure-Annotation-Using-Trinity--and-PASA)
