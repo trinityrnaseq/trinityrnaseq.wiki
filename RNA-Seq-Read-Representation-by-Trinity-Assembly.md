@@ -4,18 +4,28 @@ Assembled transcripts might not always fully represent properly paired-end reads
 
 In order to comprehensively capture read alignments, we run the process below.  Bowtie2 is used to align the reads to the transcriptome and then we count the number of proper pairs and improper or orphan read alignments.
 
-First, build a bowtie2 index for the transcriptome:
+#### First, build a bowtie2 index for the transcriptome:
 
     % bowtie2-build Trinity.fasta Trinity.fasta
 
-Then perform the alignment (example for paired-end reads) to just capture the read alignment statistics.  
+#### Then perform the alignment to just capture the read alignment statistics.  
+
+Example for paired-end reads:
 
     % bowtie2 -p 10 -q --no-unal -k 20 -x Trinity.fasta -1 reads_1.fq -2 reads_2.fq  \
          2>align_stats.txt| samtools view -@10 -Sb -o bowtie2.bam 
 
+Example for single-end reads:
+
+    % bowtie2 -p 10 -q --no-unal -k 20 -x Trinity.fasta -U single.reads.fq \
+         2>align_stats.txt| samtools view -@10 -Sb -o bowtie2.bam 
+
+
+#### Visualize statistics: 
     % cat 2>&1 align_stats.txt
 
-.
+
+The output bellow:
 
     76201190 reads; of these:
       76201190 (100.00%) were paired; of these:
