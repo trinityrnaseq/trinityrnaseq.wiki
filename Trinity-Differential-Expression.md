@@ -31,6 +31,13 @@ In addition, you'll need the following R packages installed: ctc, Biobase, gplot
      > install.packages('gplots')
      > install.packages('ape')
 
+If you have R version 3.5 or greater use the commands bellow to get above R packages installed:
+
+     % R
+     > if (!requireNamespace("BiocManager", quietly = TRUE))
+     +    install.packages("BiocManager")
+     > BiocManager::install()
+     > BiocManager::install(c("edgeR", "limma", "DESeq2", "ctc", "Biobase", "gplots", "ape"))
 
 Differentially expressed transcripts or genes are identified by running the script below, which will perform pairwise comparisons among each of your sample types. If you have biological replicates for each sample, you should indicate this as well (described further below).  To analyze transcripts, use the 'transcripts.counts.matrix' file. To perform an analysis at the 'gene' level, use the 'genes.counts.matrix'. Again, Trinity Components are used as a proxy for 'gene' level studies.
 
