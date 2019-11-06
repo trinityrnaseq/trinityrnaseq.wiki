@@ -31,7 +31,7 @@ In addition, you'll need the following R packages installed: ctc, Biobase, gplot
      > install.packages('gplots')
      > install.packages('ape')
 
-If you have R version 3.5 or greater use the commands bellow to get above R packages installed:
+If you have R version 3.5 or greater use the commands below to get above packages:
 
      % R
      > BiocManager::install(c("edgeR", "limma", "DESeq2", "ctc", "Biobase", "gplots", "ape"))
