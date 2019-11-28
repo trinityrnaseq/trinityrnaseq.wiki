@@ -40,66 +40,66 @@ Differentially expressed transcripts or genes are identified by running the scri
 
      $TRINITY_HOME/Analysis/DifferentialExpression/run_DE_analysis.pl 
 
-     #################################################################################################
-     #
-     #  Required:
-     #
-     #  --matrix|m <string>               matrix of raw read counts (not normalized!)
-     #
-     #  --method <string>               edgeR|DESeq2|voom|ROTS
-     #                                     note: you should have biological replicates.
-     #                                           edgeR will support having no bio replicates with
-     #                                           a fixed dispersion setting. 
-     #
-     #  Optional:
-     #
-     #  --samples_file|s <string>         tab-delimited text file indicating biological replicate relationships.
-     #                                   ex.
-     #                                        cond_A    cond_A_rep1
-     #                                        cond_A    cond_A_rep2
-     #                                        cond_B    cond_B_rep1
-     #                                        cond_B    cond_B_rep2
-     #
-     #
-     #  General options:
-     #
-     #  --min_rowSum_counts <int>       default: 2  (only those rows of matrix meeting requirement will be tested)
-     #
-     #  --output|o                      name of directory to place outputs (default: $method.$pid.dir)
-     #
-     #  --reference_sample <string>     name of a sample to which all other samples should be compared.
-     #                                   (default is doing all pairwise-comparisons among samples)
-     #
-     #  --contrasts <string>            file (tab-delimited) containing the pairs of sample comparisons to perform.
-     #                                  ex. 
-     #                                       cond_A    cond_B
-     #                                       cond_Y    cond_Z
-     #
-     #
-     ###############################################################################################
-     #
-     #  ## EdgeR-related parameters
-     #  ## (no biological replicates)
-     #
-     #  --dispersion <float>            edgeR dispersion value (Read edgeR manual to guide your value choice)
-     #
-     #  ## ROTS parameters
-     #  --ROTS_B <int>                   : number of bootstraps and permutation resampling (default: 500)
-     #  --ROTS_K <int>                   : largest top genes size (default: 5000)
-     # 
-     #
-     ###############################################################################################
-     #
-     #   Documentation and manuals for various DE methods.  Please read for more advanced and more
-     #   fine-tuned DE analysis than provided by this helper script.
-     #
-     #  edgeR:       http://www.bioconductor.org/packages/release/bioc/html/edgeR.html
-     #  DESeq2:      http://bioconductor.org/packages/release/bioc/html/DESeq2.html    
-     #  voom/limma:  http://bioconductor.org/packages/release/bioc/html/limma.html
-     #  ROTS:        http://www.btk.fi/research/research-groups/elo/software/rots/
-     #
-     ###############################################################################################
+```
+#################################################################################################
+#
+#  Required:
+#
+#  --matrix|m <string>               matrix of raw read counts (not normalized!)
+#
+#  --method <string>               edgeR|DESeq2|voom
+#                                     note: you should have biological replicates.
+#                                           edgeR will support having no bio replicates with
+#                                           a fixed dispersion setting. 
+#
+#  Optional:
+#
+#  --samples_file|s <string>         tab-delimited text file indicating biological replicate relationships.
+#                                   ex.
+#                                        cond_A    cond_A_rep1
+#                                        cond_A    cond_A_rep2
+#                                        cond_B    cond_B_rep1
+#                                        cond_B    cond_B_rep2
+#
+#
+#  General options:
+#
+#  --min_reps_min_cpm  <string>    default: $MIN_REPS_MIN_CPM  (format: 'min_reps,min_cpm')
+#                                  At least min count of replicates must have cpm values > min cpm value.
+#                                     (ie. filtMatrix = matrix[rowSums(cpm(matrix)> min_cpm) >= min_reps, ]  adapted from edgeR manual)
+#                                      Note, ** if no --samples_file, default for min_reps is set = 1 **
+#
+#  --output|o                      name of directory to place outputs (default: \$method.\$pid.dir)
+#
+#  --reference_sample <string>     name of a sample to which all other samples should be compared.
+#                                   (default is doing all pairwise-comparisons among samples)
+#
+#  --contrasts <string>            file (tab-delimited) containing the pairs of sample comparisons to perform.
+#                                  ex. 
+#                                       cond_A    cond_B
+#                                       cond_Y    cond_Z
+#
+#
+###############################################################################################
+#
+#  ## EdgeR-related parameters
+#  ## (no biological replicates)
+#
+#  --dispersion <float>            edgeR dispersion value (Read edgeR manual to guide your value choice)
+#                                    http://www.bioconductor.org/packages/release/bioc/html/edgeR.html
+#
+###############################################################################################
+#
+#   Documentation and manuals for various DE methods.  Please read for more advanced and more
+#   fine-tuned DE analysis than provided by this helper script.
+#
+#  edgeR:       http://www.bioconductor.org/packages/release/bioc/html/edgeR.html
+#  DESeq2:      http://bioconductor.org/packages/release/bioc/html/DESeq2.html    
+#  voom/limma:  http://bioconductor.org/packages/release/bioc/html/limma.html
+#
+###############################################################################################
 
+```
 
 >Note, be sure your counts matrix filename ends with '.matrix', so it'll be compatible with the downstream analysis script 'analyze_diff_expr.pl' described below.
 
