@@ -138,3 +138,6 @@ The profile of Ex vs. N50 value can be useful indicator as to the overall qualit
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/Ex_vs_N50.png" width=400 />
 
 As the read depth is increased, the ExN50 peak begins to shift towards ~90%.   In addition to exploring saturation of full-length reconstructed transcripts as a function of read depth, the ExN50 profiles can provide a useful guide towards understanding whether deeper sequencing might be expected to provide for a higher quality assembly.
+
+
+>Note, 'genes' are now used in the ExN50 statistic rather than the individual transcripts.  This is because there are some lowly expressed transcripts that can end up with small expression values among genes where other long isoforms are assigned most of the reads and have high expression levels.  Such cases can bias a transcript-based ExN50 statistic.  Performing the analysis at the gene levels removes this bias and is more useful.  Modern versions of Trinity now use the gene-based ExN50 statistic for this reason.
