@@ -55,7 +55,7 @@ The contig N50 values can often be exaggerated due to an assembly program genera
 You can see that the Nx values based on the single longest isoform per gene are lower than the Nx stats based on all assembled contigs, as expected, and even though the Nx statistic is really not a reliable indicator of the quality of a transcriptome assembly, the Nx value based on using the longest isoform per gene is perhaps better for reasons described above.
 
 
-## Contig Ex90N50 Statistic and Ex90 Transcript Count
+## Contig Ex90N50 Statistic and Ex90 Gene Count
 
 An alternative to the Contig Nx statistic that could be considered more appropriate for transcriptome assembly data is the ExN50 statistic.  Here, the N50 statistic is computed as above but limited to the top most highly expressed genes that represent x% of the total normalized expression data. The gene expression is take as the sum of the transcript isoform expression and the gene length is computed as the expression-weighted mean of isoform lengths.  This calculation requires that you've first performed [transcript abundance estimation](Trinity-Transcript-Quantification), and can then be computed like so:
 
