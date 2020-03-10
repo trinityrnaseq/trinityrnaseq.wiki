@@ -2,7 +2,7 @@
 
 Below we describe Trinity toolkit utilities for computing contig Nx statistics (eg. the contig N50 value), in addition to a modification of the Nx statistic that takes into consideration transcript expression (read support) data, which we call the ExN50 statistic.
 
-## The Transcriptome Contig Nx Statistic
+## The 'Gene' Contig Nx Statistic
 
 Based on the lengths of the assembled transcriptome contigs, we can compute the conventional Nx length statistic, such that at least x% of the assembled transcript nucleotides are found in contigs that are at least of Nx length.  The traditional method is computing N50, such that at least half of all assembled bases are in transcript contigs of at least the N50 length value.
 
@@ -57,14 +57,14 @@ You can see that the Nx values based on the single longest isoform per gene are 
 
 ## Contig Ex90N50 Statistic and Ex90 Transcript Count
 
-An alternative to the Contig Nx statistic that could be considered more appropriate for transcriptome assembly data is the ExN50 statistic.  Here, the N50 statistic is computed as above but limited to the top most highly expressed transcripts that represent x% of the total normalized expression data.   This requires that you've first performed [transcript abundance estimation](Trinity-Transcript-Quantification), and can then be computed like so:
+An alternative to the Contig Nx statistic that could be considered more appropriate for transcriptome assembly data is the ExN50 statistic.  Here, the N50 statistic is computed as above but limited to the top most highly expressed genes that represent x% of the total normalized expression data. The gene expression is take as the sum of the transcript isoform expression and the gene length is computed as the expression-weighted mean of isoform lengths.  This calculation requires that you've first performed [transcript abundance estimation](Trinity-Transcript-Quantification), and can then be computed like so:
 
      %  $TRINITY_HOME/util/misc/contig_ExN50_statistic.pl \
          transcripts.TMM.EXPR.matrix Trinity.fasta | tee ExN50.stats
 
 which will generate a data table like so:
 
-|Ex|  ExN50|	num_transcripts|
+|Ex|  ExN50|	num_genes|
 |:--|----------:|---------------:|
 |2|	2397|	1|
 |4|	2397|	2|
@@ -106,22 +106,22 @@ we see:
 
 Note that our original contig N50 value is 606 bases, and involves all the contigs (E100), but in excluding the many lowly expressed contigs (which tend to also be very short given that low read coverage confounds assembly), most N50 calculations would be substantially greater, ranging from ~2.4 kb to ~3.5 kb.  The maximum value is found near E90 in this data set.  Instead of reporting N50 values that discard read coverage information, **we assert the E90N50 value** (3.5kb in this example) ** as a more useful indicator of transcriptome assembly quality than the N50 ** (606 bases here).   
 
-When you ran the 'contig_ExN50_statistic.pl' script above, in addition to writing the 'ExN50.stats' file, it wrote a file 'transcripts.TMM.EXPR.matrix.E-inputs', which identifies each transcript and the Ex interval in which it falls, with transcripts ordered in descending order of expression level:
+When you ran the 'contig_ExN50_statistic.pl' script above, in addition to writing the 'ExN50.stats' file, it wrote a file 'transcripts.TMM.EXPR.matrix.E-inputs', which identifies each transcript and the Ex interval in which it falls, with genes ordered in descending order of expression level:
 
-    #Ex  acc               length  max_expr_over_samples  sum_expr_over_samples
-    2    c1088733_g1_i1    2397    61853.2                642652.7
-    4    c1020875_g2_i1    839     172277.2               619738.8
-    5    c1083417_g1_i1    770     45823.5                496390.5
-    7    c1069424_g1_i2    869     112348.1               435975.2
-    8    c1088639_g4_i2    2817    145443.3               359870.0
-    9    c1090169_g1_i1    2315    157611.9               331648.0
-    10   c1073591_g9_i1    1825    246668.3               255170.6
-    11   c1084180_g1_i1    508     21320.8                253294.5
-    11   c1083535_g6_i1    4287    170837.5               239750.9
-    12   c1087214_g4_i1    1290    45141.5                239016.0
+    #Ex  acc            length  max_expr_over_samples  sum_expr_over_samples
+    2    c1088733_g1    2397    61853.2                642652.7
+    4    c1020875_g2    839     172277.2               619738.8
+    5    c1083417_g1    770     45823.5                496390.5
+    7    c1069424_g1    869     112348.1               435975.2
+    8    c1088639_g4    2817    145443.3               359870.0
+    9    c1090169_g1    2315    157611.9               331648.0
+    10   c1073591_g9    1825    246668.3               255170.6
+    11   c1084180_g1    508     21320.8                253294.5
+    11   c1083535_g6    4287    170837.5               239750.9
+    12   c1087214_g4    1290    45141.5                239016.0
     ...
 
-If you want to know, how many transcripts correspond to the Ex 90 peak, you could:
+If you want to know, how many genes correspond to the Ex 90 peak, you could:
 
     cat transcripts.TMM.EXPR.matrix.E-inputs |  egrep -v ^\# | awk '$1 <= 90' | wc -l
 
@@ -129,7 +129,7 @@ If you want to know, how many transcripts correspond to the Ex 90 peak, you coul
 
     23471
 
-And so the **E90 number of transcripts** (23,471) for which the E90N50 value is computed **is just a fraction of the total number of transcripts** (1,554,055) assembled and for which the N50 statistic was based.
+And so the **E90 number of genes** (23,471) for which the E90N50 value is computed **is just a fraction of the total number of genes** (1,554,055) with isoforms assembled and for which the N50 statistic was based.
 
 ### Other example ExN50 plots
 
