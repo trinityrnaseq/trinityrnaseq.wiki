@@ -37,7 +37,7 @@ eg.
 
 <img src="https://sylabs.io/assets/images/logos/singularity.png" width=200 >
 
-Singularity is easier and safer to use than Docker, and is our preferred method for running Trinity. All modern releases of Trinity have a Singularity image (.simg) offered for download from the [release site](https://github.com/trinityrnaseq/trinityrnaseq/releases).  If you have [Singularity](https://sylabs.io/docs/) installed and the .simg file downloaded, you can run Trinity like so:
+Singularity is easier and safer to use than Docker, and is our preferred method for running Trinity. All modern releases of Trinity have a Singularity image (.simg) offered for download from our [Trinity Singularity Image Archive](https://data.broadinstitute.org/Trinity/TRINITY_SINGULARITY/).  If you have [Singularity](https://sylabs.io/docs/) installed and the .simg file downloaded, you can run Trinity like so:
 
 ```
     %  singularity exec -e Trinity.simg  Trinity \
