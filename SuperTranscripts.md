@@ -61,4 +61,4 @@ Now that you have SuperTranscripts, follow on with our protocols for:
 
  
 
->Note, while supertranscripts are useful for exploring transcript characteristics in the absence of a reference genome, there is noise and bias that should be taken into consideration.  See [Freedman AH, Clamp M, Sackton TB. Error, noise and bias in de novo transcriptome assemblies. Mol Ecol Resour. 2020 Mar 17.](https://www.ncbi.nlm.nih.gov/pubmed/?term=Error%2C+noise+and+bias+in+de+novo+transcriptome+assemblies). The bioRxiv preprint is also available [here](https://www.biorxiv.org/content/biorxiv/early/2019/04/30/585745.full.pdf).
+>Note, while supertranscripts are useful for exploring transcript characteristics in the absence of a reference genome, there is noise and bias that should be taken into consideration.  See [Freedman AH, Clamp M, Sackton TB. Error, noise and bias in de novo transcriptome assemblies. Mol Ecol Resour. 2020 Mar 17.](https://www.ncbi.nlm.nih.gov/pubmed/?term=Error%2C+noise+and+bias+in+de+novo+transcriptome+assemblies) The bioRxiv preprint is also available [here](https://www.biorxiv.org/content/biorxiv/early/2019/04/30/585745.full.pdf).
