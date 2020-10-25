@@ -1,4 +1,4 @@
-#Output of Trinity Assembly
+# Output of Trinity Assembly
 
 When Trinity completes, it will create a 'Trinity.fasta' output file in the 'trinity_out_dir/' output directory (or output directory you specify).  
 
@@ -18,3 +18,9 @@ The accession encodes the Trinity 'gene' and 'isoform' information. In the examp
 So, in summary, the above example corresponds to 'gene id: TRINITY_DN1000_c115_g5' encoding 'isoform id: TRINITY_DN1000_c115_g5_i1'.
 
 The Path information stored in the header ("path=[31015:0-148 23018:149-246]") indicates the path traversed in the Trinity compacted de Bruijn graph to construct that transcript.  In this case, node '31015' corresponds to sequence range 0-148 of the transcript, and node 23018 corresponds to sequence range 149-246 of the transcript sequence.  The node numbers are unique only in the context of a given Trinity gene identifier, and so graph nodes can be compared among isoforms to identify unique and shared sequences of each isoform of a given gene.
+
+## Visualizing transcript structures
+
+The Trinity assembly can be visualized using [Bandage](https://rrwick.github.io/Bandage/).  See video [https://www.youtube.com/watch?v=VuRN28XyFcI](https://www.youtube.com/watch?v=VuRN28XyFcI).
+
+<img src="https://rrwick.github.io/Bandage/images/wiki/bandage_gui.png" />
