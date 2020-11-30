@@ -2,9 +2,9 @@
 
 There are now several methods available for estimating transcript abundance in a genome-free manner, and these include alignment-based methods (aligning reads to the transcript assembly) and alignment-free methods (typically examining k-mer abundances in the reads and in the resulting assemblies).
 
-In Trinity, we provide direct support for running the alignment-based quantification methods [RSEM](http://deweylab.biostat.wisc.edu/rsem/) and [eXpress](http://bio.math.berkeley.edu/eXpress/), as well as the ultra-fast alignment-free method [kallisto](http://pachterlab.github.io/kallisto/) and 'wicked-fast' [salmon](http://salmon.readthedocs.org/en/latest/salmon.html).
+In Trinity, we provide direct support for running the alignment-based quantification methods [RSEM](http://deweylab.biostat.wisc.edu/rsem/), as well as the ultra-fast alignment-free method [kallisto](http://pachterlab.github.io/kallisto/) and 'wicked-fast' [salmon](http://salmon.readthedocs.org/en/latest/salmon.html).
 
-The Trinity software does not come pre-packaged with any of these software tools, so be sure to download and install any that you wish to use. The tools should be available via your PATH setting (so, typing 'which kallisto' or 'which express' on the linux command line returns the path to where the tool is installed on your system).
+The Trinity software does not come pre-packaged with any of these software tools, so be sure to download and install any that you wish to use. The tools should be available via your PATH setting (so, typing 'which kallisto'on the linux command line returns the path to where the tool is installed on your system).
 
 >If you have multiple RNA-Seq data sets that you want to compare (eg. different tissues sampled from a single organism), be sure to **generate a single Trinity assembly** and to then run the abundance estimation separately for each of your samples.
 
@@ -13,7 +13,6 @@ The Trinity software does not come pre-packaged with any of these software tools
 * [Estimating transcript abundance](#estimating-transcript-abundance)
   * [Alignment based abundance estimation methods](#alignment-based-abundance-estimation-methods)
     * [RSEM output](#rsem-output)
-    * [eXpress output](#express-output)
   * [Alignment-free abundance estimation methods](#alignment-free-abundance-estimation)
     * [kallisto output](#kallisto-output)
     * [salmon output](#salmon-output)
@@ -54,7 +53,7 @@ The Trinity toolkit comes with a script to facilitate running your choice of the
     #
     #
     #  --est_method <string>           abundance estimation method.
-    #                                        alignment_based:  RSEM|eXpress       
+    #                                        alignment_based:  RSEM      
     #                                        alignment_free: kallisto|salmon
     #  
     # --output_dir <string>            write all files to output directory
@@ -102,13 +101,6 @@ The Trinity toolkit comes with a script to facilitate running your choice of the
     #  --bowtie2_RSEM <string>         if using 'bowtie2', default: "--no-mixed --no-discordant --gbar 1000 --end-to-end -k 200 "
     #  --include_rsem_bam              provide the RSEM enhanced bam file including posterior probabilities of read assignments.
     #  --rsem_add_opts <string>        additional parameters to pass on to rsem-calculate-expression
-    #
-    ##########################################################################
-    #  eXpress opts:
-    #
-    #  --bowtie_eXpress <string>  default: "--all --best --strata -m 300 --chunkmbs 512"
-    #  --bowtie2_eXpress <string> default: "--no-mixed --no-discordant --gbar 1000 --end-to-end -k 200 "
-    #  --eXpress_add_opts <string>  default: ""
     #
     ##########################################################################
     #  kallisto opts:
@@ -160,7 +152,7 @@ The estimated fragment counts are generally needed by many differential expressi
 
 <a name='alignment-based-abundance-estimation-methods'></a>
 ## Alignment-based abundance estimation methods 
-The alignment step generates the file 'bowtie.bam', which is then fed directly into either RSEM or eXpress.  Note, if parameter '--coordsort_bam ' is set, the process also generates a 'bowtie.csorted.bam' file, which is a coordinate-sorted bam file that can be used for visualization using IGV.
+The alignment step generates the file 'bowtie.bam', which is then fed directly into either RSEM.  Note, if parameter '--coordsort_bam ' is set, the process also generates a 'bowtie.csorted.bam' file, which is a coordinate-sorted bam file that can be used for visualization using IGV.
 
 
 <a name='rsem-output'></a>
@@ -183,16 +175,6 @@ The output for the isoforms file looks like so:
 |TRINITY_DN106_c0_g1_i1|  TRINITY_DN106_c0_g1|     1111|    849.37|  1.00|    73.70|   543.30|  100.00|
 |TRINITY_DN106_c1_g1_i1|  TRINITY_DN106_c1_g1|     339|     81.68|   0.00|    0.00|    0.00|    0.00|
 
-
-<a name='express-output'></a>
-### eXpress output 
-
-The eXpress runner also generates two files:
-
-     results.xprs  : transcript abundance estimates (generated by eXpress)
-     results.xprs.genes : gene abundance estimates (provided here by summing up transcript values per gene)
-
-Each includes the estimated counts, FPKM, and TPM measures, in addition to a large number of other metrics - see the [eXpress documentation](http://bio.math.berkeley.edu/eXpress/manual.html) for details.
 
 <a name='alignment-free-abundance-estimation'></a>
 ## Alignment-free abundance estimation methods
@@ -256,7 +238,7 @@ Using the transcript and gene-level abundance estimates for each of your samples
     #
     # Required:
     #            
-    #  --est_method <string>           RSEM|eXpress|kallisto|salmon  (needs to know what format to expect)
+    #  --est_method <string>           RSEM|kallisto|salmon  (needs to know what format to expect)
     #
     #  --gene_trans_map <string>           the gene-to-transcript mapping file. (if you don't want gene estimates, indicate 'none'.
     #
