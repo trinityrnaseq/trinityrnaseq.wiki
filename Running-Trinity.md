@@ -81,7 +81,7 @@ Usage info is as follows:
      #                                        see '--quality_trimming_params' under full usage info for tailored settings.
      #                                  
      #
-     #  --no_normalize_reads            :Do *not* run in silico normalization of reads. Defaults to max. read coverage of 50.
+     #  --no_normalize_reads            :Do *not* run in silico normalization of reads. Defaults to max. read coverage of 200.
      #                                       see '--normalize_max_read_cov' under full usage info for tailored settings.
      #                                       (note, as of Sept 21, 2016, normalization is on by default)
      #
@@ -227,14 +227,14 @@ If you have especially large RNA-Seq data sets involving many hundreds of millio
 
 Options related to in silico normalization include:
 
-    #  --no_normalize_reads            :Do *not* run in silico normalization of reads. Defaults to max. read coverage of 50.
+    #  --no_normalize_reads            :Do *not* run in silico normalization of reads. Defaults to max. read coverage of 200.
     #                                       see '--normalize_max_read_cov' under full usage info for tailored settings.
     #                                       (note, as of Sept 21, 2016, normalization is on by default)
     #
     ################################################################################ 
     ####  In silico Read Normalization Options ###
     #
-    #  --normalize_max_read_cov <int>       defaults to 50
+    #  --normalize_max_read_cov <int>       defaults to 200
     #  --normalize_by_read_set              run normalization separate for each pair of fastq files,
     #                                       then one final normalization that combines the individual normalized reads.
     #                                       Consider using this if RAM limitations are a consideration.
