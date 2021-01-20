@@ -1,11 +1,11 @@
 # Terra
 
-Instructions for running Trinity on [Terra](https://app.terra.bio/#workspaces/ctat-firecloud/Trinity). The Trinity workflow is available [here](https://portal.firecloud.org/#methods/CTAT/trinity_rna_seq/).
+Instructions for running Trinity on [Terra](https://app.terra.bio/#workspaces/ctat-firecloud/Trinity). The Trinity workflow is available [here](https://portal.firecloud.org/#methods/CTAT/trinityrnaseq/).
 
 1.  Upload your FASTQ files to your workspace bucket.
     > Example:
     > 
-    >     gsutil -m cp /foo/bar/projects/*.fastq.gz gs://fc-e0000000/
+    >     gsutil -m cp /foo/bar/projects/*.fastq.gz gs://my-bucket/
 
     Please see [here](https://support.terra.bio/hc/en-us/articles/360024056512-Uploading-to-a-workspace-Google-bucket) for additional documentation.
 
