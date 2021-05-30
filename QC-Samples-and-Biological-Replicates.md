@@ -26,7 +26,7 @@ and the replicate names should match identically to the column headers of your '
 Run PtR like so to compare the biological replicates for each of your samples.
 
       % $TRINITY_HOME/Analysis/DifferentialExpression/PtR --matrix counts.matrix \
-                      --samples samples.txt --log2 \
+                      --samples samples.txt --log2 --CPM \
                       --min_rowSums 10 \
                       --compare_replicates
 
