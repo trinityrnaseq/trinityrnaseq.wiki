@@ -1,6 +1,11 @@
 # Installing Trinity
 
-After [downloading](https://github.com/trinityrnaseq/trinityrnaseq/releases) the software to a Linux server, simply type 
+>For a complete installation of Trinity, please see the versions and installation instructions in our [Dockerfile](https://github.com/trinityrnaseq/trinityrnaseq/blob/master/Docker/Dockerfile).   Better yet, use our [Docker](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Trinity-in-Docker) or [Singularity](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Trinity-in-Docker#trinity_singularity) images and there's no additional installation required! 
+
+
+If you decide to install Trinity natively and not use the prepackaged images, then:
+
+after [downloading](https://github.com/trinityrnaseq/trinityrnaseq/releases) the software to a Linux server, simply type 
    
     %  make 
 
@@ -18,6 +23,9 @@ Additional tools required for running Trinity include:
 - [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml)
 - [jellyfish](http://www.genome.umd.edu/jellyfish.html)
 - [salmon](http://salmon.readthedocs.io/en/latest/salmon.html)
+- [samtools](http://www.htslib.org/)
+
+>See versions of tools used in our [Dockerfile](https://github.com/trinityrnaseq/trinityrnaseq/blob/master/Docker/Dockerfile)
 
 If you want to install Trinity in a central location (not required), you can
 
