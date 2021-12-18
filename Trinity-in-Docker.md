@@ -35,7 +35,7 @@ eg.
 <a name='trinity_singularity'></a>
 # Running Trinity Using Singularity
 
-<img src="https://sylabs.io/assets/images/logos/singularity.png" width=200 >
+<img src="images/singularity_logo.png" width=200 >
 
 Singularity is easier and safer to use than Docker, and is our preferred method for running Trinity. All modern releases of Trinity have a Singularity image (.simg) offered for download from our [Trinity Singularity Image Archive](https://data.broadinstitute.org/Trinity/TRINITY_SINGULARITY/).  If you have [Singularity](https://sylabs.io/docs/) installed and the .simg file downloaded, you can run Trinity like so:
 
