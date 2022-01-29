@@ -46,6 +46,8 @@ The output bellow:
 
 A typical Trinity transcriptome assembly will have the vast majority of all reads mapping back to the assembly, and ~70-80% of the mapped fragments found mapped as proper pairs (yielding concordant alignments 1 or more times to the reconstructed transcriptome).
 
+>Note, if you see high rates of duplication, usually this is not a cause for concern. Highly expressed transcripts with alternatively spliced isoforms will account for multiple read mappings. Later, abundance estimation (transcript expression quantification) takes these multiple mappings into account.
+
 ## Visualize read support using IGV
 
 The [Integrative Genomics Viewer](http://software.broadinstitute.org/software/igv/) is useful for visualizing read support across any of the Trinity assemblies.   The bowtie2 alignments generated above, which are currently sorted by read name, can be re-sorted according to coordinate, indexed, and then viewed along with the Trinity assemblies using the IGV browser as follows.
