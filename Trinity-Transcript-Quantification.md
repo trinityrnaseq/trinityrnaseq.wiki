@@ -274,6 +274,20 @@ which would generate the following three files:
       kallisto.isoform.TPM.not_cross_norm  : a matrix of TPM expression values (not cross-sample normalized)
       kallisto.isoform.TMM.EXPR.matrix : a matrix of TMM-normalized expression values
 
+
+Another example, using salmon instead, we could do the following:
+
+    # get a list of the salmon quant.sf files so we don't have to list them individually
+    find . -maxdepth 2 -name "quant.sf" | tee salmon.quant_files.txt
+
+    # generate the abundance matrix
+    $TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method salmon \
+          --gene_trans_map trinity_out_dir.Trinity.fasta.gene_trans_map \
+          --quant_files salmon.quant_files.txt \
+          --name_sample_by_basedir
+
+
+
 >I recommend using the --name_sample_by_basedir parameter here, which requires that you have all your expression results organized into separate directories, each named according to the corresponding replicate name.   If you ran the abundance estimation script above using the --samples_file parameter, it will automatically organize the data accordingly.
 
 The 'counts.matrix' file is used for downstream analyses of differential expression.  The TMM.EXPR.matrix file is used as the gene expression matrix in most other analyses.  For information on the importance of TMM (or cross-sample normalization in general), see [Robinson & Oshlack, Genome Biology 2010](http://www.genomebiology.com/2010/11/3/R25) and [Dillies et al., Brief Bioinf, 2012](http://bib.oxfordjournals.org/content/14/6/671.long).
