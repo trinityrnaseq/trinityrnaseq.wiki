@@ -60,7 +60,7 @@ Trinity can be referenced as:
 - Grabherr MG, Haas BJ, Yassour M, Levin JZ, Thompson DA, Amit I, Adiconis X, Fan L, Raychowdhury R, Zeng Q, Chen Z, Mauceli E, Hacohen N, Gnirke A, Rhind N,
 di Palma F, Birren BW, Nusbaum C, Lindblad-Toh K, Friedman N, Regev A.
 Full-length transcriptome assembly from RNA-seq data without a reference genome. 
-[Nat Biotechnol. 2011 May 15;29(7):644-52](http://www.nature.com/nbt/journal/vaop/ncurrent/abs/nbt.1883.html). doi: 10.1038/nbt.1883. 
+[Nat Biotechnol. 2011 May 15;29(7):644-52](https://www.nature.com/articles/nbt.1883). doi: 10.1038/nbt.1883. 
 [PubMed PMID: 21572440](http://www.ncbi.nlm.nih.gov/pubmed/21572440).
 
 Protocol for using Trinity for de novo transcriptome assembly and downstream analyses:
