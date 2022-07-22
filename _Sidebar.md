@@ -3,7 +3,7 @@
     * [Trinity Computing Requirements](Trinity-Computing-Requirements)
     * [Accessing Trinity on Publicly Available Compute Resources](Accessing-Trinity-on-Publicly-Available-Compute-Resources)
     * [Run Trinity using Docker](Trinity-in-Docker)
-    * [Run Trinity using Singularity](Trinity-in-Docker#trinity_singularity)
+    * [Run Trinity using Singularity](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Trinity-in-Docker#running-trinity-using-singularity)
     * [Run Trinity on Terra](Trinity-On-Terra)
 * [Running Trinity](Running-Trinity)
     * [Genome Guided Trinity Transcriptome Assembly](Genome-Guided-Trinity-Transcriptome-Assembly)
