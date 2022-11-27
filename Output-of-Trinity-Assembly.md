@@ -1,6 +1,6 @@
 # Output of Trinity Assembly
 
-When Trinity completes, it will create a 'Trinity.fasta' output file in the 'trinity_out_dir/' output directory (or output directory you specify).  
+When Trinity completes, it will create a 'trinity_out_dir.Trinity.fasta' output file (or prefix based on the output directory you specify).  
 
 Trinity groups transcripts into clusters based on shared sequence content. Such a transcript cluster is very loosely referred to as a 'gene'. This information is encoded in the Trinity fasta accession.  An example Fasta entry for one of the transcripts is formatted like so:
 
