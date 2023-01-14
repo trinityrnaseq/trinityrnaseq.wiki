@@ -50,3 +50,11 @@ Singularity is easier and safer to use than Docker, and is our preferred method 
 
 All downstream analyses can be accessed similarly to the Docker instructions above, but using the Singularity execution syntax.
 
+# Running other Trinity-supported analyses using the Docker or Singularity images.
+
+The Trinity software is unpacked at /usr/local/bin in the images, and hence $TRINITY_HOME=/usr/local/bin
+
+To run other Trinity-supported analyses, you can reference the corresponding utilities by replacing the call to Trinity in the above commands with the path to the script as found in the container according to /usr/local/bin as the base path.  For example:
+   
+   % singularity exec -e Trinity.simg /usr/local/bin/util/TrinityStats.pl
+
