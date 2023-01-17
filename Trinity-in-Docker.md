@@ -1,6 +1,6 @@
 # Run Trinity Using Docker
 
-<img src="images/docker_logo.svg" width=500 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/docker_logo.svg" width=500 />
 
 If you have [Docker](https://www.docker.com/) installed, you can pull [our image from DockerHub](https://hub.docker.com/r/trinityrnaseq/trinityrnaseq/), which contains Trinity and all software used for downstream analyses supported within the larger Trinity framework.
 
