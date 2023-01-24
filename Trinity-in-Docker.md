@@ -56,5 +56,6 @@ The Trinity software is unpacked at /usr/local/bin in the images, and hence $TRI
 
 To run other Trinity-supported analyses, you can reference the corresponding utilities by replacing the call to Trinity in the above commands with the path to the script as found in the container according to /usr/local/bin as the base path.  For example:
    
+```
    % singularity exec -e Trinity.simg /usr/local/bin/util/TrinityStats.pl
-
+```
