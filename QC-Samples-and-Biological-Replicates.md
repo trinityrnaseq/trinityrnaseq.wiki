@@ -32,6 +32,8 @@ Run PtR like so to compare the biological replicates for each of your samples.
 
 Here, PtR reads in the matrix of counts, performs a counts-per-million (CPM) data transformation followed by a log2 transform, and then generates a multi-page pdf file (named ${sample}.rep_compare.pdf) for each of your samples, including several useful plots:
 
+>After running PtR as above, run 'ls -ltr' in your terminal, which will list all files in your working directory with newest files at the bottom. Here you should see the newly output *.pdf files. View the pdf files to examine the plots.
+
 A plot showing the sum of mapped fragments:
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/sum_of_mapped_fragments.png" width=400 />
