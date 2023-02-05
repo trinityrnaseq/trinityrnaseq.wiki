@@ -168,7 +168,7 @@ Using the '*.E-inputs' file produced during the contig ExN50 profiling above, yo
 
 An example of such a plot is below:
 
-<img src="images/estimate_TPM_threshold.png" width=400 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/estimate_TPM_threshold.png" width=600 />
 
 
 
