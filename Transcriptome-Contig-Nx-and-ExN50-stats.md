@@ -172,5 +172,3 @@ An example of such a plot is below:
 
 >Note, the above estimator is just exploratory and can often be helpful. If your data look very different and your estimated TPM thresholding value is far greater than 1 TPM, then be skeptical.
 
-```
-
