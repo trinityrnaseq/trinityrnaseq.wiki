@@ -131,6 +131,10 @@ If you want to know, how many genes correspond to the Ex 90 peak, you could:
 
 And so the **E90 number of genes** (23,471) for which the E90N50 value is computed **is just a fraction of the total number of genes** (1,554,055) with isoforms assembled and for which the N50 statistic was based.
 
+
+> if you run the 'contig_ExN50_statistic.pl' script with 'gene' as the target, then you will generate a separate gene-based E-inputs output file. Either (or both) can be used in further exploration below.
+
+
 ### Other example ExN50 plots
 
 The profile of Ex vs. N50 value can be useful indicator as to the overall quality of the assembly.  For example, below is a plot showing the profiles for data sets assembled using a very tiny number of reads up to a number sufficient to derive a quality assembly:
@@ -169,6 +173,9 @@ Using the '*.E-inputs' file produced during the contig ExN50 profiling above, yo
 An example of such a plot is below:
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/estimate_TPM_threshold.png" width=600 />
+
+In the above plot, 'r' (x-axis) is the ranking of the transcript as ordered from low to high expression value, and the y-axis indicates the log2(TPM + 1) for corresponding transcripts (or genes).
+
 
 >Note, the above estimator is just exploratory and can often be helpful. If your data look very different and your estimated TPM thresholding value is far greater than 1 TPM, then be skeptical.
 
