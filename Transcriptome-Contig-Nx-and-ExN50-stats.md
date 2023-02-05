@@ -60,7 +60,7 @@ You can see that the Nx values based on the single longest isoform per gene are 
 An alternative to the Contig Nx statistic that could be considered more appropriate for transcriptome assembly data is the ExN50 statistic.  Here, the N50 statistic is computed as above but limited to the top most highly expressed genes that represent x% of the total normalized expression data. The gene expression is take as the sum of the transcript isoform expression and the gene length is computed as the expression-weighted mean of isoform lengths.  This calculation requires that you've first performed [transcript abundance estimation](Trinity-Transcript-Quantification), and can then be computed like so:
 
      %  $TRINITY_HOME/util/misc/contig_ExN50_statistic.pl \
-         transcripts.TMM.EXPR.matrix Trinity.fasta | tee ExN50.stats
+         transcripts.TMM.EXPR.matrix Trinity.fasta transcript | tee ExN50.transcript.stats
 
 which will generate a data table like so:
 
@@ -96,9 +96,9 @@ which will generate a data table like so:
 
 Plotting the Ex value (first column) against the ExN50 value:
 
-    ${TRINITY_HOME}/util/misc/plot_ExN50_statistic.Rscript  ExN50.stats  
+    ${TRINITY_HOME}/util/misc/plot_ExN50_statistic.Rscript  ExN50.transcript.stats  
 
-    xpdf ExN50.stats.plot.pdf
+    xpdf ExN50.transcript.stats.plot.pdf
 
 we see:
 
@@ -140,4 +140,37 @@ The profile of Ex vs. N50 value can be useful indicator as to the overall qualit
 As the read depth is increased, the ExN50 peak begins to shift towards ~90%.   In addition to exploring saturation of full-length reconstructed transcripts as a function of read depth, the ExN50 profiles can provide a useful guide towards understanding whether deeper sequencing might be expected to provide for a higher quality assembly.
 
 
->Note, 'genes' are now used in the ExN50 statistic rather than the individual transcripts.  This is because there are some lowly expressed transcripts that can end up with small expression values among genes where other long isoforms are assigned most of the reads and have high expression levels.  Such cases can bias a transcript-based ExN50 statistic.  Performing the analysis at the gene levels removes this bias and is more useful.  Modern versions of Trinity now use the gene-based ExN50 statistic for this reason.
+>Note, 'genes' can be used in the ExN50 statistic rather than the individual transcripts.  This is because there are some lowly expressed transcripts that can end up with small expression values among genes where other long isoforms are assigned most of the reads and have high expression levels.  Such cases can bias a transcript-based ExN50 statistic.  Performing the analysis at the gene levels removes this bias and is more useful.  To run at the 'gene' level, run like so:
+
+```
+ %  $TRINITY_HOME/util/misc/contig_ExN50_statistic.pl \
+         transcripts.TMM.EXPR.matrix Trinity.fasta gene | tee ExN50.gene.stats
+
+followed by plotting:
+
+    ${TRINITY_HOME}/util/misc/plot_ExN50_statistic.Rscript  ExN50.gene.stats  
+
+    xpdf ExN50.gene.stats.plot.pdf
+
+```
+
+## Estimating TPM thresholds for transcript counting and filtering
+
+Using the '*.E-inputs' file produced during the contig ExN50 profiling above, you can explore estimating the TPM threshold that would separate substantially expressed transcripts (or genes) from those that are the lowly expressed transcripts.  This is done by ordering transcripts (or genes) according to expression value and plotting their ranking (from low to hi) (y-axis) according to their expression (log2 expression) (x-axis), and finding the point that represents the elbow of the curve as a way of partitioning the lowly and more substantially expressed features.  This can be explored like so:
+
+```
+
+    ${TRINITY_HOME}/util/misc/try_estimate_TPM_filtering_threshold.Rscript --E_inputs transcripts.TMM.EXPR.matrix.E-inputs 
+
+    xpdf estimate_TPM_threshold.pdf
+
+```
+
+An example of such a plot is below:
+
+<img src="images/estimate_TPM_threshold.png" width=400 />
+
+
+
+```
+
