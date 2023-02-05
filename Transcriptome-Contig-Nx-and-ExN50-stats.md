@@ -170,7 +170,7 @@ An example of such a plot is below:
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/estimate_TPM_threshold.png" width=600 />
 
-
+>Note, the above estimator is just exploratory and can often be helpful. If your data look very different and your estimated TPM thresholding value is far greater than 1 TPM, then be skeptical.
 
 ```
 
