@@ -34,7 +34,7 @@ After coloring the reads this way, if you see that they are entirely (or almost 
 
 Here's an example where all the reads turned blue - and this corresponds to the --SS_lib_type RF
 
-<img src="IGV_strand_specific.png" />
+<img src="images/IGV_strand_specific.png" />
 
 
 
