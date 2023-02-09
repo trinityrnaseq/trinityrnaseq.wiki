@@ -40,6 +40,7 @@ Here's an example where all the reads turned blue - and this corresponds to the 
 
 ## Computational way - examine strand-specificity more globally
 
+If you want to examine the strand-specificity across all transcripts, run the following on your bam file.
 
        ${TRINITY_HOME}/util/misc/examine_strand_specificity.pl bowtie2.coordSorted.bam
 
