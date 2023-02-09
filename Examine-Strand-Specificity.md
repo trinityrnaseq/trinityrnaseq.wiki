@@ -20,7 +20,7 @@ Then, examine the distribution of strand-specificity - looking at the distributi
 
 ## Simple way - use IGV, examine individual transcripts
 
-In IGV, you can load your 'Trinity.fasta' file in as a target genome, and then load up the aligned reads above for viewing the alignments along trancripts.
+In [IGV](https://software.broadinstitute.org/software/igv/), you can load your 'Trinity.fasta' file in as a target genome, and then load up the aligned reads above for viewing the alignments along trancripts.
 
 The initial IGV view upon selecting any random transcript might look like so:
 
