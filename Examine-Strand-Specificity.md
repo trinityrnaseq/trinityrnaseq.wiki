@@ -17,6 +17,30 @@ First, align your reads back against your Trinity assembly.  Bowtie2 works well 
 
 Then, examine the distribution of strand-specificity - looking at the distribution of orientations for the first read of paired-end fragment reads.
 
+
+## Simple way - use IGV, examine individual transcripts
+
+In IGV, you can load your 'Trinity.fasta' file in as a target genome, and then load up the aligned reads above for viewing the alignments along trancripts.
+
+The initial IGV view upon selecting any random transcript might look like so:
+
+<img src="images/IGV_random_colors.png" />
+
+You can color the reads according to the 'first-of-pair-strand' by selecting the option like so (right-click in the alignment panel to raise the menu):
+
+<img src="images/IGV_color_reads_by_strand.png" />
+
+After coloring the reads this way, if you see that they are entirely (or almost entirely) the same color, then you have evidence that your reads are strand-specific.  If they still look like a 50/50 randomly placed mix of colors, then that would be evidence of a lack of strand-specificity for the RNA-seq.
+
+Here's an example where all the reads turned blue - and this corresponds to the --SS_lib_type RF
+
+<img src="IGV_strand_specific.png" />
+
+
+
+## Computational way - examine strand-specificity more globally
+
+
        ${TRINITY_HOME}/util/misc/examine_strand_specificity.pl bowtie2.coordSorted.bam
 
 This will generate a data table and a pdf plot showing the distribution of the ratio computed for each contig:
