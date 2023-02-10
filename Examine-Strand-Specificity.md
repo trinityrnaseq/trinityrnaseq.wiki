@@ -36,7 +36,7 @@ Here's an example where all the reads turned blue - and this corresponds to the 
 
 <img src="images/IGV_strand_specific.png" />
 
-
+>What if I don't have a Trinity assembly yet to do this comparison?  You can take some small sample of your reads, like 10% of them, assemble them using Trinity and examine the assembly in IGV.  If it's clear you have strand-specific data, then you can rerun Trinity with the whole data set with --SS_lib_type set.   If you're not sure of RF vs. FR, use RF, and if you find later that it should have been FR, you can just reverse-complement the assembly instead of rerunning it.
 
 ## Computational way - examine strand-specificity more globally
 
