@@ -59,3 +59,11 @@ To run other Trinity-supported analyses, you can reference the corresponding uti
 ```
    % singularity exec -e Trinity.simg /usr/local/bin/util/TrinityStats.pl
 ```
+
+# MS-Windows Users Take Notice
+
+Windows users trying to run things through Windows Subsystem for Linux (WSL), Singularity (and for all intents and purposes, Docker) won't work on WSL version 1 (WSL1) - it will only works on version 2 (WSL2).
+
+This issue is related to the architectural differences between the two WSL versions, and has been mentioned elsewhere https://github.com/apptainer/singularity/issues/1791 and
+https://superuser.com/questions/1465197/singularity-in-wsl .
+
