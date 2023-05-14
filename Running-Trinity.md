@@ -295,7 +295,7 @@ See the [HPC GridRunner documentation](http://hpcgridrunner.github.io) for info 
 <a name='staged_exec'></a>
 ## Running Trinity in multiple sequential stages
 
-If you want to run Trinity in multiple sequential phases, you can do so using the following staged execution with pipeline breakpoints set:
+If you want to run Trinity in multiple sequential phases, you can do so using the following staged execution with pipeline breakpoints set. Once Trinity is rerun, it will restart where it left off.
 
      # just run the initial in silico normalization step and kmer counting:
      Trinity (opts) --no_run_inchworm
