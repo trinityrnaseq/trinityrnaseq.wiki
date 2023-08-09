@@ -2,13 +2,13 @@ If you need to kill the Trinity process for any reason and it's during phase-2, 
 
 To find the parent process, you can run:
 
-   ps axjf
+     ps axjf
 
 and search for the Trinity job.
 
 Once you have that process ID, you can run:
 
-   kill -9 $pid
+     kill -9 $pid
 
 
 Another way to do it is to try to kill all jobs that have Trinity in the name, which can be done like so (as a last resort):
