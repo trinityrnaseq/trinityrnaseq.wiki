@@ -42,4 +42,5 @@
     * [How can I run this in parallel on a computing grid?](https://github.com/trinityrnaseq/trinityrnaseq/wiki/How-can-I-run-this-in-parallel-on-a-computing-grid%3F)
     * [Computing and Time requirements](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Computing-and-Time-requirements)
     * [Errors during Trinity run](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Errors-during-Trinity-run)
+    * [Killing Trinity](how_to_kill_trinity)
 * [Contact us](https://github.com/trinityrnaseq/trinityrnaseq/wiki#contact-us)
