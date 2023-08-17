@@ -4,16 +4,17 @@ To find the parent process, you can run:
 
      ps axjf
 
-and search for the Trinity job.
+and search for the parent Trinity job at the top of the Trinity job tree.
 
 Once you have that process ID, you can run:
 
      kill -9 $pid
 
+>the ParaFly process is responsible for managing the phase-2 Trinity jobs. If a Trinity sub-job fails, it will retry it a handful of times automatically to ensure its a true failure and not something sporadic. If you can kill this ParaFly parent process, that should end the phase-2 execution.
 
-Another way to do it is to try to kill all jobs that have Trinity in the name, which can be done like so (as a last resort):
+Another way to do it is to try to kill all jobs that have Trinity or ParaFly in the name, which can be done like so (as a last resort):
 
-     ps auxww | grep Trinity | awk '{ print $2;}' | xargs -n1 -I {} kill -9 {}
+     ps auxww | egrep "Trinity|ParaFly" | awk '{ print $2;}' | xargs -n1 -I {} kill -9 {}
 
 
 
