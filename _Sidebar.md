@@ -36,6 +36,7 @@
 * [Trinity Tidbits](Trinity-Tidbits)
 * Frequently Asked Questions (FAQ)
     * [There are too many transcripts! What do I do?](https://github.com/trinityrnaseq/trinityrnaseq/wiki/There-are-too-many-transcripts!-What-do-I-do%3F)
+    * [How to minimize RAM usage](minimize_RAM_usage)
     * [How do I use reads I downloaded from SRA](https://github.com/trinityrnaseq/trinityrnaseq/wiki/How-do-I-use-reads-I-downloaded-from-SRA%3F)
     * [How do I identify the specific reads that were incorporated into the transcript assemblies?](https://github.com/trinityrnaseq/trinityrnaseq/wiki/How-do-I-identify-the-specific-reads-that-were-incorporated-into-the-transcript-assemblies%3F)
     * [How do I combine PE and SE reads?](https://github.com/trinityrnaseq/trinityrnaseq/wiki/How-do-I-combine-reads%3F)
