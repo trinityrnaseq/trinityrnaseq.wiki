@@ -14,7 +14,6 @@ Once you have that process ID, you can run:
 
 Another way to do it is to try to kill all jobs that have Trinity or ParaFly in the name, which can be done like so (as a last resort):
 
-     ps auxww | egrep "Trinity|ParaFly" | awk '{ print $2;}' | xargs -n1 -I {} kill -9 {}
-
+     ps auxww | egrep "Trinity|ParaFly" | grep -v grep | awk '{ print $2;}' | xargs -n1 -I {} kill -9 {}
 
 
