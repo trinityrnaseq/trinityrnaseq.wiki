@@ -6,6 +6,9 @@ To find the parent process, you can run:
 
 and search for the parent Trinity job at the top of the Trinity job tree.
 
+<img src="images/trinity_process_killing.png" width=700 />
+
+
 Once you have that process ID, you can run:
 
      kill -9 $pid
