@@ -76,6 +76,12 @@ Performance tuning of Trinity is described in:
 
 - Henschel R, Lieber M, Wu L, Nista, PM, Haas BJ, LeDuc R.  Trinity RNA-Seq assembler performance optimization. XSEDE 2012 Proceedings of the 1st Conference of the Extreme Science and Engineering Discovery Environment: Bridging from the eXtreme to the campus and beyond. [ISBN: 978-1-4503-1602-6 doi: 10.1145/2335755.2335842](http://dx.doi.org/10.1145/2335755.2335842).
 
+Exploration of Trinity algorithm development for use on Cray supercomputers:
+
+- Pierre Carrier, Bill Long, Richard Walsh, Jef Dawson, Carlos P. Sosa, Brian Haas, Timothy Tickle, Thomas William. The Impact of High-Performance Computing Best Practice Applied to Next-Generation Sequencing Workflows. [bioRxiv 017665; doi: https://doi.org/10.1101/017665](https://www.biorxiv.org/content/10.1101/017665v1).
+
+>While the Cray implementation wasn't carried forward with the main Trinity codebase, it directly inspired our implementation of the parallel inchworm algorithm - [presentation available on YouTube](https://www.youtube.com/watch?v=thHLF3eCl5Q). 
+
 
 ## Funding for Trinity Development
 
