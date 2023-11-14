@@ -130,11 +130,11 @@ where condA-rep1, condA-rep2, condB-rep1, etc..., are all column names in the 'c
 
 >Note, this can be the same samples.txt file used with Trinity assembly, containing the extra column(s) with paths to the fastq files.  The file paths aren't essential here, though.
 
-Any of the available methods support analyses containing biological replicates.  Here, for example, we again choose voom within the limma package.
+Any of the available methods support analyses containing biological replicates.  Here, for example, here we choose DESeq2 .
 
       $TRINITY_HOME/Analysis/DifferentialExpression/run_DE_analysis.pl \
               --matrix counts.matrix \
-              --method voom \
+              --method DESeq2 \
               --samples_file samples_described.txt 
     
 
@@ -145,7 +145,7 @@ By default, each pairwise sample comparison will be performed.  If you want to r
 
 ## Differential Expression Output Explained
 
-The output from running the DE analysis will reside in the output directory you specified, and if not, a default directory name that includes the name of the method used (ie. edgeR/ or voom/).
+The output from running the DE analysis will reside in the output directory you specified, and if not, a default directory name that includes the name of the method used (ie. edgeR/ or DESeq2/).
 
 In this output directory, you'll find the following files for each of the pairwise comparisons performed:
 
