@@ -389,4 +389,10 @@ If you do decide that you want to filter transcripts to exclude those that are l
 
 The input to the script is the matrix of transcript expression values (this would ideally be your TPM matrix - or TMM-normalized TPM matrix), and your assembled transcripts fasta file.   Depending on the parameters you choose, you can filter based on minimum transcript expression levels, require some minimum percent expression of the dominant isoform, or simply retain the single most highly expressed isoform for each gene.  
 
+After filtering the transcripts to generate a new filtered Trinity fasta file, you can generate a new gene-trans-mapping file for it like so:
+
+    ${TRINITY_HOME}/util/support_scripts/get_Trinity_gene_to_trans_map.pl filtered.Trinity.fasta > filtered.Trinity.fasta.gene-trans-map.txt
+
+Then, redo the transcript quantification and generate new expression and count matrices using this filtered file and corresponding gene trans mapping file.
+
 >Be cautious in filtering transcripts solely based on expression values, as you can easily discard biologically relevant transcripts from your data.  Ideally, any filtering would consider a combination of expression values and functional annotation data, and filtering is currently more of an art than a science, and again, simply not needed in most circumstances unless you have a very clear objective in doing so.
