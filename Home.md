@@ -85,7 +85,7 @@ Exploration of Trinity algorithm development for use on Cray supercomputers:
 
 ## Funding for Trinity Development
 
-Trinity development is funded by [ITCR](http://itcr.nci.nih.gov/).
+Trinity development was funded by [ITCR](http://itcr.nci.nih.gov/) [yrs. 2013-2024].
 
 Our efforts related to building a Trinity Cancer Transcriptome Analysis Toolkit are described in this Youtube screencast:
 
