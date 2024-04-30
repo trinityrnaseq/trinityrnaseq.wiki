@@ -22,9 +22,11 @@
     * [QC Samples and Bio Replicates](QC-Samples-and-Biological-Replicates)
     * [Differential Transcript or Gene Expression](Trinity-Differential-Expression)
         * [Sample Specificity Analysis in Many Sample Comparisons](Sample-Specific-Expression)
+    <!--
     * [SuperTranscripts](SuperTranscripts)
          * [Differential Transcript Usage](DiffTranscriptUsage)
          * [Identifying Sequence Polymorphisms or Variants](Variant-Calling)
+    -->
     * [Coding Region Identification](Coding-Region-Identification-in-Trinity-Assemblies)
     * [Functional Annotation of Transcripts](Functional-Annotation-of-Transcripts)
     * [Gene Ontology term functional category enrichments](Running-GOSeq)
