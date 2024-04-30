@@ -29,7 +29,9 @@
     -->
     * [Coding Region Identification](Coding-Region-Identification-in-Trinity-Assemblies)
     * [Functional Annotation of Transcripts](Functional-Annotation-of-Transcripts)
+    <!--
     * [Gene Ontology term functional category enrichments](Running-GOSeq)
+    -->
 * Miscellaneous additional functionality that may be of interest
     * [In silico normalization of fastq files](Trinity-Insilico-Normalization)
 * [Contributing code](Contributing)
