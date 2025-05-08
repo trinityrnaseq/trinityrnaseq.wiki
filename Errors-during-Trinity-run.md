@@ -5,6 +5,14 @@ This is an indicator that the process ran out of available RAM. If you have more
 If you are resource limited, please consider running Trinity [here](Accessing-Trinity-on-Publicly-Available-Compute-Resources).  If you want to continue to try to run Trinity given your available resources, you can reduce the total RAM requirements by running Trinity with parameter '--min_kmer_cov 2'. Although the assembly should still be of high quality and require less RAM, lowly expressed transcripts may be more highly fragmented in the assembly.
 
 
+## Butterfly fails with java "Exception in thread "main" java.lang.OutOfMemoryError: GC overhead limit"
+
+Try running Trinity with the included parameters:  "--bflyHeapSpaceMax 12G --bflyGCThreads 1"
+
+>Note, you may need to rerun your Trinity job in a new working directory so earlier outputs are not reused. Before starting from scratch, you might first try to delete the chrysalis/ subdirectory and then restart your original job with the parameters above - which will have it resume after the initial inchworm step.  If that fails, rerunning from the beginning in a new working directory would be the best solution.
+
+
+
 <a name="ques_butterfly_GC_thread_fail"></a>
 ## Butterfly fails with java Error: Cannot create GC thread. Out of system resources.
 
