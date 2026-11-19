@@ -60,7 +60,7 @@ The Trinity toolkit comes with a script to facilitate running your choice of the
     #  
     #
     #  if alignment_based est_method:
-    #       --aln_method <string>            bowtie|bowtie2|(path to bam file) alignment method.  (note: RSEM requires bowtie)
+    #       --aln_method <string>            bowtie|bowtie2 alignment method.  (note: RSEM requires either bowtie or bowtie2)
     #                                       (if you already have a bam file, you can use it here instead of rerunning bowtie)
     #
     # Optional:
@@ -111,7 +111,6 @@ The Trinity toolkit comes with a script to facilitate running your choice of the
     #
     #  salmon opts:
     #
-    #  --salmon_idx_type <string>    quasi|fmd (defalt: quasi)
     #  --salmon_add_opts <string>    default: 
     #
     #

@@ -17,7 +17,7 @@ Assemble RNA-Seq data like so:
 
      Trinity --seqType fq --left reads_1.fq --right reads_2.fq --CPU 6 --max_memory 20G 
 
-Find assembled transcripts as:  'trinity_out_dir/Trinity.fasta'
+Find assembled transcripts as:  'trinity_out_dir.Trinity.fasta' (written alongside the output directory, as `<output_dir>.Trinity.fasta`)
 
 Use the documentation links in the right-sidebar to navigate this documentation, and contact our [Google group for technical support](#contact_us).
 

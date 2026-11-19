@@ -52,7 +52,9 @@ If for any reason, you'd like to normalize data separately, you can do so as fol
      #
      #  --KMER_SIZE <int>               :default 25
      #
-     #  --max_pct_stdev <int>           :maximum pct of mean for stdev of kmer coverage across read (default: 200)
+     #  --max_CV <int>                  :maximum coeff of var (default: 10000, ie. effectively off)
+     #
+     #  --min_cov <int>                 :minimum kmer coverage for a read to be retained (default: 1)
      #
      #  --no_cleanup                    :leave intermediate files                      
      #  --tmp_dir_name <string>         default("tmp_normalized_reads");

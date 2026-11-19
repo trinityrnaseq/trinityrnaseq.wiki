@@ -1,3 +1,37 @@
+## Understanding 'died with ret N' error messages
+
+Trinity reports the raw return value of failed commands. Newer versions of Trinity translate these for you; for older versions, common values are:
+
+| reported 'ret' value | meaning | typical cause |
+|---|---|---|
+| 9 or 35072 (exit code 137) | process was killed (SIGKILL) | ran out of memory, or killed by the job scheduler for exceeding requested RAM/time |
+| 34304 (exit code 134) | process aborted (SIGABRT) | often running out of memory (eg. 'std::bad_alloc') or a crash |
+| 32512 (exit code 127) | command not found | a required tool (eg. salmon, jellyfish, bowtie2, samtools) is not installed or not in your PATH |
+| 256, 512, 65280 | the command exited with an error (exit code 1, 2, 255) | look at the error message printed just above for the actual cause |
+
+Remember that --max_memory is a target for the steps that can be limited (jellyfish, sorting), not a hard cap on Trinity's total memory use, and each Butterfly process (one per --CPU) can use up to --bflyHeapSpaceMax. If processes are being killed, reduce --CPU and/or run on a machine (or request a job allocation) with more RAM.
+
+
+<a name="recover_failed_partitions"></a>
+## Trinity Phase 2 fails ('ParaFly died' / 'failed with ret ..., going to retry')
+
+In Phase 2, Trinity assembles many small read partitions in parallel. If some of these fail, the failed commands are written to a 'FailedCommands' file in the output directory (newer versions report the file and example partition directories). To recover:
+
+1. Find the actual cause by running one of the failed commands directly, or by looking at the error printed for it (usually running out of memory, a full disk / file-count quota, or a partition left half-written by an earlier crash).
+2. Fix the cause (eg. lower --CPU, increase --bflyHeapSpaceMax, free disk space, or use --workdir on local disk).
+3. Remove the failed partitions' '.out' directories (eg. 'trinity_out_dir/read_partitions/Fb_2/CBin_2345/c234567.trinity.reads.fa.out') and rerun your original Trinity command in the same output directory. Completed partitions are not re-run.
+
+
+## Is it safe to resume a run in an existing output directory?
+
+Rerunning the same Trinity command in the same output directory resumes after the last completed step. If you change the inputs or important parameters (reads, --SS_lib_type, --seqType, etc.), or a run was interrupted while a filesystem was failing, start in a new output directory instead, since earlier intermediate files would otherwise be reused.
+
+
+## Salmon errors at the end of an otherwise-complete run
+
+By default, Trinity uses salmon to quantify the final transcripts and removes those with negligible read support (see --no_salmon and --min_eff_read_cov). Errors such as "unexpected argument '--minAssignedFrags'" or "unrecognised option" mean the installed salmon version is not compatible with your Trinity version (salmon 2.x requires a newer Trinity). Newer versions of Trinity keep the unfiltered assembly if this step fails. With older versions, either install salmon 1.x, or rerun the same command with --no_salmon added: the run will resume at the end and write the unfiltered assembly.
+
+
 ## Trinity process died due to 'std::bad_alloc'
 
 This is an indicator that the process ran out of available RAM. If you have more RAM resources to make available to Trinity, then simply rerun your original Trinity command with the altered resources allocated and it should resume approximately where it left off.  

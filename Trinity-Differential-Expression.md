@@ -22,18 +22,7 @@ Be sure to have [R](https://www.r-project.org/) installed in addition to the abo
 In addition, you'll need the following R packages installed: ctc, Biobase, gplots, and ape.  These can be installed like so (along with the subset of Bioconductor packages for DE software above)
 
      % R
-     > source("http://bioconductor.org/biocLite.R")
-     > biocLite('edgeR')
-     > biocLite('limma')
-     > biocLite('DESeq2')
-     > biocLite('ctc')
-     > biocLite('Biobase')
-     > install.packages('gplots')
-     > install.packages('ape')
-
-If you have R version 3.5 or greater use the commands below to get above packages:
-
-     % R
+     > install.packages("BiocManager")
      > BiocManager::install(c("edgeR", "limma", "DESeq2", "ctc", "Biobase", "gplots", "ape", "argparse"))
 
 Differentially expressed transcripts or genes are identified by running the script below, which will perform pairwise comparisons among each of your sample types. If you have biological replicates for each sample, you should indicate this as well (described further below).  To analyze transcripts, use the 'transcripts.counts.matrix' (or isoform.counts.matrix in later software versions) file. To perform an analysis at the 'gene' level, use the 'genes.counts.matrix'. Again, Trinity Components are used as a proxy for 'gene' level studies.
