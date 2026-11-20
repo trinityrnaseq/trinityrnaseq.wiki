@@ -1,8 +1,5 @@
 # RNA-Seq De novo Assembly Using Trinity
 
->As of 2024, Trinity RNA-seq project no longer has dedicated funding for future development, maintenance, or support. Please kindly consider this as you post issues or are in search of assistance.
-
-
 ![TrinityCompositeLogo](https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/TrinityCompositeLogo.png)
 
 ## Quick Guide for the Impatient
