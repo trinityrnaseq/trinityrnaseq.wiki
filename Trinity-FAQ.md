@@ -106,13 +106,15 @@ Our recommendation for doing this has changed over time and across different Tri
 
 2. Run [in silico normalization](Trinity-Insilico-Normalization) separately for each of your libraries.
 
-3. Combine all your reads into one fastq file.  If your data are strand-specific, orient your reads to all the sense transcript orientation.
+3. Combine all your reads into one fastq file. Paired reads must keep their /1 and /2 name suffixes. Keeping mates adjacent (interleaved, /1 then /2) is safest.
 
 4. Run Trinity like so:
 
     %  Trinity --single combined_reads.fastq --no_normalize_reads  --run_as_paired  ...
 
->if your data are strand-specific and were oriented to the forward strand orientation, be sure to include '--SS_lib_type F'
+>**Strand-specific data:** this works only if you first reorient *every* read, both mates of each pair plus any single-end reads, so they all match the transcribed (sense) strand. Then add `--SS_lib_type F`. For dUTP libraries (`RF`), reverse-complement the /1 reads (and any antisense single-end reads) and leave the /2 reads as they are. Reads left in their original sequencer orientation will assemble poorly, and Trinity can't detect this for you. Trinity prints a warning whenever `--run_as_paired` is combined with `--SS_lib_type`. Requires Trinity v2.16.0 or later; earlier versions reject this combination.
+>
+>If you have only paired-end data, don't use this workaround: give the original files with `--left`/`--right` and `--SS_lib_type RF` (or `FR`), and Trinity reorients them itself.
 
 <a name="ques_ss_and_not_ss"></a>
 ## How do I combine strand-specific and non-strand-specific reads?
