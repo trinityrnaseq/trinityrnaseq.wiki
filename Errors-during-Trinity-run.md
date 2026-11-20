@@ -29,7 +29,7 @@ Rerunning the same Trinity command in the same output directory resumes after th
 
 ## Salmon errors at the end of an otherwise-complete run
 
-By default, Trinity uses salmon to quantify the final transcripts and removes those with negligible read support (see --no_salmon and --min_eff_read_cov). Errors such as "unexpected argument '--minAssignedFrags'" or "unrecognised option" mean the installed salmon version is not compatible with your Trinity version (salmon 2.x requires a newer Trinity). Newer versions of Trinity keep the unfiltered assembly if this step fails. With older versions, either install salmon 1.x, or rerun the same command with --no_salmon added: the run will resume at the end and write the unfiltered assembly.
+By default, Trinity uses salmon to quantify the final transcripts and removes those with negligible read support (see --no_salmon and --min_eff_read_cov). Trinity requires salmon 1.x (tested with salmon 1.10.0). Salmon 2.x changes how reads are assigned among isoforms, so Trinity v2.16.1 and later stop with an explanation if salmon 2.x is found. Older Trinity versions fail with errors such as "unexpected argument '--minAssignedFrags'" or "unrecognised option". To fix this, install salmon 1.10 (e.g. `conda install -c bioconda salmon=1.10`, or the binary from https://github.com/COMBINE-lab/salmon/releases/tag/v1.10.0), or use the Trinity Docker image, which includes salmon 1.10.0. Alternatively, rerun the same command with --no_salmon added: the run will resume at the end and write the unfiltered assembly.
 
 
 ## Trinity process died due to 'std::bad_alloc'
