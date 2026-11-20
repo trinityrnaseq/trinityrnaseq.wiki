@@ -39,7 +39,13 @@ eg.
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/singularity_logo.png" width=200 >
 
-Singularity is easier and safer to use than Docker, and is our preferred method for running Trinity. All modern releases of Trinity have a Singularity image (.simg) offered for download from our [Trinity Singularity Image Archive](https://data.broadinstitute.org/Trinity/TRINITY_SINGULARITY/).  If you have [Singularity](https://docs.sylabs.io/guides/3.0/user-guide/installation.html#install-the-debian-ubuntu-package-using-apt) installed and the .simg file downloaded, you can run Trinity like so:
+Singularity/Apptainer is easier and safer to use than Docker on shared systems, and is our preferred method for running Trinity. Build a Singularity/Apptainer image directly from the Docker Hub image for the release you want (Trinity v2.16.1 and later are distributed only via Docker Hub):
+
+```
+    %  apptainer build Trinity.simg docker://trinityrnaseq/trinityrnaseq:2.16.1
+```
+
+(`singularity build` works the same way.) Prebuilt .simg files for older releases (up to v2.15.2) remain available from the [Trinity Singularity Image Archive](https://data.broadinstitute.org/Trinity/TRINITY_SINGULARITY/). With the image built or downloaded, you can run Trinity like so:
 
 ```
     %  singularity exec -e Trinity.simg  Trinity \
