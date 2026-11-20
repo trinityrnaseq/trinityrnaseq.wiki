@@ -57,7 +57,7 @@ To create a gene lengths file, first create a file containing the transcript len
 and then use that file when creating the gene lengths file:
 
     %  ${TRINITY_HOME}/util/misc/TPM_weighted_gene_length.py  \
-             --gene_trans_map trinity_out_dir/Trinity.fasta.gene_trans_map \
+             --gene_trans_map trinity_out_dir.Trinity.fasta.gene_trans_map \
              --trans_lengths Trinity.fasta.seq_lens \
              --TPM_matrix isoforms.TMM.EXPR.matrix > Trinity.gene_lengths.txt
 
