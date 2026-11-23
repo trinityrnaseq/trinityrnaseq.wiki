@@ -27,7 +27,7 @@ Trinity v2.16.3 and later build on macOS (Apple Silicon or Intel) with Apple's c
     %  make
     %  make plugins
 
-Without the two `export` lines, the Inchworm build stops with `Could NOT find OpenMP_CXX`. Homebrew's GCC also works: keep the two `export` lines and run `CC=gcc-14 CXX=g++-14 make`. Alternatively, install Trinity with Bioconda (`conda install -c conda-forge -c bioconda trinity`), which needs no compiler setup.
+Without the two `export` lines, the Inchworm build stops with `Could NOT find OpenMP_CXX`. Homebrew's GCC also works: keep the two `export` lines and pass the compilers on the make command line, `make CC=gcc-14 CXX=g++-14 && make plugins CC=gcc-14 CXX=g++-14` (setting them in the environment instead, as in `CXX=g++-14 make`, builds the plugins with Apple clang). Alternatively, install Trinity with Bioconda (`conda install -c conda-forge -c bioconda trinity`), which needs no compiler setup.
 
 
 Additional tools required for running Trinity include:
