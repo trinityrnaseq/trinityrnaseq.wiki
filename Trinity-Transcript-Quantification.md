@@ -82,10 +82,10 @@ The Trinity toolkit comes with a script to facilitate running your choice of the
     #
     ########################################
     #
-    #  Parameters for single-end reads:
+    #  Parameters for single-end reads (used by RSEM, kallisto and salmon):
     #
-    #  --fragment_length <int>         specify RNA-Seq fragment length (default: 200) 
-    #  --fragment_std <int>            fragment length standard deviation (defalt: 80)
+    #  --fragment_length <int>         mean RNA-Seq fragment length (not the read length) (default: 200)
+    #  --fragment_std <int>            fragment length standard deviation (default: 80)
     #
     ########################################
     #  
