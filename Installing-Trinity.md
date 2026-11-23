@@ -17,6 +17,18 @@ Afterwards, you may want to build the additional plugin components that provide 
 
     %  make plugins
 
+### Building on macOS
+
+Trinity v2.16.3 and later build on macOS (Apple Silicon or Intel) with Apple's clang. Apple's clang does not include OpenMP, so first install Homebrew's `libomp` and CMake. Homebrew keeps `libomp` out of the default search paths, so tell the build where it is:
+
+    %  brew install cmake libomp
+    %  export CMAKE_PREFIX_PATH=$(brew --prefix libomp)
+    %  export CXXFLAGS="-I$(brew --prefix libomp)/include"
+    %  make
+    %  make plugins
+
+Without the two `export` lines, the Inchworm build stops with `Could NOT find OpenMP_CXX`. Homebrew's GCC also works: keep the two `export` lines and run `CC=gcc-14 CXX=g++-14 make`. Alternatively, install Trinity with Bioconda (`conda install -c conda-forge -c bioconda trinity`), which needs no compiler setup.
+
 
 Additional tools required for running Trinity include:
 
